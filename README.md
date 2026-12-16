@@ -123,7 +123,10 @@ The details of a feature are set by an option of the same name with the prefix `
 - `_arrow`: `size` is between 13 and 28, `shape` is `'circle'`, `'square'` or `'none'`, and `bold` is 1, 2 or 3.
 - `_breakpoint`: the keys are the numbers of columns, and the values are the screen widths in pixels below which they apply.
 
-## License
+## About
 
-Author: [Terry L.](https://terryl.in/)
-Sliderm's license in under ***MIT***, you can do anything you want on using this JavaScript library.
+Sliderm is developed by [Terry Lin](https://terryl.in). It is released under the **MIT license**.
+
+The author's blog covers [3D and AI research](https://terryl.in/en/blog): hands-on tests of AI tools, AI-driven development, and 3D work with Blender and Three.js.
+
+The author also builds PCDIY. Its [online image tools](https://pcdiy.com/en) help you prepare the pictures for your slides: compress and resize images, convert HEIC to JPG and remove backgrounds. The files are processed on your own device, with no uploads and no sign-up.
