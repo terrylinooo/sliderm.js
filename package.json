@@ -1,9 +1,13 @@
 {
   "name": "sliderm",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "The most light-weight dependency-free slider and carousel JavaScript library.",
-  "main": "dist/sliderm.js",
+  "main": "dist/js/sliderm.js",
   "module": "src/sliderm.js",
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "build": "webpack --mode production",
     "watch": "webpack --watch --mode development",
@@ -26,12 +30,12 @@
     "slider",
     "slideshow"
   ],
-  "author": "Terry L. ( https:://terryl.in )",
+  "author": "Terry L. ( https://terryl.in )",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/terrylinooo/sliderm.js/issues"
   },
-  "homepage": "https://sliderm.com",
+  "homepage": "https://github.com/terrylinooo/sliderm.js#readme",
   "devDependencies": {
     "@babel/core": "^7.19.1",
     "@babel/preset-env": "^7.19.1",

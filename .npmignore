@@ -1,8 +1,0 @@
-.git
-.github
-.vscode
-.gitignore
-node_modules
-playground
-coverage
-package-lock.json

@@ -7,7 +7,8 @@ const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const sassParser = require('sass');
 
 const distDir = '../dist';
-const sliderm = ['./src/index.js', './src/assets/scss/index.scss'];
+// The last entry is the one that gets exported.
+const sliderm = ['./src/assets/scss/index.scss', './src/index.js'];
 
 module.exports = (env, argv) => ({
   optimization: {
@@ -15,10 +16,6 @@ module.exports = (env, argv) => ({
     minimizer: [
       new TerserPlugin({
         extractComments: false,
-        terserOptions: {
-          keep_classnames: true,
-          keep_fnames: true,
-        },
       }),
       new CssMinimizerPlugin(),
     ],
@@ -28,6 +25,8 @@ module.exports = (env, argv) => ({
   },
   output: {
     filename: `${distDir}/js/[name].js`,
+    library: { name: 'Sliderm', type: 'umd', export: 'default' },
+    globalObject: "typeof self !== 'undefined' ? self : this",
   },
   module: {
     rules: [

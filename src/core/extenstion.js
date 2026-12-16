@@ -3,7 +3,7 @@ import spinner from '../components/spinner';
 import arrow from '../components/arrow';
 import transition from './modules/transition';
 import breakpoint from './modules/breakpoint';
-import trasnform from './modules/transform';
+import transform from './modules/transform';
 import autoplay from './modules/autoplay';
 import grouping from './modules/grouping';
 import columns from './modules/columns';
@@ -12,14 +12,18 @@ import spacing from './modules/spacing';
 import clone from './modules/clone';
 import align from './modules/align';
 import touch from './modules/touch';
-import move from './modules/slide';
+import slide from './modules/slide';
 import loop from './modules/loop';
 import init from './modules/init';
 
-export const modules = [
+/**
+ * The keys are the names the modules are called by. Don't derive them from the functions,
+ * because minifiers rename those.
+ */
+export const modules = {
   breakpoint,
   transition,
-  trasnform,
+  transform,
   autoplay,
   grouping,
   columns,
@@ -28,9 +32,12 @@ export const modules = [
   align,
   touch,
   clone,
-  move,
+  slide,
   loop,
   init,
-];
+};
 
-export const components = [pagination, spinner, arrow];
+/**
+ * The keys are the names of the options that enable the components.
+ */
+export const components = { pagination, spinner, arrow };

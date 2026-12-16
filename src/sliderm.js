@@ -66,16 +66,12 @@ export default class Sliderm {
    * Mount core-modules and view-components.
    */
   #mountExtensions() {
-    for (let i = 0; i < modules.length; i += 1) {
-      if (typeof modules[i] === 'function') {
-        this.modules[modules[i].name] = modules[i];
+    Object.assign(this.modules, modules);
+    Object.keys(components).forEach((name) => {
+      if (this.getOption(name)) {
+        components[name](this);
       }
-    }
-    for (let i = 0; i < components.length; i += 1) {
-      if (typeof components[i] === 'function' && this.getOption(components[i].name)) {
-        components[i](this);
-      }
-    }
+    });
   }
 
   /**
@@ -103,9 +99,9 @@ export default class Sliderm {
       if (extName !== '') {
         const extension = this.options.extensions[i];
         if (this.options[extName] === undefined) {
-          modules.push(extension);
+          modules[extName] = extension;
         } else {
-          components.push(extension);
+          components[extName] = extension;
         }
       }
     }
