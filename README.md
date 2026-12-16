@@ -9,12 +9,6 @@ Sliderm is a slider & carousel JavaScript library. The packed size of `sliderm.j
 - Code quality check passed and fully tested with 100% coverage rate.
 - Flexible, easy to extend by writing your own extensions.
 
-## Documentaion
-
-- Website: https://sliderm.com
-- Demo: https://sliderm.com/demo
-- Try it yourself: [JSFiddle](https://jsfiddle.net/terrylinooo/z8j0cLop/) / [CodePen](https://codepen.io/terrylinooo/pen/eYKvpNZ)
-
 ## Features
 
 ![Slider DEMO](https://i.imgur.com/TZdRQVb.gifg)
@@ -26,7 +20,7 @@ Sliderm is a slider & carousel JavaScript library. The packed size of `sliderm.j
 - Autoplay.
 - Infinite loop.
 - Slide grouping items or single one.
-- and more... check out [configuration options](https://sliderm.com/docs/options) for more details.
+- and more... check out the [options](#options) for more details.
 
 ## Getting started
 
@@ -38,9 +32,18 @@ npm install sliderm
 
 Import
 
-```
+```javascript
 import Sliderm from 'sliderm';
-import 'sliderm/src/assets/scss/index.scss';
+import 'sliderm/dist/css/sliderm.css';
+```
+
+If your project compiles Sass, you can import `sliderm/src/assets/scss/index.scss` instead of the CSS file.
+
+Or include the files of the `dist` directory in your HTML document. `Sliderm` is then available as a global variable.
+
+```html
+<link rel="stylesheet" href="./dist/css/sliderm.css" />
+<script src="./dist/js/sliderm.js"></script>
 ```
 
 ## Examples
@@ -87,7 +90,38 @@ sliderm.on('slide.end', () => {
 });
 ```
 
-The detailed demonstrations will be put on the official documentation website.
+## Options
+
+| Option | Default | Description |
+|---|---|---|
+| `arrow` | `true` | Displays the arrow buttons. |
+| `pagination` | `true` | Displays the pagination dots. |
+| `spinner` | `true` | Displays a spinner while the slider is initializing. |
+| `grouping` | `false` | Slides a whole group of columns at once, instead of a single item. |
+| `loop` | `true` | Starts over after the last item. |
+| `preview` | `false` | Shows the edges of the previous and next items. |
+| `breakpoint` | `true` | Reduces the number of columns on narrow screens. |
+| `touch` | `true` | Enables swiping on touch devices. |
+| `autoplay` | `false` | Slides automatically. |
+| `columns` | `4` | The number of visible items. |
+| `duration` | `1000` | The duration of the transition, in milliseconds. |
+| `spacing` | `10` | The space between the items, in pixels. |
+| `align` | `'center'` | The vertical alignment of the items: `'top'`, `'center'` or `'bottom'`. |
+| `extensions` | `[]` | Your own modules and components. Each one is a named function. |
+
+The details of a feature are set by an option of the same name with the prefix `_`. Such an object replaces the default one, so specify all of its fields.
+
+| Option | Default |
+|---|---|
+| `_arrow` | `{ color: '#ffffff', bgColor: '#000000', opacity: 0.5, size: 16, shape: 'circle', bold: 2 }` |
+| `_preview` | `{ edge: 40 }` |
+| `_spinner` | `{ color: '#1cbbb4' }` |
+| `_breakpoint` | `{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }` |
+| `_touch` | `{ threshold: 10, duration: 300 }` |
+| `_autoplay` | `{ direction: 'right', duration: 5000 }` |
+
+- `_arrow`: `size` is between 13 and 28, `shape` is `'circle'`, `'square'` or `'none'`, and `bold` is 1, 2 or 3.
+- `_breakpoint`: the keys are the numbers of columns, and the values are the screen widths in pixels below which they apply.
 
 ## License
 

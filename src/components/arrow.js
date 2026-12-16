@@ -14,7 +14,8 @@ export default function arrow(sliderm) {
    * Initialzie.
    */
   const init = () => {
-    const properties = [size, bold, shape, color, bgColor, opacity];
+    const properties = { size, bold, shape, color, bgColor, opacity };
+    const names = Object.keys(properties);
 
     const prevButton = setDom('div', cssButtonPrev);
     const nextButton = setDom('div', cssButtonNext);
@@ -23,9 +24,9 @@ export default function arrow(sliderm) {
     let prevIcon = null;
     let nextIcon = null;
 
-    for (let i = 0; i < properties.length; i += 1) {
-      let { name } = properties[i];
-      let value = properties[i](sliderm.getOption(`arrow.${name}`));
+    for (let i = 0; i < names.length; i += 1) {
+      let name = names[i];
+      let value = properties[name](sliderm.getOption(`arrow.${name}`));
 
       if (value !== null) {
         if (name === 'bold') {
