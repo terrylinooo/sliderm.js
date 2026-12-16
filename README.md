@@ -9,6 +9,10 @@ Sliderm is a slider & carousel JavaScript library. The packed size of `sliderm.j
 - Code quality check passed and fully tested with 100% coverage rate.
 - Flexible, easy to extend by writing your own extensions.
 
+## Demo
+
+Try it yourself on [JSFiddle](https://jsfiddle.net/terrylinooo/neqvwbru/).
+
 ## Features
 
 ![Slider DEMO](https://i.imgur.com/TZdRQVb.gifg)
