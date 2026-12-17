@@ -151,6 +151,9 @@ h2 { margin: 0 0 14px; font-size: clamp(28px, 3vw, 38px); font-weight: 650; line
 .parts p { margin: 0; color: var(--soft); }
 .parts .wrap > p { max-width: 36em; color: var(--ink); }
 
+.about { padding-top: 96px; text-align: center; }
+.about p { max-width: 34em; margin: 0 auto; font-size: clamp(20px, 2vw, 26px); line-height: 1.5; letter-spacing: -.01em; text-wrap: balance; }
+
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; padding-top: 88px; padding-bottom: 96px; }
 .two p { max-width: 33em; margin: 0 0 14px; }
 
@@ -215,6 +218,7 @@ footer a { color: #fff; }
   .film input { order: 4; width: 100%; min-height: 44px; }
   .strip { mask-image: none; margin: 0 -16px; padding: 5px 16px 12px; gap: 10px; }
   .strip button { width: 132px; }
+  .about { padding-top: 64px; }
   .depth, .parts .wrap, .two { padding-top: 64px; padding-bottom: 64px; }
   .view { padding: 0 0 28px 20px; }
   .parts ul, .two { grid-template-columns: minmax(0, 1fr); gap: 40px; }
