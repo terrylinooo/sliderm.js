@@ -13,12 +13,12 @@
   };
   // Where the groups of the effects start in the list of names.
   const groups = {
-    'Solid things': 'cube',
+    '3D objects': 'cube',
     Movements: 'fade',
     Pieces: 'shatter',
     Shapes: 'iris',
-    'Pictures (WebGL)': 'ripple',
-    'Photos in 3D (WebGL)': 'depth',
+    'Shader effects': 'ripple',
+    '3D photos': 'depth',
   };
   const showcase = ['cube', 'burn', 'depth-orbit', 'heart', 'shatter', 'ripple', 'coverflow', 'curl'];
 
@@ -26,10 +26,7 @@
     Object.entries(photos)
       .map(([file, [title, alt]]) => `
     <div class="sliderm__slide">
-      <figure>
-        <img src="${path}${file}.jpg" data-depth="${path}${file}-depth.jpg" alt="${alt}">
-        <figcaption>${title}</figcaption>
-      </figure>
+      <figure><img src="${path}${file}.jpg" data-depth="${path}${file}-depth.jpg" data-caption="${title}" alt="${alt}"></figure>
     </div>`)
       .join('');
   const wrap = (name, content) =>
@@ -88,7 +85,7 @@
   };
 
   /* The wordmark: the tile is on the letter of the current slide. */
-  const mark = $('.mark h1');
+  const mark = $('#mark');
   mark.innerHTML = `<i></i>${[...'Sliderm'].map((c) => `<span aria-hidden="true">${c}</span>`).join('')}`;
   const letters = [...mark.querySelectorAll('span')];
   let letter = letters.length - 1;
@@ -104,6 +101,13 @@
   moveTile();
   window.addEventListener('resize', () => moveTile());
   document.fonts?.ready.then(() => moveTile());
+
+  /* The backdrop has the colors of the current photo. */
+  const glows = [...document.querySelectorAll('.glow div')];
+  const showGlow = (page) => {
+    const index = state.grouping ? (page - 1) * state.columns : page - 1;
+    glows.forEach((node, i) => node.classList.toggle('on', i === index % glows.length));
+  };
 
   /* The slider */
   const stage = $('#stage');
@@ -133,12 +137,14 @@
       slider.slider.setAttribute('aria-live', 'off');
     }
     let position = slider.getPosition();
+    showGlow(position);
     slider.on('position.changed', () => {
       const next = slider.getPosition();
       if (next !== position) {
         const count = slider.getPage().maximum();
         const isBack = next === position - 1 || (position === 1 && next === count && count > 2);
         position = next;
+        showGlow(next);
         moveTile(isBack ? -1 : 1);
       }
     });
@@ -251,32 +257,29 @@ ${[1, 2, 3]
       const value = state[field.name];
       if (field.type === 'checkbox') {
         field.checked = value;
+      } else if (field.type === 'radio') {
+        field.checked = field.value === (value === true ? '1' : String(value || ''));
       } else {
-        field.value = value === true ? '1' : value || (value === 0 ? 0 : '');
+        field.value = value;
       }
-      const text = field.parentElement.querySelector('output');
-      if (text) {
-        text.textContent = units[field.name](value);
+      if (field.type === 'range') {
+        field.style.setProperty('--v', `${((value - field.min) / (field.max - field.min)) * 100}%`);
+        field.nextElementSibling.textContent = units[field.name](value);
       }
     });
-    // These only matter for an effect with several columns.
-    const isOff = { target: state.columns === 1 || state.effect === 'slide' };
-    isOff.stagger = isOff.target || state.target === 'row';
-    isOff.grouping = state.columns === 1;
-    Object.keys(isOff).forEach((name) => {
-      form.elements[name].parentElement.classList.toggle('off', isOff[name]);
-      form.elements[name].disabled = isOff[name];
+    // These only matter with several columns.
+    document.querySelectorAll('[data-many]').forEach((node) => {
+      node.hidden = state.columns === 1;
     });
     $('#name').textContent = state.effect;
     document.querySelectorAll('#list button').forEach((node) => {
       node.setAttribute('aria-pressed', String(node.dataset.name === state.effect));
     });
-    // Show the current effect in the list, but don't scroll the page.
+    // Bring the current effect into view, but don't scroll the page.
     const list = $('#list');
-    const current = list.querySelector('[aria-pressed="true"]');
-    const [box, item] = [list, current].map((node) => node.getBoundingClientRect());
-    if (item.top < box.top || item.bottom > box.bottom) {
-      list.scrollTop += item.top - box.top - box.height / 3;
+    const [box, item] = [list, list.querySelector('[aria-pressed="true"]')].map((node) => node.getBoundingClientRect());
+    if (item.width && (item.left < box.left || item.right > box.right)) {
+      list.scrollTo({ left: list.scrollLeft + item.left - box.left - (box.width - item.width) / 2, behavior: 'smooth' });
     }
     printCode();
   };
@@ -322,30 +325,42 @@ ${[1, 2, 3]
   /* The list of effects */
   const { names } = SlidermEffects;
   const starts = Object.values(groups).map((name) => names.indexOf(name));
-  const button = (name) => `<button type="button" data-name="${name}" aria-pressed="false">${name}</button>`;
-  $('#list').innerHTML = `<section><h3>Without an effect</h3>${button('slide')}</section>${Object.keys(groups)
-    .map((title, i) => `<section><h3>${title}</h3>${names.slice(starts[i], starts[i + 1]).map(button).join('')}</section>`)
+  const tabs = ['All', ...Object.keys(groups)];
+  $('#tabs').innerHTML = tabs.map((title, i) => `<button type="button" data-tab="${i}" aria-pressed="${!i}">${title}</button>`).join('');
+  // The pictures are in one file, ten in a row.
+  $('#list').innerHTML = `${['slide', ...names]
+    .map((name, i) => `<button type="button" data-name="${name}" aria-pressed="false"><i style="background-position:${((i % 10) / 9) * 100}% ${(Math.floor(i / 10) / 11) * 100}%"></i>${name}</button>`)
     .join('')}<p hidden>No effect has this name.</p>`;
+  const thumbs = [...document.querySelectorAll('#list button')];
+  let tab = 0;
+  const filter = () => {
+    const text = $('#search').value.trim().toLowerCase().replace(/\s+/g, '-');
+    thumbs.forEach((node, i) => {
+      const isInTab = !tab || (i > starts[tab - 1] && i <= (starts[tab] ?? names.length));
+      node.hidden = !isInTab || !node.dataset.name.includes(text);
+    });
+    document.querySelectorAll('#tabs button').forEach((node, i) => node.setAttribute('aria-pressed', String(i === tab)));
+    $('#list p').hidden = thumbs.some((node) => !node.hidden);
+    $('#list').scrollLeft = 0;
+  };
+  $('#tabs').addEventListener('click', ({ target }) => {
+    if (target.dataset.tab) {
+      tab = Number(target.dataset.tab);
+      $('#search').value = '';
+      filter();
+    }
+  });
 
   $('#list').addEventListener('click', ({ target }) => {
-    const { name } = target.dataset;
+    const { name } = target.closest('button')?.dataset ?? {};
     if (name) {
       update({ effect: name, grouping: state.grouping || (name !== 'slide' && state.columns > 1) }, true);
       save();
     }
   });
-  $('#search').addEventListener('input', ({ target }) => {
-    const text = target.value.trim().toLowerCase().replace(/\s+/g, '-');
-    let count = 0;
-    document.querySelectorAll('#list section').forEach((section) => {
-      const found = [...section.querySelectorAll('button')].filter((node) => {
-        node.hidden = !node.dataset.name.includes(text);
-        return !node.hidden;
-      });
-      section.hidden = !found.length;
-      count += found.length;
-    });
-    $('#list p').hidden = count > 0;
+  $('#search').addEventListener('input', () => {
+    tab = 0;
+    filter();
   });
 
   /* A tour of some effects, until someone touches the playground */
@@ -364,7 +379,7 @@ ${[1, 2, 3]
     }
     isShowing = isOn;
     clearInterval(tour);
-    toggle.textContent = isOn ? 'Stop the tour' : 'Play a tour';
+    toggle.textContent = isOn ? 'Stop tour' : 'Play tour';
     if (isOn) {
       next();
       tour = setInterval(next, 3200);
@@ -374,18 +389,14 @@ ${[1, 2, 3]
   };
   const canMove = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   toggle.hidden = !canMove;
-  toggle.textContent = 'Play a tour';
+  toggle.textContent = 'Play tour';
   toggle.addEventListener('click', () => setTour(!isShowing));
   ['pointerdown', 'keydown', 'focusin'].forEach((name) => {
     document.addEventListener(name, ({ target }) => {
-      if (target !== toggle && target.closest?.('#playground, .mark')) {
+      if (target !== toggle && target.closest?.('#playground')) {
         setTour(false);
       }
     });
-  });
-
-  document.querySelectorAll('[data-go]').forEach((node) => {
-    node.addEventListener('click', () => slider.slideTo(node.dataset.go));
   });
 
   /* Get code */
@@ -396,7 +407,7 @@ ${[1, 2, 3]
     get.textContent = isOpen ? 'Hide code' : 'Get code';
     $('#code').hidden = !isOpen;
     if (isOpen) {
-      get.scrollIntoView({ block: 'start' });
+      $('#code').scrollIntoView({ block: 'start' });
     }
   });
   $('#format').addEventListener('input', printCode);
@@ -419,6 +430,18 @@ ${[1, 2, 3]
   });
 
   update({});
+
+  /* The photo in 3D */
+  $('#depth').innerHTML = wrap('depth-example', slides('assets/img/'));
+  const depth = new Sliderm('.depth-example', {
+    columns: 1,
+    effect: 'depth',
+    spacing: 0,
+    duration: 1400,
+    pagination: false,
+    extensions: [SlidermEffects],
+  });
+  depth.slideTo(3);
   if (canMove && !isLinked) {
     setTimeout(() => setTour(true), 900);
   }

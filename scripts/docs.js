@@ -23,13 +23,12 @@ fs.mkdirSync(lib);
 
 // Their sizes
 const home = read(docs, 'index.html').replace(
-  /<!--size (\S+)-->.*/g,
-  (_, name) => {
-    const file = fs.readFileSync(path.join(lib, name));
-    const [size, zipped] = [file, zlib.gzipSync(file)].map(
-      ({ length }) => `<td class="n">${(length / 1000).toFixed(1)} KB</td>`,
-    );
-    return `<!--size ${name}-->${size}${zipped}</tr>`;
+  /<!--size (.+?)-->.*?<!--\/size-->/g,
+  (_, names) => {
+    const size = names
+      .split(' ')
+      .reduce((sum, name) => sum + zlib.gzipSync(fs.readFileSync(path.join(lib, name))).length, 0);
+    return `<!--size ${names}-->${Math.round(size / 1000)}<!--/size-->`;
   },
 );
 fs.writeFileSync(path.join(docs, 'index.html'), home);
