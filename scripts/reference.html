@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Made from README.md by scripts/docs.js. Don't edit docs/reference/index.html. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm docs: options, effects, methods and events</title>
+  <meta name="description" content="How to install Sliderm, and all of its options, effects, methods and events.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="night">
+  <header class="wrap bar">
+    <a class="home" href="../" aria-label="Sliderm, home">Slider<b>m</b></a>
+    <a href="../#playground">Playground</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+  </header>
+</div>
+<div class="wrap manual">
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      {{toc}}
+    </ul>
+  </nav>
+  <main id="content">
+<h1>Docs</h1>
+<p>Prefer to try things out? The <a href="../">playground</a> writes the code for you.</p>
+{{content}}
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <p>Sliderm is made by <a href="https://terryl.in">Terry Lin</a> and released under the MIT license.</p>
+  </div>
+</footer>
+<script>
+// Mark the section that is being read.
+const links = [...document.querySelectorAll('.toc a')];
+const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+const mark = () => {
+  const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
+  links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+};
+document.addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>

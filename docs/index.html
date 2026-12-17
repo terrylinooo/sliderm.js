@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm: slider and carousel JavaScript library with 118 effects</title>
+  <meta name="description" content="A slider and carousel library without dependencies. Try 118 effects and every option in the browser, then copy the code.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sliderm: slider and carousel JavaScript library">
+  <meta property="og:description" content="Try 118 effects and every option in the browser, then copy the code.">
+  <meta property="og:url" content="https://terrylinooo.github.io/sliderm.js/">
+  <meta property="og:image" content="https://terrylinooo.github.io/sliderm.js/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="lib/sliderm.css">
+  <link rel="stylesheet" href="lib/sliderm-lightbox.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Sliderm","description":"A slider and carousel JavaScript library without dependencies.","codeRepository":"https://github.com/terrylinooo/sliderm.js","url":"https://terrylinooo.github.io/sliderm.js/","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}
+  </script>
+</head>
+<body>
+<a class="skip" href="#playground">Skip to the playground</a>
+<div class="night">
+  <header class="wrap bar">
+    <a class="home" href="./" aria-label="Sliderm, home">Slider<b>m</b></a>
+    <a href="reference/">Docs</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="mark">
+        <button type="button" data-go="&lt;" aria-label="Previous photo"></button>
+        <h1 aria-label="Sliderm"></h1>
+        <button type="button" data-go="&gt;" aria-label="Next photo"></button>
+      </div>
+      <div>
+        <p class="lead">A slider and carousel for any website. No dependencies, and 118 optional effects to change the slides.</p>
+        <div class="command"><code id="install">npm install sliderm</code><button type="button" data-copy="install">Copy</button></div>
+      </div>
+    </div>
+
+    <main id="playground">
+      <div class="play">
+        <div>
+          <div class="stage" id="stage"></div>
+          <div class="now"><span>Effect: <code id="name">slide</code></span><button type="button" class="plain" id="show" hidden></button></div>
+        </div>
+        <div class="picker"><div>
+          <input type="search" id="search" placeholder="Find an effect" aria-label="Find an effect" autocomplete="off">
+          <div class="list" id="list"></div>
+        </div></div>
+      </div>
+
+      <form class="settings" id="settings">
+        <fieldset>
+          <legend>Layout</legend>
+          <label>Columns <select name="columns"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          <label>Spacing <output></output><input type="range" name="spacing" min="0" max="40" step="2"></label>
+          <label>Slide by <select name="grouping"><option value="">One item</option><option value="1">Whole row</option></select></label>
+          <label>Fewer columns on phones <input type="checkbox" name="breakpoint"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Movement</legend>
+          <label>Duration <output></output><input type="range" name="duration" min="200" max="3000" step="100"></label>
+          <label>Effect on <select name="target"><option value="slide">Each slide</option><option value="row">The whole row</option></select></label>
+          <label>Delay <output></output><input type="range" name="stagger" min="0" max="0.9" step="0.1"></label>
+          <label>Loop <input type="checkbox" name="loop"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Controls</legend>
+          <label>Arrows <input type="checkbox" name="arrow"></label>
+          <label>Autoplay <input type="checkbox" name="autoplay"></label>
+          <label>Lightbox <select name="lightbox"><option value="">Off</option><option value="image">Click the photo</option><option value="button">Corner button</option></select></label>
+        </fieldset>
+        <fieldset>
+          <legend>Pagination</legend>
+          <label>Dots <input type="checkbox" name="pagination"></label>
+          <label>Border color <input type="color" name="color"></label>
+          <label>Current page <input type="color" name="activeColor"></label>
+        </fieldset>
+      </form>
+
+      <section class="get" aria-label="Code">
+        <button type="button" class="primary" id="get" aria-expanded="false" aria-controls="code">Get code</button>
+        <p>Every option, with the settings from above.</p>
+        <div class="code" id="code" hidden>
+          <form class="tabs" id="format">
+            <label><input type="radio" name="scope" value="all" checked> All options</label>
+            <label><input type="radio" name="scope" value="changed"> Only what I changed</label>
+            <span></span>
+            <label><input type="radio" name="source" value="npm" checked> npm</label>
+            <label><input type="radio" name="source" value="cdn"> Script tag</label>
+            <button type="button" class="copy" data-copy="output">Copy</button>
+          </form>
+          <pre tabindex="0" aria-label="Generated code"><code id="output"></code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="wrap facts">
+  <section>
+    <h2>Load only what you use</h2>
+    <p>The slider works on its own. The effects and the lightbox are separate files.</p>
+    <table>
+      <thead><tr><th>File</th><th class="n">Size</th><th class="n">Gzipped</th></tr></thead>
+      <tbody>
+        <tr><td><code>sliderm.js</code></td><!--size sliderm.js--><td class="n">25.3 KB</td><td class="n">8.1 KB</td></tr>
+        <tr><td><code>sliderm.css</code></td><!--size sliderm.css--><td class="n">16.2 KB</td><td class="n">8.9 KB</td></tr>
+        <tr><td><code>sliderm-effects.js</code></td><!--size sliderm-effects.js--><td class="n">53.8 KB</td><td class="n">17.3 KB</td></tr>
+        <tr><td><code>sliderm-lightbox.js</code></td><!--size sliderm-lightbox.js--><td class="n">6.2 KB</td><td class="n">2.6 KB</td></tr>
+        <tr><td><code>sliderm-lightbox.css</code></td><!--size sliderm-lightbox.css--><td class="n">3.8 KB</td><td class="n">1.1 KB</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Turn a photo into a 3D scene</h2>
+    <div class="pair">
+      <img src="assets/img/lighthouse.jpg" alt="A lighthouse on rocks at sunset" width="960" height="540" loading="lazy">
+      <img src="assets/img/lighthouse-depth.jpg" alt="Its depth map: near rocks are white, the sky is black" width="800" height="450" loading="lazy">
+    </div>
+    <p>Add a depth map to an image, and the six <code>depth</code> effects move a camera through it. White is near, black is far.</p>
+    <pre class="light-code"><code>&lt;img src="photo.jpg" data-depth="photo-depth.jpg"&gt;</code></pre>
+  </section>
+  <section>
+    <h2>Works without a mouse</h2>
+    <p>Arrows and dots are real buttons with names. Hidden slides stay out of the tab order. People who ask their system for less motion don't get effects or autoplay.</p>
+    <p><a href="reference/#accessibility">Read about accessibility</a></p>
+  </section>
+  <section>
+    <h2>Written in TypeScript</h2>
+    <p>The types come with the package, so your editor completes every option. Your own effects or controls are functions you pass as extensions.</p>
+    <p><a href="reference/">Read the docs</a></p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Sliderm is made by <a href="https://terryl.in">Terry Lin</a> and released under the MIT license. Terry also writes about <a href="https://terryl.in/en/blog">3D and AI research</a> and builds PCDIY, with <a href="https://pcdiy.com/en">online image tools</a> to compress, resize and convert the pictures for your slides.</p>
+    <p><small>Photos, all CC0: <a href="https://stocksnap.io/photo/cat-kitten-0A5CNJCGRF">kitten</a> by Nirzar Pangarkar, <a href="https://www.rawpixel.com/image/11189509/nature-forest-path-woods-walkway">forest</a> from rawpixel, <a href="https://stocksnap.io/photo/lighthouse-coast-WG38TMPY6E">lighthouse</a> by Holly's Coastal View, <a href="https://stocksnap.io/photo/mountain-lake-5IGV8IZMBT">lake</a> by Aukje Leermakers, <a href="https://stocksnap.io/photo/city-streets-MSVLDUQDB6">street</a> by Jeffrey Betts, <a href="https://stocksnap.io/photo/waterfall-nature-Q7STENMU1K">waterfall</a> by Elliott Chau.</small></p>
+  </div>
+</footer>
+<script src="lib/sliderm.js"></script>
+<script src="lib/sliderm-effects.js"></script>
+<script src="lib/sliderm-lightbox.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

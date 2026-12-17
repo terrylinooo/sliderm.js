@@ -11,7 +11,7 @@ Sliderm is a slider & carousel JavaScript library. `sliderm.js` is about 25 KB (
 
 ## Demo
 
-Try it yourself on [JSFiddle](https://jsfiddle.net/terrylinooo/neqvwbru/).
+Try the effects and all options in the [playground](https://terrylinooo.github.io/sliderm.js/), which writes the code for you. There is also a demo on [JSFiddle](https://jsfiddle.net/terrylinooo/neqvwbru/).
 
 ## Features
 
@@ -53,7 +53,7 @@ Or include the files of the `dist` directory in your HTML document. `Sliderm` is
 
 ## Examples
 
-The HTML makeup is required for intializing sliderm.
+This HTML structure is required.
 
 #### HTML
 
