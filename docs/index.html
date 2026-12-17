@@ -1,11 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-root="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sliderm: slider and carousel JavaScript library with 118 effects</title>
   <meta name="description" content="A slider and carousel library without dependencies. Try 118 effects and every option in the browser, then copy the code.">
   <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sliderm: slider and carousel JavaScript library">
   <meta property="og:description" content="Try 118 effects and every option in the browser, then copy the code.">
@@ -19,7 +35,7 @@
   <link rel="stylesheet" href="lib/sliderm-lightbox.css">
   <link rel="stylesheet" href="assets/site.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Sliderm","description":"A slider and carousel JavaScript library without dependencies.","codeRepository":"https://github.com/terrylinooo/sliderm.js","url":"https://terrylinooo.github.io/sliderm.js/","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Sliderm","description":"A slider and carousel JavaScript library without dependencies.","codeRepository":"https://github.com/terrylinooo/sliderm.js","url":"https://terrylinooo.github.io/sliderm.js/","inLanguage":"en","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}
   </script>
 </head>
 <body>
@@ -27,14 +43,18 @@
 <div class="hero">
   <div class="glow" aria-hidden="true"><div style="background-image:url(assets/img/kitten-glow.jpg)"></div><div style="background-image:url(assets/img/forest-glow.jpg)"></div><div style="background-image:url(assets/img/lighthouse-glow.jpg)"></div><div style="background-image:url(assets/img/lake-glow.jpg)"></div><div style="background-image:url(assets/img/street-glow.jpg)"></div><div style="background-image:url(assets/img/waterfall-glow.jpg)"></div></div>
   <header class="wrap bar">
-    <a class="home" id="mark" href="./" aria-label="Sliderm, home"></a>
+    <a class="home" id="mark" dir="ltr" href="./" aria-label="Sliderm, home"></a>
     <a href="reference/">Docs</a>
     <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="Language: English">English</summary>
+      <nav aria-label="Language"><a href="./" lang="en" hreflang="en" aria-current="true">English</a><a href="zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="ja/" lang="ja" hreflang="ja">日本語</a><a href="ko/" lang="ko" hreflang="ko">한국어</a><a href="fr/" lang="fr" hreflang="fr">Français</a><a href="de/" lang="de" hreflang="de">Deutsch</a><a href="es/" lang="es" hreflang="es">Español</a><a href="pt/" lang="pt" hreflang="pt">Português</a><a href="it/" lang="it" hreflang="it">Italiano</a><a href="ru/" lang="ru" hreflang="ru">Русский</a><a href="tr/" lang="tr" hreflang="tr">Türkçe</a><a href="ar/" lang="ar" hreflang="ar">العربية</a><a href="vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="id/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
   </header>
   <main class="wrap" id="playground">
     <div class="title">
       <h1>A JavaScript slider with 118&nbsp;ways to change a slide</h1>
-      <div class="command"><code id="install">npm install sliderm</code><button type="button" class="copy" data-copy="install">Copy</button></div>
+      <div class="command" dir="ltr"><code id="install">npm install sliderm</code><button type="button" class="copy" data-copy="install">Copy</button></div>
     </div>
     <div class="desk">
       <div class="stage" id="stage"></div>
@@ -65,7 +85,7 @@
           <div class="seg"><label><input type="radio" name="source" value="npm" checked><span>npm</span></label><label><input type="radio" name="source" value="cdn"><span>Script tag</span></label></div>
           <button type="button" class="copy" data-copy="output">Copy</button>
         </form>
-        <pre tabindex="0" aria-label="Generated code"><code id="output"></code></pre>
+        <pre dir="ltr" tabindex="0" role="region" aria-label="Generated code"><code id="output"></code></pre>
       </section>
     </div>
   </main>
@@ -75,7 +95,7 @@
   <div>
     <h2>A flat photo becomes a 3D scene</h2>
     <p>Give the image a depth map, where white is near and black is far. The slider then moves a camera through the photo. Move your pointer over the picture to look around.</p>
-    <pre><code>&lt;img src="photo.jpg" data-depth="photo-depth.jpg"&gt;</code></pre>
+    <pre dir="ltr"><code>&lt;img src="photo.jpg" data-depth="photo-depth.jpg"&gt;</code></pre>
   </div>
   <div class="view"><div id="depth"></div><img src="assets/img/lighthouse-depth.jpg" alt="The depth map of the photo" width="800" height="450" loading="lazy"></div>
 </section>
@@ -84,9 +104,9 @@
   <h2>Load only the parts you use</h2>
   <p>No dependencies. Sizes are for JavaScript and CSS together, gzipped.</p>
   <ul>
-    <li><b><!--size sliderm.js sliderm.css-->17<!--/size--> <small>KB</small></b><h3>The slider</h3><p>Columns, touch, loop, autoplay, arrows and dots.</p></li>
-    <li><b><!--size sliderm-effects.js-->18<!--/size--> <small>KB</small></b><h3>Effects</h3><p>All 118, for one photo or a row of them.</p></li>
-    <li><b><!--size sliderm-lightbox.js sliderm-lightbox.css-->4<!--/size--> <small>KB</small></b><h3>Lightbox</h3><p>Opens a photo in full size, with arrow keys and swipes.</p></li>
+    <li><b>17 <small>KB</small></b><h3>The slider</h3><p>Columns, touch, loop, autoplay, arrows and dots.</p></li>
+    <li><b>18 <small>KB</small></b><h3>Effects</h3><p>All 118, for one photo or a row of them.</p></li>
+    <li><b>4 <small>KB</small></b><h3>Lightbox</h3><p>Opens a photo in full size, with arrow keys and swipes.</p></li>
   </ul>
 </div></section>
 
@@ -111,6 +131,7 @@
   <p>Sliderm is released under the MIT license.</p>
   <nav aria-label="Footer"><a href="reference/">Docs</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
 </div></footer>
+<script type="application/json" id="texts">{"all":"All","objects":"3D objects","movements":"Movements","pieces":"Pieces","shapes":"Shapes","shaders":"Shader effects","photos":"3D photos","none":"No effect has this name.","playTour":"Play tour","stopTour":"Stop tour","getCode":"Get code","hideCode":"Hide code","copied":"Copied","pressCopy":"Press Ctrl+C","html":"The HTML for it:","px":"px","ms":"ms","photo":{"kitten":["Kitten","A kitten with blue eyes on a couch"],"forest":["Forest","A path through a forest in autumn"],"lighthouse":["Lighthouse","A lighthouse on rocks at sunset"],"lake":["Lake","A turquoise lake below snowy mountains"],"street":["Street","A city street seen from above"],"waterfall":["Waterfall","A waterfall between mossy rocks"]},"labels":{"carousel":"Carousel","slide":"Slide {index} of {total}","previous":"Previous slide","next":"Next slide","pagination":"Pagination","page":"Go to page {index}","enlarge":"Enlarge image {index}","close":"Close"}}</script>
 <script src="lib/sliderm.js"></script>
 <script src="lib/sliderm-effects.js"></script>
 <script src="lib/sliderm-lightbox.js"></script>

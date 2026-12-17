@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm: library JavaScript slider & carousel dengan 118 efek</title>
+  <meta name="description" content="Library slider dan carousel tanpa dependensi. Coba 118 efek dan semua opsi langsung di browser, lalu salin kodenya.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/id/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sliderm: library JavaScript untuk slider dan carousel">
+  <meta property="og:description" content="Coba 118 efek dan semua opsi langsung di browser, lalu salin kodenya.">
+  <meta property="og:url" content="https://terrylinooo.github.io/sliderm.js/id/">
+  <meta property="og:image" content="https://terrylinooo.github.io/sliderm.js/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101917">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../lib/sliderm.css">
+  <link rel="stylesheet" href="../lib/sliderm-lightbox.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Sliderm","description":"A slider and carousel JavaScript library without dependencies.","codeRepository":"https://github.com/terrylinooo/sliderm.js","url":"https://terrylinooo.github.io/sliderm.js/id/","inLanguage":"id","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}
+  </script>
+</head>
+<body>
+<a class="skip" href="#playground">Langsung ke playground</a>
+<div class="hero">
+  <div class="glow" aria-hidden="true"><div style="background-image:url(../assets/img/kitten-glow.jpg)"></div><div style="background-image:url(../assets/img/forest-glow.jpg)"></div><div style="background-image:url(../assets/img/lighthouse-glow.jpg)"></div><div style="background-image:url(../assets/img/lake-glow.jpg)"></div><div style="background-image:url(../assets/img/street-glow.jpg)"></div><div style="background-image:url(../assets/img/waterfall-glow.jpg)"></div></div>
+  <header class="wrap bar">
+    <a class="home" id="mark" dir="ltr" href="./" aria-label="Sliderm, beranda"></a>
+    <a href="reference/">Dokumentasi</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="Bahasa: Bahasa Indonesia">Bahasa Indonesia</summary>
+      <nav aria-label="Bahasa"><a href="../" lang="en" hreflang="en">English</a><a href="../zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/" lang="id" hreflang="id" aria-current="true">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+  <main class="wrap" id="playground">
+    <div class="title">
+      <h1>Slider JavaScript dengan 118&nbsp;cara mengganti slide</h1>
+      <div class="command" dir="ltr"><code id="install">npm install sliderm</code><button type="button" class="copy" data-copy="install">Salin</button></div>
+    </div>
+    <div class="desk">
+      <div class="stage" id="stage"></div>
+      <form class="panel" id="settings" aria-label="Pengaturan">
+        <fieldset class="row"><legend>Kolom</legend><div class="seg"><label><input type="radio" name="columns" value="1"><span>1</span></label><label><input type="radio" name="columns" value="2"><span>2</span></label><label><input type="radio" name="columns" value="3"><span>3</span></label><label><input type="radio" name="columns" value="4"><span>4</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>Geser per</legend><div class="seg"><label><input type="radio" name="grouping" value=""><span>Item</span></label><label><input type="radio" name="grouping" value="1"><span>Baris penuh</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>Efek pada</legend><div class="seg"><label><input type="radio" name="target" value="slide"><span>Tiap slide</span></label><label><input type="radio" name="target" value="row"><span>Baris</span></label></div></fieldset>
+        <label class="row" data-many>Jeda<span class="slide"><input type="range" name="stagger" min="0" max="0.9" step="0.1"><output></output></span></label>
+        <label class="row">Durasi<span class="slide"><input type="range" name="duration" min="200" max="3000" step="100"><output></output></span></label>
+        <label class="row">Jarak<span class="slide"><input type="range" name="spacing" min="0" max="40" step="2"><output></output></span></label>
+        <fieldset class="row"><legend>Lightbox</legend><div class="seg"><label><input type="radio" name="lightbox" value=""><span>Mati</span></label><label><input type="radio" name="lightbox" value="image"><span>Foto</span></label><label><input type="radio" name="lightbox" value="button"><span>Tombol</span></label></div></fieldset>
+        <div class="row"><span>Titik</span><span class="colors"><label><input type="color" name="color">Tepi</label><label><input type="color" name="activeColor">Saat ini</label></span></div>
+        <div class="chips"><label><input type="checkbox" name="arrow"><span>Panah</span></label><label><input type="checkbox" name="pagination"><span>Titik</span></label><label><input type="checkbox" name="loop"><span>Loop</span></label><label><input type="checkbox" name="autoplay"><span>Putar otomatis</span></label><label><input type="checkbox" name="breakpoint"><span>Responsif</span></label></div>
+        <button type="button" class="get" id="get" aria-expanded="false" aria-controls="code">Ambil kode</button>
+      </form>
+      <section class="film" aria-label="Efek">
+        <header>
+          <h2 id="name">slide</h2>
+          <div class="tabs" id="tabs"></div>
+          <input type="search" id="search" placeholder="Cari efek" aria-label="Cari efek" autocomplete="off">
+          <button type="button" class="tour" id="show" hidden></button>
+        </header>
+        <div class="strip" id="list"></div>
+      </section>
+      <section class="code" id="code" aria-label="Kode" hidden>
+        <form id="format">
+          <div class="seg"><label><input type="radio" name="scope" value="all" checked><span>Semua opsi</span></label><label><input type="radio" name="scope" value="changed"><span>Hanya perubahan saya</span></label></div>
+          <div class="seg"><label><input type="radio" name="source" value="npm" checked><span>npm</span></label><label><input type="radio" name="source" value="cdn"><span>Tag script</span></label></div>
+          <button type="button" class="copy" data-copy="output">Salin</button>
+        </form>
+        <pre dir="ltr" tabindex="0" role="region" aria-label="Kode yang dihasilkan"><code id="output"></code></pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<section class="wrap depth">
+  <div>
+    <h2>Foto datar menjadi adegan 3D</h2>
+    <p>Tambahkan depth map ke gambar, dengan putih berarti dekat dan hitam berarti jauh. Slider lalu menggerakkan kamera menembus foto. Gerakkan pointer di atas gambar untuk melihat sekeliling.</p>
+    <pre dir="ltr"><code>&lt;img src="photo.jpg" data-depth="photo-depth.jpg"&gt;</code></pre>
+  </div>
+  <div class="view"><div id="depth"></div><img src="../assets/img/lighthouse-depth.jpg" alt="Depth map dari foto tersebut" width="800" height="450" loading="lazy"></div>
+</section>
+
+<section class="parts"><div class="wrap">
+  <h2>Muat hanya bagian yang Anda gunakan</h2>
+  <p>Tanpa dependensi. Ukuran mencakup JavaScript dan CSS sekaligus, dengan gzip.</p>
+  <ul>
+    <li><b>17 <small>KB</small></b><h3>Slider</h3><p>Kolom, sentuhan, loop, putar otomatis, panah, dan titik paginasi.</p></li>
+    <li><b>18 <small>KB</small></b><h3>Efek</h3><p>Semua 118 efek, untuk satu foto atau sebaris foto.</p></li>
+    <li><b>4 <small>KB</small></b><h3>Lightbox</h3><p>Membuka foto dalam ukuran penuh, dengan tombol panah dan gestur geser.</p></li>
+  </ul>
+</div></section>
+
+<section class="wrap about" aria-label="Tentang penulis">
+  <p>Sliderm dibuat oleh <a href="https://terryl.in">Terry Lin</a> dengan lisensi MIT. Terry juga menulis tentang <a href="https://terryl.in/id/blog">riset 3D dan AI</a> dan membuat PCDIY, yang menyediakan <a href="https://pcdiy.com">alat edit gambar online</a> untuk mengompres, mengubah ukuran, dan mengonversi gambar untuk slide Anda.</p>
+</section>
+
+<div class="wrap two">
+  <section>
+    <h2>Dirancang untuk keyboard dan pembaca layar</h2>
+    <p>Panah dan titik paginasi adalah tombol sungguhan yang memiliki nama. Slide yang tersembunyi tidak masuk dalam urutan tab. Pengguna yang memilih pengurangan gerakan di sistemnya tidak akan mendapatkan efek atau putar otomatis.</p>
+    <p><a href="reference/#aksesibilitas">Baca tentang aksesibilitas</a></p>
+  </section>
+  <section>
+    <h2>Ditulis dalam TypeScript</h2>
+    <p>Definisi tipe sudah disertakan dalam paket, sehingga editor Anda dapat melengkapi setiap opsi secara otomatis. Tambahkan efek atau kontrol Anda sendiri sebagai fungsi biasa.</p>
+    <p><a href="reference/">Baca dokumentasi</a></p>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <p>Sliderm dirilis dengan lisensi MIT.</p>
+  <nav aria-label="Footer"><a href="reference/">Dokumentasi</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script type="application/json" id="texts">{"all":"Semua","objects":"Objek 3D","movements":"Gerakan","pieces":"Kepingan","shapes":"Bentuk","shaders":"Efek shader","photos":"Foto 3D","none":"Tidak ada efek dengan nama ini.","playTour":"Putar tur","stopTour":"Hentikan tur","getCode":"Ambil kode","hideCode":"Sembunyikan kode","copied":"Tersalin","pressCopy":"Tekan Ctrl+C","html":"HTML untuk slider ini:","px":"px","ms":"ms","photo":{"kitten":["Anak kucing","Anak kucing bermata biru di atas sofa"],"forest":["Hutan","Jalan setapak menembus hutan pada musim gugur"],"lighthouse":["Mercusuar","Mercusuar di atas bebatuan saat matahari terbenam"],"lake":["Danau","Danau berwarna toska di bawah pegunungan bersalju"],"street":["Jalan","Jalan kota dilihat dari atas"],"waterfall":["Air terjun","Air terjun di antara bebatuan berlumut"]},"labels":{"carousel":"Carousel","slide":"Slide {index} dari {total}","previous":"Slide sebelumnya","next":"Slide berikutnya","pagination":"Paginasi","page":"Ke halaman {index}","enlarge":"Perbesar gambar {index}","close":"Tutup"}}</script>
+<script src="../lib/sliderm.js"></script>
+<script src="../lib/sliderm-effects.js"></script>
+<script src="../lib/sliderm-lightbox.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

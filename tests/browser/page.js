@@ -372,7 +372,11 @@ const tests = {
       const copies = places(find('[inert] img'));
       check(`${title} has its areas`, find('[inert] > div').length, target === 'row' ? 1 : 3);
       check(`${title} uses WebGL`, find('[inert] canvas').length, effect === 'fade' ? 0 : 1);
-      check(`${title} is where the slides are`, [...new Set(copies)].sort(), shown.sort());
+      check(
+        `${title} is where the slides are`,
+        [...new Set(copies)].sort((a, b) => a.localeCompare(b)),
+        shown.sort((a, b) => a.localeCompare(b)),
+      );
       await wait(250);
       check(`${title} ends`, [find('[inert]').length, visible()], [0, '456']);
       close();

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm : slider et carrousel JavaScript avec 118 effets</title>
+  <meta name="description" content="Bibliothèque de slider et de carrousel sans dépendances. Essayez 118 effets et toutes les options dans le navigateur, puis copiez le code.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/fr/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sliderm : bibliothèque JavaScript de slider et de carrousel">
+  <meta property="og:description" content="Essayez 118 effets et toutes les options dans le navigateur, puis copiez le code.">
+  <meta property="og:url" content="https://terrylinooo.github.io/sliderm.js/fr/">
+  <meta property="og:image" content="https://terrylinooo.github.io/sliderm.js/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101917">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../lib/sliderm.css">
+  <link rel="stylesheet" href="../lib/sliderm-lightbox.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Sliderm","description":"A slider and carousel JavaScript library without dependencies.","codeRepository":"https://github.com/terrylinooo/sliderm.js","url":"https://terrylinooo.github.io/sliderm.js/fr/","inLanguage":"fr","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}
+  </script>
+</head>
+<body>
+<a class="skip" href="#playground">Aller au playground</a>
+<div class="hero">
+  <div class="glow" aria-hidden="true"><div style="background-image:url(../assets/img/kitten-glow.jpg)"></div><div style="background-image:url(../assets/img/forest-glow.jpg)"></div><div style="background-image:url(../assets/img/lighthouse-glow.jpg)"></div><div style="background-image:url(../assets/img/lake-glow.jpg)"></div><div style="background-image:url(../assets/img/street-glow.jpg)"></div><div style="background-image:url(../assets/img/waterfall-glow.jpg)"></div></div>
+  <header class="wrap bar">
+    <a class="home" id="mark" dir="ltr" href="./" aria-label="Sliderm, accueil"></a>
+    <a href="reference/">Documentation</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="Langue: Français">Français</summary>
+      <nav aria-label="Langue"><a href="../" lang="en" hreflang="en">English</a><a href="../zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../fr/" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+  <main class="wrap" id="playground">
+    <div class="title">
+      <h1>Un slider JavaScript avec 118&nbsp;façons de changer de slide</h1>
+      <div class="command" dir="ltr"><code id="install">npm install sliderm</code><button type="button" class="copy" data-copy="install">Copier</button></div>
+    </div>
+    <div class="desk">
+      <div class="stage" id="stage"></div>
+      <form class="panel" id="settings" aria-label="Réglages">
+        <fieldset class="row"><legend>Colonnes</legend><div class="seg"><label><input type="radio" name="columns" value="1"><span>1</span></label><label><input type="radio" name="columns" value="2"><span>2</span></label><label><input type="radio" name="columns" value="3"><span>3</span></label><label><input type="radio" name="columns" value="4"><span>4</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>Défiler par</legend><div class="seg"><label><input type="radio" name="grouping" value=""><span>Élément</span></label><label><input type="radio" name="grouping" value="1"><span>Rangée</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>Effet sur</legend><div class="seg"><label><input type="radio" name="target" value="slide"><span>Chaque slide</span></label><label><input type="radio" name="target" value="row"><span>Rangée</span></label></div></fieldset>
+        <label class="row" data-many>Décalage<span class="slide"><input type="range" name="stagger" min="0" max="0.9" step="0.1"><output></output></span></label>
+        <label class="row">Durée<span class="slide"><input type="range" name="duration" min="200" max="3000" step="100"><output></output></span></label>
+        <label class="row">Espacement<span class="slide"><input type="range" name="spacing" min="0" max="40" step="2"><output></output></span></label>
+        <fieldset class="row"><legend>Lightbox</legend><div class="seg"><label><input type="radio" name="lightbox" value=""><span>Non</span></label><label><input type="radio" name="lightbox" value="image"><span>Photo</span></label><label><input type="radio" name="lightbox" value="button"><span>Bouton</span></label></div></fieldset>
+        <div class="row"><span>Points</span><span class="colors"><label><input type="color" name="color">Bordure</label><label><input type="color" name="activeColor">Actuel</label></span></div>
+        <div class="chips"><label><input type="checkbox" name="arrow"><span>Flèches</span></label><label><input type="checkbox" name="pagination"><span>Points</span></label><label><input type="checkbox" name="loop"><span>Boucle</span></label><label><input type="checkbox" name="autoplay"><span>Lecture auto</span></label><label><input type="checkbox" name="breakpoint"><span>Responsive</span></label></div>
+        <button type="button" class="get" id="get" aria-expanded="false" aria-controls="code">Obtenir le code</button>
+      </form>
+      <section class="film" aria-label="Effets">
+        <header>
+          <h2 id="name">slide</h2>
+          <div class="tabs" id="tabs"></div>
+          <input type="search" id="search" placeholder="Rechercher un effet" aria-label="Rechercher un effet" autocomplete="off">
+          <button type="button" class="tour" id="show" hidden></button>
+        </header>
+        <div class="strip" id="list"></div>
+      </section>
+      <section class="code" id="code" aria-label="Code" hidden>
+        <form id="format">
+          <div class="seg"><label><input type="radio" name="scope" value="all" checked><span>Toutes les options</span></label><label><input type="radio" name="scope" value="changed"><span>Mes modifications seulement</span></label></div>
+          <div class="seg"><label><input type="radio" name="source" value="npm" checked><span>npm</span></label><label><input type="radio" name="source" value="cdn"><span>Balise script</span></label></div>
+          <button type="button" class="copy" data-copy="output">Copier</button>
+        </form>
+        <pre dir="ltr" tabindex="0" role="region" aria-label="Code généré"><code id="output"></code></pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<section class="wrap depth">
+  <div>
+    <h2>Une photo plate devient une scène 3D</h2>
+    <p>Ajoutez à l'image une carte de profondeur, où le blanc est proche et le noir éloigné. Le slider déplace alors une caméra à travers la photo. Passez le pointeur sur l'image pour regarder autour de vous.</p>
+    <pre dir="ltr"><code>&lt;img src="photo.jpg" data-depth="photo-depth.jpg"&gt;</code></pre>
+  </div>
+  <div class="view"><div id="depth"></div><img src="../assets/img/lighthouse-depth.jpg" alt="La carte de profondeur de la photo" width="800" height="450" loading="lazy"></div>
+</section>
+
+<section class="parts"><div class="wrap">
+  <h2>Ne chargez que ce que vous utilisez</h2>
+  <p>Aucune dépendance. Les tailles indiquées sont celles du JavaScript et du CSS réunis, avec gzip.</p>
+  <ul>
+    <li><b>17 <small>KB</small></b><h3>Le slider</h3><p>Colonnes, balayage tactile, boucle, lecture automatique, flèches et points.</p></li>
+    <li><b>18 <small>KB</small></b><h3>Effets</h3><p>Les 118 effets, pour une seule photo ou toute une rangée.</p></li>
+    <li><b>4 <small>KB</small></b><h3>Lightbox</h3><p>Ouvre une photo en taille réelle, avec les touches fléchées et le balayage.</p></li>
+  </ul>
+</div></section>
+
+<section class="wrap about" aria-label="À propos de Terry Lin">
+  <p>Sliderm est développé par <a href="https://terryl.in">Terry Lin</a> et publié sous licence MIT. Terry écrit aussi sur la <a href="https://terryl.in/fr/blog">recherche sur la 3D et l'IA</a> et développe PCDIY, qui propose des <a href="https://pcdiy.com">outils d'image en ligne</a> pour compresser, redimensionner et convertir les images de vos slides.</p>
+</section>
+
+<div class="wrap two">
+  <section>
+    <h2>Conçu pour le clavier et les lecteurs d'écran</h2>
+    <p>Les flèches et les points sont de vrais boutons dotés d'un nom. Les slides masquées restent hors de l'ordre de tabulation. Les personnes qui ont demandé à leur système de réduire les animations ne voient ni effets ni lecture automatique.</p>
+    <p><a href="reference/#accessibilité">En savoir plus sur l'accessibilité</a></p>
+  </section>
+  <section>
+    <h2>Écrit en TypeScript</h2>
+    <p>Les types sont fournis avec le paquet : votre éditeur complète donc chaque option. Ajoutez vos propres effets ou contrôles sous forme de simples fonctions.</p>
+    <p><a href="reference/">Lire la documentation</a></p>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <p>Sliderm est publié sous licence MIT.</p>
+  <nav aria-label="Pied de page"><a href="reference/">Documentation</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script type="application/json" id="texts">{"all":"Tous","objects":"Objets 3D","movements":"Mouvements","pieces":"Fragments","shapes":"Formes","shaders":"Effets de shader","photos":"Photos 3D","none":"Aucun effet ne porte ce nom.","playTour":"Lancer la visite","stopTour":"Arrêter la visite","getCode":"Obtenir le code","hideCode":"Masquer le code","copied":"Copié","pressCopy":"Appuyez sur Ctrl+C","html":"Le HTML correspondant :","px":"px","ms":"ms","photo":{"kitten":["Chaton","Un chaton aux yeux bleus sur un canapé"],"forest":["Forêt","Un chemin à travers une forêt en automne"],"lighthouse":["Phare","Un phare sur des rochers au coucher du soleil"],"lake":["Lac","Un lac turquoise au pied de montagnes enneigées"],"street":["Rue","Une rue en ville vue d'en haut"],"waterfall":["Cascade","Une cascade entre des rochers couverts de mousse"]},"labels":{"carousel":"Carrousel","slide":"Slide {index} sur {total}","previous":"Slide précédente","next":"Slide suivante","pagination":"Pagination","page":"Aller à la page {index}","enlarge":"Agrandir l'image {index}","close":"Fermer"}}</script>
+<script src="../lib/sliderm.js"></script>
+<script src="../lib/sliderm-effects.js"></script>
+<script src="../lib/sliderm-lightbox.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

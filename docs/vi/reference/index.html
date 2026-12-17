@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi" dir="ltr">
+<!-- Made from README.md and readmes/ by scripts/site/build.js. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài liệu Sliderm: tùy chọn, hiệu ứng, phương thức, sự kiện</title>
+  <meta name="description" content="Cách cài đặt Sliderm, cùng toàn bộ tùy chọn, hiệu ứng, phương thức và sự kiện.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/vi/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Chuyển đến nội dung</a>
+<div class="paper">
+  <header class="wrap bar">
+    <a class="home" href="../" dir="ltr" aria-label="Sliderm, trang chủ">Slider<span class="on"><i></i>m</span></a>
+    <a href="../#playground">Playground</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="Ngôn ngữ: Tiếng Việt">Tiếng Việt</summary>
+      <nav aria-label="Ngôn ngữ"><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi" aria-current="true">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+</div>
+<div class="wrap manual">
+  <nav class="toc" aria-label="Trên trang này">
+    <ul>
+      <li><a href="#bắt-đầu-sử-dụng">Bắt đầu sử dụng</a></li>
+      <li><a href="#ví-dụ">Ví dụ</a></li>
+      <li><a href="#tùy-chọn">Tùy chọn</a></li>
+      <li><a href="#hiệu-ứng">Hiệu ứng</a></li>
+      <li><a href="#lightbox">Lightbox</a></li>
+      <li><a href="#phương-thức">Phương thức</a></li>
+      <li><a href="#kiểu-dáng">Kiểu dáng</a></li>
+      <li><a href="#sự-kiện">Sự kiện</a></li>
+      <li><a href="#khả-năng-tiếp-cận">Khả năng tiếp cận</a></li>
+      <li><a href="#nâng-cấp-từ-1x">Nâng cấp từ 1.x</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>Tài liệu</h1>
+<p>Bạn thích thử trực tiếp hơn? <a href="../">Playground</a> sẽ viết sẵn mã cho bạn.</p>
+<h2 id="bắt-đầu-sử-dụng">Bắt đầu sử dụng</h2>
+<p>Cài đặt</p>
+<pre dir="ltr"><code>npm install sliderm
+</code></pre>
+<p>Import</p>
+<pre dir="ltr"><code class="language-javascript">import Sliderm from &#39;sliderm&#39;;
+import &#39;sliderm/dist/css/sliderm.css&#39;;
+</code></pre>
+<p>Nếu dự án của bạn có biên dịch Sass, bạn có thể import <code>sliderm/src/assets/scss/index.scss</code> thay cho tệp CSS.</p>
+<p>Hoặc nhúng các tệp trong thư mục <code>dist</code> vào tài liệu HTML. Khi đó <code>Sliderm</code> sẽ có sẵn dưới dạng biến toàn cục.</p>
+<pre dir="ltr"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./dist/css/sliderm.css&quot; /&gt;
+&lt;script src=&quot;./dist/js/sliderm.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<h2 id="ví-dụ">Ví dụ</h2>
+<p>Cấu trúc HTML sau đây là bắt buộc.</p>
+<h4 id="html">HTML</h4>
+<pre dir="ltr"><code class="language-html">&lt;div class=&quot;sliderm your-class-name&quot;&gt;
+  &lt;div class=&quot;sliderm__slider&quot;&gt;
+    &lt;div class=&quot;sliderm__slides&quot;&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/1.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/2.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/3.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/4.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/5.jpg&quot; /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h4 id="javascript">JavaScript</h4>
+<pre dir="ltr"><code class="language-javascript">const sliderm = new Sliderm(&#39;.your-class-name&#39;, {
+  arrow: true,
+  pagination: true,
+  grouping: false,
+  loop: true,
+  preview: false,
+  columns: 4,
+  duration: 1000,
+  spacing: 10,
+  align: &#39;center&#39;,
+});
+
+sliderm.on(&#39;slide.start&#39;, () =&gt; {
+  console.log(&#39;Just starting to slide!&#39;);
+});
+
+sliderm.on(&#39;slide.end&#39;, () =&gt; {
+  console.log(&#39;The slider is stopped.&#39;);
+});
+</code></pre>
+<h2 id="tùy-chọn">Tùy chọn</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tùy chọn</th>
+<th>Mặc định</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>arrow</code></td>
+<td><code>true</code></td>
+<td>Hiển thị các nút mũi tên.</td>
+</tr>
+<tr>
+<td><code>pagination</code></td>
+<td><code>true</code></td>
+<td>Hiển thị các chấm phân trang.</td>
+</tr>
+<tr>
+<td><code>spinner</code></td>
+<td><code>true</code></td>
+<td>Hiển thị biểu tượng tải trong lúc slider đang khởi tạo.</td>
+</tr>
+<tr>
+<td><code>grouping</code></td>
+<td><code>false</code></td>
+<td>Trượt bao xa: <code>false</code> là từng mục một, <code>true</code> là cả hàng. Với ba cột, 1 2 3 sẽ thành 2 3 4 hoặc 4 5 6.</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td><code>true</code></td>
+<td>Quay lại từ đầu sau mục cuối cùng.</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td><code>false</code></td>
+<td>Hiển thị phần rìa của mục trước và mục sau.</td>
+</tr>
+<tr>
+<td><code>breakpoint</code></td>
+<td><code>true</code></td>
+<td>Giảm số cột trên màn hình hẹp.</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td><code>true</code></td>
+<td>Cho phép vuốt trên thiết bị cảm ứng.</td>
+</tr>
+<tr>
+<td><code>autoplay</code></td>
+<td><code>false</code></td>
+<td>Tự động trượt.</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>4</code></td>
+<td>Số mục hiển thị cùng lúc.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><code>1000</code></td>
+<td>Thời lượng chuyển tiếp, tính bằng mili giây.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td><code>10</code></td>
+<td>Khoảng cách giữa các mục, tính bằng pixel.</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td><code>&#39;center&#39;</code></td>
+<td>Căn chỉnh các mục theo chiều dọc: <code>&#39;top&#39;</code>, <code>&#39;center&#39;</code> hoặc <code>&#39;bottom&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td>Cách chuyển slide. <code>&#39;slide&#39;</code> là di chuyển slide, các cách khác xem ở phần <a href="#hi%E1%BB%87u-%E1%BB%A9ng">Hiệu ứng</a>.</td>
+</tr>
+<tr>
+<td><code>lightbox</code></td>
+<td><code>false</code></td>
+<td>Hiển thị ảnh ở kích thước đầy đủ, xem phần <a href="#lightbox">Lightbox</a>.</td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>[]</code></td>
+<td>Các module và component của riêng bạn. Mỗi phần tử là một hàm có tên.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Thay vì CSS selector, bạn cũng có thể truyền vào một phần tử DOM: <code>new Sliderm(element, options)</code>.</p>
+<p>Chi tiết của mỗi tính năng được thiết lập bằng tùy chọn cùng tên có thêm tiền tố <code>_</code>. Những trường bạn bỏ qua sẽ giữ giá trị mặc định.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tùy chọn</th>
+<th>Mặc định</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_arrow</code></td>
+<td><code>{ color: &#39;#ffffff&#39;, bgColor: &#39;#000000&#39;, opacity: 0.5, size: 16, shape: &#39;circle&#39;, bold: 2 }</code></td>
+</tr>
+<tr>
+<td><code>_pagination</code></td>
+<td><code>{ color: &#39;#aaaaaa&#39;, activeColor: &#39;#00a0a0&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_preview</code></td>
+<td><code>{ edge: 40 }</code></td>
+</tr>
+<tr>
+<td><code>_spinner</code></td>
+<td><code>{ color: &#39;#1cbbb4&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_breakpoint</code></td>
+<td><code>{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }</code></td>
+</tr>
+<tr>
+<td><code>_touch</code></td>
+<td><code>{ threshold: 10, duration: 300 }</code></td>
+</tr>
+<tr>
+<td><code>_autoplay</code></td>
+<td><code>{ direction: &#39;right&#39;, duration: 5000 }</code></td>
+</tr>
+<tr>
+<td><code>_effect</code></td>
+<td><code>{ target: &#39;slide&#39;, stagger: 0.4 }</code></td>
+</tr>
+<tr>
+<td><code>_lightbox</code></td>
+<td><code>{ trigger: &#39;image&#39;, caption: true }</code></td>
+</tr>
+<tr>
+<td><code>_labels</code></td>
+<td><code>{ carousel: &#39;Carousel&#39;, slide: &#39;Slide {index} of {total}&#39;, previous: &#39;Previous slide&#39;, next: &#39;Next slide&#39;, pagination: &#39;Pagination&#39;, page: &#39;Go to page {index}&#39; }</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><code>_arrow</code>: <code>size</code> nằm trong khoảng từ 13 đến 28, <code>shape</code> là <code>&#39;circle&#39;</code>, <code>&#39;square&#39;</code> hoặc <code>&#39;none&#39;</code>, còn <code>bold</code> là 1, 2 hoặc 3.</li>
+<li><code>_pagination</code>: màu viền của các chấm và của chấm ứng với trang hiện tại. Dùng được mọi màu CSS.</li>
+<li><code>_breakpoint</code>: khóa là số cột, giá trị là chiều rộng màn hình tính bằng pixel; số cột đó được áp dụng khi màn hình hẹp hơn giá trị này. Breakpoint chỉ làm giảm số <code>columns</code>. Nếu bạn đặt trường <code>columns</code>, nó sẽ thay thế toàn bộ breakpoint mặc định.</li>
+<li><code>_touch</code>: <code>threshold</code> là khoảng cách vuốt tối thiểu tính bằng pixel, <code>duration</code> là thời gian vuốt tối đa tính bằng mili giây. Chuyển động ngắn hơn được coi là chạm, nên sẽ mở liên kết. Bản thân trình duyệt cũng coi chuyển động từ 10 đến 15 pixel là chạm, vì vậy ngưỡng thấp hơn nhiều sẽ khiến liên kết khó chạm trúng hơn.</li>
+<li><code>_labels</code>: các văn bản dành cho trình đọc màn hình. Hãy dịch chúng nếu trang web của bạn không dùng tiếng Anh.</li>
+</ul>
+<h2 id="hiệu-ứng">Hiệu ứng</h2>
+<p>Chuyển slide bằng một trong 118 hiệu ứng thay vì di chuyển slide như mặc định (<code>effect: &#39;slide&#39;</code>). Các hiệu ứng nằm trong một tệp riêng, nên ai không dùng thì không phải tải.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermEffects from &#39;sliderm/dist/js/sliderm-effects.js&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  columns: 1,
+  effect: &#39;cube&#39;,
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Hiệu ứng</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Khối 3D</td>
+<td><code>cube</code>, <code>cube-up</code>, <code>cube-inside</code>, <code>flip</code>, <code>flip-up</code>, <code>flip-diagonal</code>, <code>book</code>, <code>calendar</code>, <code>fold</code>, <code>fold-up</code>, <code>blinds</code>, <code>blinds-vertical</code>, <code>mosaic</code>, <code>mosaic-random</code>, <code>mosaic-center</code></td>
+</tr>
+<tr>
+<td>Chuyển động</td>
+<td><code>fade</code>, <code>fade-black</code>, <code>fade-white</code>, <code>blur</code>, <code>zoom</code>, <code>zoom-out</code>, <code>push</code>, <code>push-up</code>, <code>parallax</code>, <code>cover</code>, <code>cover-up</code>, <code>uncover</code>, <code>uncover-up</code>, <code>squeeze</code>, <code>spin</code>, <code>newspaper</code>, <code>swing</code>, <code>fall</code>, <code>rise</code>, <code>hinge</code>, <code>carousel</code>, <code>coverflow</code>, <code>shuffle</code>, <code>toss</code>, <code>drop</code>, <code>depart</code>, <code>wheel</code></td>
+</tr>
+<tr>
+<td>Mảnh ghép</td>
+<td><code>shatter</code>, <code>explode</code>, <code>assemble</code>, <code>vortex</code>, <code>crumble</code>, <code>bricks</code>, <code>shred</code>, <code>dominoes</code>, <code>tiles-shrink</code>, <code>tiles-spiral</code>, <code>tiles-snake</code>, <code>checker</code>, <code>diamonds</code>, <code>bubbles</code>, <code>comb</code>, <code>comb-wide</code>, <code>curtain</code>, <code>stairs</code>, <code>strips</code>, <code>louver</code>, <code>quarters</code>, <code>split</code>, <code>split-up</code>, <code>doors</code>, <code>doors-close</code>, <code>hatch</code></td>
+</tr>
+<tr>
+<td>Hình dạng</td>
+<td><code>iris</code>, <code>iris-close</code>, <code>star</code>, <code>heart</code>, <code>diamond</code>, <code>hexagon</code>, <code>triangle</code>, <code>flower</code>, <code>gear</code>, <code>corner</code>, <code>eye</code>, <code>barn</code>, <code>wipe</code>, <code>wipe-diagonal</code>, <code>wipe-soft</code>, <code>zigzag</code>, <code>waves</code>, <code>clock</code>, <code>propeller</code>, <code>fan</code>, <code>dots</code>, <code>stripes</code></td>
+</tr>
+<tr>
+<td>Hiệu ứng shader (WebGL)</td>
+<td><code>ripple</code>, <code>burn</code>, <code>liquid</code>, <code>pixelate</code>, <code>glitch</code>, <code>swirl</code>, <code>dust</code>, <code>kaleidoscope</code>, <code>honeycomb</code>, <code>halftone</code>, <code>ink</code>, <code>smoke</code>, <code>melt</code>, <code>wind</code>, <code>channel</code>, <code>beam</code>, <code>hyperspace</code>, <code>glass</code>, <code>neon</code>, <code>frost</code>, <code>globe</code>, <code>curl</code></td>
+</tr>
+<tr>
+<td>Ảnh 3D (WebGL)</td>
+<td><code>depth</code>, <code>depth-orbit</code>, <code>depth-scan</code>, <code>depth-fog</code>, <code>depth-theater</code>, <code>depth-focus</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Các hiệu ứng dùng WebGL cần có một ảnh trong mỗi slide. Những hiệu ứng khác hoạt động với mọi nội dung.</li>
+<li>Các hiệu ứng không hoạt động cùng với <code>preview</code>. Khi đó các slide di chuyển như bình thường.</li>
+<li>Các hiệu ứng chiều sâu biến ảnh thành cảnh 3D chuyển động theo chuột hoặc theo cử động của điện thoại. Hãy thêm bản đồ độ sâu (depth map) cho ảnh, trắng là gần và đen là xa: <code>&lt;img src=&quot;photo.jpg&quot; data-depth=&quot;photo-depth.jpg&quot;&gt;</code>. iPhone không cung cấp dữ liệu chuyển động nếu chưa được cấp quyền, nên trên đó ảnh sẽ tự chuyển động. Khi có nhiều cột, ảnh chỉ có chiều sâu trong lúc chuyển đổi.</li>
+<li>Ảnh từ trang web khác cần có thuộc tính <code>crossorigin</code> và được trang đó cho phép. Nếu không dùng được một hiệu ứng, nó sẽ được thay bằng <code>fade</code>.</li>
+<li>Người dùng đã chọn giảm chuyển động sẽ không thấy hiệu ứng nào.</li>
+</ul>
+<h3 id="nhiều-cột">Nhiều cột</h3>
+<p>Mỗi slide chuyển đổi riêng, lần lượt từng slide một. Với <code>grouping: true</code>, tất cả đều được thay bằng slide mới.</p>
+<pre dir="ltr"><code class="language-js">new Sliderm(&#39;#example&#39;, {
+  columns: 3,
+  grouping: true,
+  effect: &#39;flip&#39;,
+  _effect: { target: &#39;slide&#39;, stagger: 0.4 },
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Mặc định</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td><code>&#39;slide&#39;</code> chuyển đổi riêng từng slide, <code>&#39;row&#39;</code> chuyển đổi cả hàng như một bức ảnh duy nhất.</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td><code>0.4</code></td>
+<td>Slide cuối bắt đầu trễ hơn slide đầu bao lâu, tính theo tỷ lệ của <code>duration</code>: từ <code>0</code> (tất cả cùng lúc) đến <code>0.9</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="lightbox">Lightbox</h2>
+<p>Hiển thị ảnh ở kích thước đầy đủ. Đây là một extension có tệp script và tệp CSS riêng.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermLightbox from &#39;sliderm/dist/js/sliderm-lightbox.js&#39;;
+import &#39;sliderm/dist/css/sliderm-lightbox.css&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  lightbox: true,
+  _lightbox: { trigger: &#39;button&#39; },
+  extensions: [SlidermLightbox],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Mặc định</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>trigger</code></td>
+<td><code>&#39;image&#39;</code></td>
+<td>Cách mở lightbox: <code>&#39;image&#39;</code> là nhấp vào bất kỳ đâu trên ảnh, <code>&#39;button&#39;</code> là dùng nút ở góc dưới bên phải của ảnh.</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td><code>true</code></td>
+<td>Hiển thị nội dung của <code>data-caption</code>, hoặc của <code>&lt;figcaption&gt;</code> trong slide.</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Lightbox dùng ảnh đầu tiên của mỗi slide. Để chỉ định tệp lớn hơn, dùng <code>&lt;img src=&quot;small.jpg&quot; data-full=&quot;large.jpg&quot;&gt;</code> hoặc đặt liên kết từ ảnh đến tệp đó.</li>
+<li>Nếu ảnh là liên kết đến trang khác, hãy dùng <code>trigger: &#39;button&#39;</code>. Với <code>&#39;image&#39;</code>, cú nhấp sẽ mở lightbox thay vì mở liên kết.</li>
+<li>Có thể điều khiển bằng các phím mũi tên, phím Escape và thao tác vuốt. Sau khi đóng lightbox, slider hiển thị đúng ảnh vừa xem.</li>
+<li>Lightbox phát ra các sự kiện <code>lightbox.open</code> và <code>lightbox.close</code>. Dịch các nút của nó bằng <code>_labels: { enlarge: &#39;Enlarge image {index}&#39;, close: &#39;Close&#39; }</code>.</li>
+</ul>
+<h2 id="phương-thức">Phương thức</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Phương thức</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slideTo(page)</code></td>
+<td>Trượt đến một trang, đánh số từ 1. <code>&#39;&gt;&#39;</code> là trang sau và <code>&#39;&lt;&#39;</code> là trang trước. Trang không tồn tại sẽ bị bỏ qua.</td>
+</tr>
+<tr>
+<td><code>getPosition()</code></td>
+<td>Trả về số của trang hiện tại.</td>
+</tr>
+<tr>
+<td><code>on(event, handler)</code></td>
+<td>Thêm một trình lắng nghe sự kiện.</td>
+</tr>
+<tr>
+<td><code>off(event, handler)</code></td>
+<td>Gỡ một trình lắng nghe sự kiện, hoặc gỡ tất cả nếu bạn bỏ qua handler.</td>
+</tr>
+<tr>
+<td><code>getOption(name)</code></td>
+<td>Trả về một tùy chọn, ví dụ <code>&#39;columns&#39;</code> hoặc <code>&#39;arrow.size&#39;</code>. <code>columns</code> là số cột phù hợp với màn hình hiện tại.</td>
+</tr>
+<tr>
+<td><code>updateOption(name, value)</code></td>
+<td>Thay đổi một tùy chọn. Các slide được sắp xếp lại nếu tùy chọn đó liên quan đến bố cục: <code>columns</code>, <code>grouping</code>, <code>loop</code>, <code>preview</code>, <code>preview.edge</code>, <code>breakpoint</code>, <code>breakpoint.columns</code>, <code>spacing</code> và <code>align</code>.</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>Gỡ bỏ mọi thứ Sliderm đã thêm và khôi phục HTML ban đầu. Sau đó các phương thức không còn tác dụng.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Sau khi thay đổi kích thước, slider vẫn hiển thị slide trước đó đứng đầu, miễn là người dùng không di chuyển slider.</p>
+<h2 id="kiểu-dáng">Kiểu dáng</h2>
+<p>Mọi slide đều có cùng chiều rộng, chỉ phụ thuộc vào <code>columns</code>. Sliderm đặt <code>flex</code>, <code>min-width</code>, <code>max-width</code>, <code>box-sizing</code>, <code>margin</code> ngang và <code>padding</code> của các slide, vì vậy hãy định kiểu cho các phần tử bên trong slide, và dùng tùy chọn <code>spacing</code> cho khoảng cách giữa các slide. Nội dung rộng hơn slide không làm slide giãn ra: ảnh, video và iframe được thu nhỏ, từ dài được ngắt dòng, còn những thứ khác, chẳng hạn một bảng rộng, hãy đặt vào phần tử có <code>overflow-x: auto</code>. Khi chạm và kéo trên phần tử như vậy, nội dung của nó sẽ cuộn chứ slider không di chuyển.</p>
+<h2 id="sự-kiện">Sự kiện</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Sự kiện</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slide.start</code></td>
+<td>Slider bắt đầu trượt.</td>
+</tr>
+<tr>
+<td><code>slide.end</code></td>
+<td>Slider đã dừng. Sự kiện chỉ được phát ra một lần nếu một chuyển động bị chuyển động tiếp theo ngắt quãng.</td>
+</tr>
+<tr>
+<td><code>breakpoint.changed</code></td>
+<td>Số cột đã thay đổi.</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td>Slider sắp bị hủy.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="khả-năng-tiếp-cận">Khả năng tiếp cận</h2>
+<ul>
+<li>Các mũi tên và phần phân trang là những nút có tên, và trang hiện tại được đánh dấu bằng <code>aria-current</code>.</li>
+<li>Chỉ các slide trong vùng hiển thị mới nằm trong thứ tự tab và truy cập được bằng trình đọc màn hình. Các bản sao lấp khoảng trống của vòng lặp thì không.</li>
+<li>Slider được đặt tên bằng <code>_labels.carousel</code>. Hãy đặt <code>aria-label</code> cho phần tử <code>sliderm</code> của bạn để slider có tên rõ ràng hơn.</li>
+<li>Nếu người dùng đã chọn giảm chuyển động, các slide di chuyển không có hiệu ứng chuyển tiếp và không tự chạy. Chế độ tự động chạy cũng tạm chờ khi một thành phần trong slide đang có focus.</li>
+<li>Nếu một thành phần trong slide bị ẩn nhận focus, hoặc là đích của một liên kết như <code>#photo-5</code>, slider sẽ di chuyển đến đó. Trong mã của bạn, hãy dùng <code>slideTo()</code> thay cho <code>scrollIntoView()</code>.</li>
+<li>Nếu slide đang có focus bị di chuyển ra ngoài, vùng chứa slide sẽ nhận focus, để lần nhấn phím Tab kế tiếp tiếp tục trong các slide đang hiển thị.</li>
+</ul>
+<p>Các bản sao được tạo bằng <code>cloneNode()</code>, vốn không sao chép trình lắng nghe sự kiện. Nếu slide của bạn cần chúng, hãy thêm một trình lắng nghe vào phần tử <code>sliderm</code>. Nội dung người dùng nhập vào trường biểu mẫu của bản sao sẽ không được gửi đi, vì vậy hãy dùng <code>loop: false</code> và <code>preview: false</code> cho các slide có trường biểu mẫu.</p>
+<h2 id="nâng-cấp-từ-1x">Nâng cấp từ 1.x</h2>
+<p>Hầu hết các dự án chỉ cần thay tệp. Những điểm sau đã thay đổi:</p>
+<ul>
+<li>Vuốt sang trái sẽ đến slide sau, vuốt sang phải sẽ về slide trước. Trước đây thì ngược lại.</li>
+<li>Các mũi tên và chấm phân trang là phần tử <code>&lt;button&gt;</code> thay vì <code>&lt;div&gt;</code>. Tên class vẫn giữ nguyên, nhưng hãy kiểm tra CSS của bạn nếu nó dựa vào tên thẻ. Hãy dùng <code>sliderm.css</code> của cùng phiên bản.</li>
+<li><code>destory()</code> nay được đổi tên thành <code>destroy()</code>, và sự kiện <code>destory</code> được đổi tên thành <code>destroy</code>. Tên cũ vẫn hoạt động nhưng không còn được khuyến nghị (deprecated).</li>
+<li>Mỗi slider có tùy chọn và extension riêng. Hãy truyền chúng vào từng slider cần dùng.</li>
+<li>Các breakpoint mặc định không còn làm tăng số <code>columns</code> nữa. Ví dụ, trước đây <code>columns: 2</code> trở thành 3 cột trên màn hình rộng 900 pixel.</li>
+<li><code>slide.end</code> được phát ra khi slider đã dừng, không phải khi bắt đầu.</li>
+<li><code>getPosition()</code> trả về trang mới ngay lập tức khi vòng lặp quay lại từ đầu, nên con số này không bao giờ nằm ngoài phạm vi.</li>
+<li><code>slideTo()</code> bỏ qua trang không tồn tại.</li>
+<li>Slider có ít slide hơn <code>columns</code>, hoặc chỉ có một nhóm, sẽ không di chuyển.</li>
+<li>Các bản sao của slide không có thuộc tính <code>id</code> và <code>name</code>.</li>
+<li>Vị trí được đặt theo phần trăm trong style <code>transform</code>, thay vì theo pixel.</li>
+<li>Nội dung rộng không còn làm slide giãn ra nữa. Xem phần <a href="#ki%E1%BB%83u-d%C3%A1ng">Kiểu dáng</a>.</li>
+<li>Nếu một extension thay thế module tích hợp sẵn <code>transform</code>, nó sẽ nhận một độ dài CSS như <code>&#39;calc(-100% + 80px)&#39;</code> thay vì một con số. <code>sliderm.go(&#39;transform&#39;, -100)</code> vẫn được hiểu là pixel.</li>
+<li>Nếu một extension thay thế module tích hợp sẵn <code>slide</code>, đối số thứ ba của nó có thể là <code>&#39;stop&#39;</code> hoặc <code>&#39;layout&#39;</code>: đi đến đó mà không có hiệu ứng chuyển tiếp. Module viết cho 1.x không còn biết các slide nằm ở đâu: với <code>preview</code>, mỗi bên có thêm một bản sao, và không có bản sao nào nếu số slide ít hơn <code>columns</code>. Hãy để <code>sliderm.getPage()</code> tính giúp bạn: <code>sliderm.go(&#39;transform&#39;, page.axis(page.cell(position)))</code>.</li>
+<li>Các module sắp xếp slide, chẳng hạn <code>clone</code>, được gọi lại khi số cột thay đổi. Trước đó, các phần tử có tên class <code>sliderm__slide--clone</code> hoặc <code>sliderm__slide--empty</code> sẽ bị gỡ bỏ.</li>
+<li>Sliderm được viết bằng TypeScript và gói cài đặt đã bao gồm các kiểu dữ liệu. Các tệp trong <code>src</code> nay là tệp <code>.ts</code>, vì vậy hãy import <code>sliderm</code> thay cho <code>sliderm/src/...</code>.</li>
+<li><code>sliderm.js</code> được build cho các trình duyệt hỗ trợ ES module. Internet Explorer không được hỗ trợ.</li>
+</ul>
+
+  </main>
+</div>
+<footer><div class="wrap">
+  <p>Sliderm được phát hành theo giấy phép MIT.</p>
+  <nav aria-label="Chân trang"><a href="../">Playground</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script>
+// Mark the section that is being read.
+const links = [...document.querySelectorAll('.toc a')];
+const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+const mark = () => {
+  const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
+  links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+};
+const menu = document.querySelector('.languages');
+document.addEventListener('click', ({ target }) => {
+  menu.open = menu.open && menu.contains(target);
+});
+document.addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>

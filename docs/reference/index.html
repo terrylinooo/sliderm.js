@@ -1,12 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
-<!-- Made from README.md by scripts/docs.js. Don't edit docs/reference/index.html. -->
+<html lang="en" dir="ltr">
+<!-- Made from README.md and readmes/ by scripts/site/build.js. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sliderm docs: options, effects, methods and events</title>
   <meta name="description" content="How to install Sliderm, and all of its options, effects, methods and events.">
   <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/reference/">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
@@ -15,9 +31,13 @@
 <a class="skip" href="#content">Skip to the content</a>
 <div class="paper">
   <header class="wrap bar">
-    <a class="home" href="../" aria-label="Sliderm, home">Slider<span class="on"><i></i>m</span></a>
+    <a class="home" href="../" dir="ltr" aria-label="Sliderm, home">Slider<span class="on"><i></i>m</span></a>
     <a href="../#playground">Playground</a>
     <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="Language: English">English</summary>
+      <nav aria-label="Language"><a href="../reference/" lang="en" hreflang="en" aria-current="true">English</a><a href="../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../es/reference/" lang="es" hreflang="es">Español</a><a href="../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
   </header>
 </div>
 <div class="wrap manual">
@@ -40,21 +60,21 @@
 <p>Prefer to try things out? The <a href="../">playground</a> writes the code for you.</p>
 <h2 id="getting-started">Getting started</h2>
 <p>Install</p>
-<pre><code>npm install sliderm
+<pre dir="ltr"><code>npm install sliderm
 </code></pre>
 <p>Import</p>
-<pre><code class="language-javascript">import Sliderm from &#39;sliderm&#39;;
+<pre dir="ltr"><code class="language-javascript">import Sliderm from &#39;sliderm&#39;;
 import &#39;sliderm/dist/css/sliderm.css&#39;;
 </code></pre>
 <p>If your project compiles Sass, you can import <code>sliderm/src/assets/scss/index.scss</code> instead of the CSS file.</p>
 <p>Or include the files of the <code>dist</code> directory in your HTML document. <code>Sliderm</code> is then available as a global variable.</p>
-<pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./dist/css/sliderm.css&quot; /&gt;
+<pre dir="ltr"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./dist/css/sliderm.css&quot; /&gt;
 &lt;script src=&quot;./dist/js/sliderm.js&quot;&gt;&lt;/script&gt;
 </code></pre>
 <h2 id="examples">Examples</h2>
 <p>This HTML structure is required.</p>
 <h4 id="html">HTML</h4>
-<pre><code class="language-html">&lt;div class=&quot;sliderm your-class-name&quot;&gt;
+<pre dir="ltr"><code class="language-html">&lt;div class=&quot;sliderm your-class-name&quot;&gt;
   &lt;div class=&quot;sliderm__slider&quot;&gt;
     &lt;div class=&quot;sliderm__slides&quot;&gt;
         &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/1.jpg&quot; /&gt;&lt;/div&gt;
@@ -67,7 +87,7 @@ import &#39;sliderm/dist/css/sliderm.css&#39;;
 &lt;/div&gt;
 </code></pre>
 <h4 id="javascript">JavaScript</h4>
-<pre><code class="language-javascript">const sliderm = new Sliderm(&#39;.your-class-name&#39;, {
+<pre dir="ltr"><code class="language-javascript">const sliderm = new Sliderm(&#39;.your-class-name&#39;, {
   arrow: true,
   pagination: true,
   grouping: false,
@@ -238,7 +258,7 @@ sliderm.on(&#39;slide.end&#39;, () =&gt; {
 </ul>
 <h2 id="effects">Effects</h2>
 <p>Change the slides with one of 118 effects instead of moving them, which is the default (<code>effect: &#39;slide&#39;</code>). The effects are in a file of their own, so nobody else has to load them.</p>
-<pre><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
 import SlidermEffects from &#39;sliderm/dist/js/sliderm-effects.js&#39;;
 
 new Sliderm(&#39;#example&#39;, {
@@ -289,7 +309,7 @@ new Sliderm(&#39;#example&#39;, {
 </ul>
 <h3 id="several-columns">Several columns</h3>
 <p>Each slide changes on its own, one after another. With <code>grouping: true</code>, they are all replaced by new ones.</p>
-<pre><code class="language-js">new Sliderm(&#39;#example&#39;, {
+<pre dir="ltr"><code class="language-js">new Sliderm(&#39;#example&#39;, {
   columns: 3,
   grouping: true,
   effect: &#39;flip&#39;,
@@ -319,7 +339,7 @@ new Sliderm(&#39;#example&#39;, {
 </div>
 <h2 id="lightbox">Lightbox</h2>
 <p>Show the photos in full size. It&#39;s an extension with a script and a CSS file of its own.</p>
-<pre><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
 import SlidermLightbox from &#39;sliderm/dist/js/sliderm-lightbox.js&#39;;
 import &#39;sliderm/dist/css/sliderm-lightbox.css&#39;;
 
@@ -463,11 +483,15 @@ new Sliderm(&#39;#example&#39;, {
 <script>
 // Mark the section that is being read.
 const links = [...document.querySelectorAll('.toc a')];
-const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
 const mark = () => {
   const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
   links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
 };
+const menu = document.querySelector('.languages');
+document.addEventListener('click', ({ target }) => {
+  menu.open = menu.open && menu.contains(target);
+});
 document.addEventListener('scroll', mark, { passive: true });
 mark();
 </script>

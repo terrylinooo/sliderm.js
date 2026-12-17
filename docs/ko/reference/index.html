@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<!-- Made from README.md and readmes/ by scripts/site/build.js. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm 문서: 옵션, 효과, 메서드, 이벤트</title>
+  <meta name="description" content="Sliderm 설치 방법과 모든 옵션, 효과, 메서드, 이벤트를 설명합니다.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/ko/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="paper">
+  <header class="wrap bar">
+    <a class="home" href="../" dir="ltr" aria-label="Sliderm 홈">Slider<span class="on"><i></i>m</span></a>
+    <a href="../#playground">플레이그라운드</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="언어: 한국어">한국어</summary>
+      <nav aria-label="언어"><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+</div>
+<div class="wrap manual">
+  <nav class="toc" aria-label="이 페이지의 내용">
+    <ul>
+      <li><a href="#시작하기">시작하기</a></li>
+      <li><a href="#예제">예제</a></li>
+      <li><a href="#옵션">옵션</a></li>
+      <li><a href="#효과">효과</a></li>
+      <li><a href="#lightbox">Lightbox</a></li>
+      <li><a href="#메서드">메서드</a></li>
+      <li><a href="#스타일">스타일</a></li>
+      <li><a href="#이벤트">이벤트</a></li>
+      <li><a href="#접근성">접근성</a></li>
+      <li><a href="#1x에서-업그레이드하기">1.x에서 업그레이드하기</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>문서</h1>
+<p>직접 사용해 보고 싶다면 <a href="../">플레이그라운드</a>를 이용하세요. 코드도 자동으로 작성됩니다.</p>
+<h2 id="시작하기">시작하기</h2>
+<p>설치</p>
+<pre dir="ltr"><code>npm install sliderm
+</code></pre>
+<p>가져오기</p>
+<pre dir="ltr"><code class="language-javascript">import Sliderm from &#39;sliderm&#39;;
+import &#39;sliderm/dist/css/sliderm.css&#39;;
+</code></pre>
+<p>프로젝트에서 Sass를 컴파일한다면 CSS 파일 대신 <code>sliderm/src/assets/scss/index.scss</code>를 가져올 수 있습니다.</p>
+<p>또는 <code>dist</code> 디렉터리의 파일을 HTML 문서에 포함하세요. 그러면 <code>Sliderm</code>을 전역 변수로 사용할 수 있습니다.</p>
+<pre dir="ltr"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./dist/css/sliderm.css&quot; /&gt;
+&lt;script src=&quot;./dist/js/sliderm.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<h2 id="예제">예제</h2>
+<p>다음 HTML 구조가 필요합니다.</p>
+<h4 id="html">HTML</h4>
+<pre dir="ltr"><code class="language-html">&lt;div class=&quot;sliderm your-class-name&quot;&gt;
+  &lt;div class=&quot;sliderm__slider&quot;&gt;
+    &lt;div class=&quot;sliderm__slides&quot;&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/1.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/2.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/3.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/4.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/5.jpg&quot; /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h4 id="javascript">JavaScript</h4>
+<pre dir="ltr"><code class="language-javascript">const sliderm = new Sliderm(&#39;.your-class-name&#39;, {
+  arrow: true,
+  pagination: true,
+  grouping: false,
+  loop: true,
+  preview: false,
+  columns: 4,
+  duration: 1000,
+  spacing: 10,
+  align: &#39;center&#39;,
+});
+
+sliderm.on(&#39;slide.start&#39;, () =&gt; {
+  console.log(&#39;Just starting to slide!&#39;);
+});
+
+sliderm.on(&#39;slide.end&#39;, () =&gt; {
+  console.log(&#39;The slider is stopped.&#39;);
+});
+</code></pre>
+<h2 id="옵션">옵션</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>옵션</th>
+<th>기본값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>arrow</code></td>
+<td><code>true</code></td>
+<td>화살표 버튼을 표시합니다.</td>
+</tr>
+<tr>
+<td><code>pagination</code></td>
+<td><code>true</code></td>
+<td>페이지네이션 점을 표시합니다.</td>
+</tr>
+<tr>
+<td><code>spinner</code></td>
+<td><code>true</code></td>
+<td>슬라이더를 초기화하는 동안 스피너를 표시합니다.</td>
+</tr>
+<tr>
+<td><code>grouping</code></td>
+<td><code>false</code></td>
+<td>한 번에 슬라이드하는 양입니다. <code>false</code>는 한 항목씩, <code>true</code>는 한 행 전체입니다. 열이 세 개이면 1 2 3 다음은 각각 2 3 4, 4 5 6이 됩니다.</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td><code>true</code></td>
+<td>마지막 항목 다음에 처음부터 다시 시작합니다.</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td><code>false</code></td>
+<td>이전 항목과 다음 항목의 가장자리를 보여 줍니다.</td>
+</tr>
+<tr>
+<td><code>breakpoint</code></td>
+<td><code>true</code></td>
+<td>좁은 화면에서 열 개수를 줄입니다.</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td><code>true</code></td>
+<td>터치 기기에서 스와이프를 사용할 수 있게 합니다.</td>
+</tr>
+<tr>
+<td><code>autoplay</code></td>
+<td><code>false</code></td>
+<td>자동으로 슬라이드합니다.</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>4</code></td>
+<td>화면에 보이는 항목의 개수입니다.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><code>1000</code></td>
+<td>전환 시간(밀리초)입니다.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td><code>10</code></td>
+<td>항목 사이의 간격(픽셀)입니다.</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td><code>&#39;center&#39;</code></td>
+<td>항목의 세로 정렬입니다. <code>&#39;top&#39;</code>, <code>&#39;center&#39;</code>, <code>&#39;bottom&#39;</code> 중 하나입니다.</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td>슬라이드를 전환하는 방식입니다. <code>&#39;slide&#39;</code>는 슬라이드를 이동시킵니다. 다른 값은 <a href="#%ED%9A%A8%EA%B3%BC">효과</a>를 참고하세요.</td>
+</tr>
+<tr>
+<td><code>lightbox</code></td>
+<td><code>false</code></td>
+<td>사진을 전체 크기로 보여 줍니다. <a href="#lightbox">Lightbox</a>를 참고하세요.</td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>[]</code></td>
+<td>직접 만든 모듈과 컴포넌트입니다. 각각 이름이 있는 함수여야 합니다.</td>
+</tr>
+</tbody></table>
+</div>
+<p>CSS 선택자 대신 DOM 요소를 전달할 수도 있습니다: <code>new Sliderm(element, options)</code>.</p>
+<p>각 기능의 세부 설정은 같은 이름 앞에 <code>_</code>를 붙인 옵션으로 지정합니다. 생략한 필드는 기본값을 유지합니다.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>옵션</th>
+<th>기본값</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_arrow</code></td>
+<td><code>{ color: &#39;#ffffff&#39;, bgColor: &#39;#000000&#39;, opacity: 0.5, size: 16, shape: &#39;circle&#39;, bold: 2 }</code></td>
+</tr>
+<tr>
+<td><code>_pagination</code></td>
+<td><code>{ color: &#39;#aaaaaa&#39;, activeColor: &#39;#00a0a0&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_preview</code></td>
+<td><code>{ edge: 40 }</code></td>
+</tr>
+<tr>
+<td><code>_spinner</code></td>
+<td><code>{ color: &#39;#1cbbb4&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_breakpoint</code></td>
+<td><code>{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }</code></td>
+</tr>
+<tr>
+<td><code>_touch</code></td>
+<td><code>{ threshold: 10, duration: 300 }</code></td>
+</tr>
+<tr>
+<td><code>_autoplay</code></td>
+<td><code>{ direction: &#39;right&#39;, duration: 5000 }</code></td>
+</tr>
+<tr>
+<td><code>_effect</code></td>
+<td><code>{ target: &#39;slide&#39;, stagger: 0.4 }</code></td>
+</tr>
+<tr>
+<td><code>_lightbox</code></td>
+<td><code>{ trigger: &#39;image&#39;, caption: true }</code></td>
+</tr>
+<tr>
+<td><code>_labels</code></td>
+<td><code>{ carousel: &#39;Carousel&#39;, slide: &#39;Slide {index} of {total}&#39;, previous: &#39;Previous slide&#39;, next: &#39;Next slide&#39;, pagination: &#39;Pagination&#39;, page: &#39;Go to page {index}&#39; }</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><code>_arrow</code>: <code>size</code>는 13에서 28 사이이고, <code>shape</code>는 <code>&#39;circle&#39;</code>, <code>&#39;square&#39;</code>, <code>&#39;none&#39;</code> 중 하나이며, <code>bold</code>는 1, 2, 3 중 하나입니다.</li>
+<li><code>_pagination</code>: 점의 테두리 색과 현재 페이지 점의 테두리 색입니다. 모든 CSS 색상을 사용할 수 있습니다.</li>
+<li><code>_breakpoint</code>: 키는 열 개수이고, 값은 픽셀 단위의 화면 너비입니다. 화면이 이 너비보다 좁으면 해당 열 개수가 적용됩니다. 브레이크포인트는 <code>columns</code>의 개수를 줄이기만 합니다. <code>columns</code> 필드를 설정하면 기본 브레이크포인트가 모두 대체됩니다.</li>
+<li><code>_touch</code>: <code>threshold</code>는 스와이프로 인식하는 최소 거리(픽셀)이고, <code>duration</code>은 스와이프의 최대 시간(밀리초)입니다. 이보다 짧게 움직이면 탭으로 처리되어 링크가 열립니다. 브라우저 자체도 10~15픽셀까지의 움직임을 탭으로 처리하므로, 이 거리를 훨씬 짧게 설정하면 링크를 탭하기 어려워집니다.</li>
+<li><code>_labels</code>: 스크린 리더용 텍스트입니다. 사이트가 영어가 아니라면 번역하세요.</li>
+</ul>
+<h2 id="효과">효과</h2>
+<p>기본 동작(<code>effect: &#39;slide&#39;</code>)은 슬라이드를 이동시키는 것이지만, 그 대신 118가지 효과 중 하나로 슬라이드를 전환할 수 있습니다. 효과는 별도의 파일에 들어 있으므로, 사용하지 않는다면 불러올 필요가 없습니다.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermEffects from &#39;sliderm/dist/js/sliderm-effects.js&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  columns: 1,
+  effect: &#39;cube&#39;,
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>그룹</th>
+<th>효과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3D 오브젝트</td>
+<td><code>cube</code>, <code>cube-up</code>, <code>cube-inside</code>, <code>flip</code>, <code>flip-up</code>, <code>flip-diagonal</code>, <code>book</code>, <code>calendar</code>, <code>fold</code>, <code>fold-up</code>, <code>blinds</code>, <code>blinds-vertical</code>, <code>mosaic</code>, <code>mosaic-random</code>, <code>mosaic-center</code></td>
+</tr>
+<tr>
+<td>움직임</td>
+<td><code>fade</code>, <code>fade-black</code>, <code>fade-white</code>, <code>blur</code>, <code>zoom</code>, <code>zoom-out</code>, <code>push</code>, <code>push-up</code>, <code>parallax</code>, <code>cover</code>, <code>cover-up</code>, <code>uncover</code>, <code>uncover-up</code>, <code>squeeze</code>, <code>spin</code>, <code>newspaper</code>, <code>swing</code>, <code>fall</code>, <code>rise</code>, <code>hinge</code>, <code>carousel</code>, <code>coverflow</code>, <code>shuffle</code>, <code>toss</code>, <code>drop</code>, <code>depart</code>, <code>wheel</code></td>
+</tr>
+<tr>
+<td>조각</td>
+<td><code>shatter</code>, <code>explode</code>, <code>assemble</code>, <code>vortex</code>, <code>crumble</code>, <code>bricks</code>, <code>shred</code>, <code>dominoes</code>, <code>tiles-shrink</code>, <code>tiles-spiral</code>, <code>tiles-snake</code>, <code>checker</code>, <code>diamonds</code>, <code>bubbles</code>, <code>comb</code>, <code>comb-wide</code>, <code>curtain</code>, <code>stairs</code>, <code>strips</code>, <code>louver</code>, <code>quarters</code>, <code>split</code>, <code>split-up</code>, <code>doors</code>, <code>doors-close</code>, <code>hatch</code></td>
+</tr>
+<tr>
+<td>도형</td>
+<td><code>iris</code>, <code>iris-close</code>, <code>star</code>, <code>heart</code>, <code>diamond</code>, <code>hexagon</code>, <code>triangle</code>, <code>flower</code>, <code>gear</code>, <code>corner</code>, <code>eye</code>, <code>barn</code>, <code>wipe</code>, <code>wipe-diagonal</code>, <code>wipe-soft</code>, <code>zigzag</code>, <code>waves</code>, <code>clock</code>, <code>propeller</code>, <code>fan</code>, <code>dots</code>, <code>stripes</code></td>
+</tr>
+<tr>
+<td>셰이더 효과(WebGL)</td>
+<td><code>ripple</code>, <code>burn</code>, <code>liquid</code>, <code>pixelate</code>, <code>glitch</code>, <code>swirl</code>, <code>dust</code>, <code>kaleidoscope</code>, <code>honeycomb</code>, <code>halftone</code>, <code>ink</code>, <code>smoke</code>, <code>melt</code>, <code>wind</code>, <code>channel</code>, <code>beam</code>, <code>hyperspace</code>, <code>glass</code>, <code>neon</code>, <code>frost</code>, <code>globe</code>, <code>curl</code></td>
+</tr>
+<tr>
+<td>3D 사진(WebGL)</td>
+<td><code>depth</code>, <code>depth-orbit</code>, <code>depth-scan</code>, <code>depth-fog</code>, <code>depth-theater</code>, <code>depth-focus</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>WebGL 효과를 사용하려면 각 슬라이드에 이미지가 있어야 합니다. 다른 효과는 어떤 콘텐츠에서나 작동합니다.</li>
+<li>효과는 <code>preview</code>와 함께 사용할 수 없습니다. 함께 사용하면 슬라이드가 평소처럼 이동합니다.</li>
+<li>깊이 효과는 사진을 마우스나 휴대폰의 움직임을 따라가는 3D 장면으로 바꿉니다. 이미지에 깊이 맵을 추가하세요. 흰색은 가까운 곳, 검은색은 먼 곳입니다: <code>&lt;img src=&quot;photo.jpg&quot; data-depth=&quot;photo-depth.jpg&quot;&gt;</code>. iPhone은 권한이 없으면 움직임 정보를 제공하지 않으므로, iPhone에서는 사진이 저절로 움직입니다. 열이 여러 개이면 사진이 전환되는 동안에만 깊이가 나타납니다.</li>
+<li>다른 사이트의 이미지에는 <code>crossorigin</code> 속성과 해당 사이트의 허용이 필요합니다. 효과를 사용할 수 없으면 <code>fade</code>로 대체됩니다.</li>
+<li>동작 줄이기를 설정한 사용자에게는 효과가 표시되지 않습니다.</li>
+</ul>
+<h3 id="여러-열">여러 열</h3>
+<p>각 슬라이드가 하나씩 차례로 전환됩니다. <code>grouping: true</code>를 사용하면 모두 새로운 슬라이드로 바뀝니다.</p>
+<pre dir="ltr"><code class="language-js">new Sliderm(&#39;#example&#39;, {
+  columns: 3,
+  grouping: true,
+  effect: &#39;flip&#39;,
+  _effect: { target: &#39;slide&#39;, stagger: 0.4 },
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>필드</th>
+<th>기본값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td><code>&#39;slide&#39;</code>는 슬라이드를 하나씩 따로 전환하고, <code>&#39;row&#39;</code>는 행 전체를 한 장의 그림처럼 전환합니다.</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td><code>0.4</code></td>
+<td>첫 번째 슬라이드보다 마지막 슬라이드가 얼마나 늦게 시작하는지를 <code>duration</code>에 대한 비율로 지정합니다. <code>0</code>(모두 동시에)부터 <code>0.9</code>까지입니다.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="lightbox">Lightbox</h2>
+<p>사진을 전체 크기로 보여 줍니다. 별도의 스크립트와 CSS 파일로 제공되는 확장 기능입니다.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermLightbox from &#39;sliderm/dist/js/sliderm-lightbox.js&#39;;
+import &#39;sliderm/dist/css/sliderm-lightbox.css&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  lightbox: true,
+  _lightbox: { trigger: &#39;button&#39; },
+  extensions: [SlidermLightbox],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>필드</th>
+<th>기본값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>trigger</code></td>
+<td><code>&#39;image&#39;</code></td>
+<td>Lightbox를 여는 방법입니다. <code>&#39;image&#39;</code>는 사진의 아무 곳이나 클릭하면 열리고, <code>&#39;button&#39;</code>은 사진 오른쪽 아래의 버튼으로 열립니다.</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td><code>true</code></td>
+<td><code>data-caption</code>의 텍스트 또는 슬라이드 안에 있는 <code>&lt;figcaption&gt;</code>의 텍스트를 표시합니다.</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>각 슬라이드의 첫 번째 이미지를 사용합니다. 더 큰 파일을 보여 주려면 <code>&lt;img src=&quot;small.jpg&quot; data-full=&quot;large.jpg&quot;&gt;</code>처럼 지정하거나, 이미지에 그 파일로 연결되는 링크를 거세요.</li>
+<li>사진이 다른 페이지로 연결되는 링크라면 <code>trigger: &#39;button&#39;</code>을 사용하세요. <code>&#39;image&#39;</code>를 사용하면 클릭했을 때 링크 대신 Lightbox가 열립니다.</li>
+<li>화살표 키, Escape 키, 스와이프로 조작할 수 있습니다. Lightbox를 닫으면 슬라이더에도 같은 사진이 표시됩니다.</li>
+<li><code>lightbox.open</code>과 <code>lightbox.close</code> 이벤트를 발생시킵니다. 버튼 텍스트는 <code>_labels: { enlarge: &#39;Enlarge image {index}&#39;, close: &#39;Close&#39; }</code>로 번역하세요.</li>
+</ul>
+<h2 id="메서드">메서드</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>메서드</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slideTo(page)</code></td>
+<td>지정한 페이지로 슬라이드합니다. 페이지 번호는 1부터 시작합니다. <code>&#39;&gt;&#39;</code>는 다음 페이지, <code>&#39;&lt;&#39;</code>는 이전 페이지입니다. 존재하지 않는 페이지는 무시됩니다.</td>
+</tr>
+<tr>
+<td><code>getPosition()</code></td>
+<td>현재 페이지 번호를 반환합니다.</td>
+</tr>
+<tr>
+<td><code>on(event, handler)</code></td>
+<td>이벤트 리스너를 추가합니다.</td>
+</tr>
+<tr>
+<td><code>off(event, handler)</code></td>
+<td>이벤트 리스너를 제거합니다. 핸들러를 생략하면 모두 제거합니다.</td>
+</tr>
+<tr>
+<td><code>getOption(name)</code></td>
+<td>옵션 값을 반환합니다. 예: <code>&#39;columns&#39;</code>, <code>&#39;arrow.size&#39;</code>. <code>columns</code>는 현재 화면에 맞는 열 개수입니다.</td>
+</tr>
+<tr>
+<td><code>updateOption(name, value)</code></td>
+<td>옵션을 변경합니다. 레이아웃과 관련된 옵션(<code>columns</code>, <code>grouping</code>, <code>loop</code>, <code>preview</code>, <code>preview.edge</code>, <code>breakpoint</code>, <code>breakpoint.columns</code>, <code>spacing</code>, <code>align</code>)이면 슬라이드가 다시 배치됩니다.</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>Sliderm이 추가한 것을 모두 제거하고 원래 HTML로 되돌립니다. 그 이후에는 메서드를 호출해도 아무 일도 일어나지 않습니다.</td>
+</tr>
+</tbody></table>
+</div>
+<p>화면 크기가 바뀌어도 사용자가 슬라이더를 움직이지 않는 한, 이전에 첫 번째로 보이던 슬라이드가 계속 표시됩니다.</p>
+<h2 id="스타일">스타일</h2>
+<p>모든 슬라이드의 너비는 같으며, <code>columns</code>에 의해서만 결정됩니다. 슬라이드의 <code>flex</code>, <code>min-width</code>, <code>max-width</code>, <code>box-sizing</code>, 좌우 <code>margin</code>, <code>padding</code>은 Sliderm이 설정하므로, 스타일은 슬라이드 안의 요소에 적용하고 슬라이드 사이의 간격에는 <code>spacing</code> 옵션을 사용하세요. 슬라이드보다 넓은 콘텐츠가 있어도 슬라이드는 늘어나지 않습니다. 이미지, 동영상, iframe은 축소되고 긴 단어는 줄바꿈됩니다. 넓은 표와 같은 그 밖의 콘텐츠는 <code>overflow-x: auto</code>를 지정한 요소 안에 넣으세요. 이런 요소를 터치해 움직이면 그 요소가 스크롤되고 슬라이더는 움직이지 않습니다.</p>
+<h2 id="이벤트">이벤트</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>이벤트</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slide.start</code></td>
+<td>슬라이더가 움직이기 시작할 때 발생합니다.</td>
+</tr>
+<tr>
+<td><code>slide.end</code></td>
+<td>슬라이더가 멈췄을 때 발생합니다. 움직이는 도중에 다음 움직임이 시작되면 한 번만 발생합니다.</td>
+</tr>
+<tr>
+<td><code>breakpoint.changed</code></td>
+<td>열 개수가 바뀌었을 때 발생합니다.</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td>슬라이더가 제거되기 직전에 발생합니다.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="접근성">접근성</h2>
+<ul>
+<li>화살표와 페이지네이션은 이름이 있는 버튼이며, 현재 페이지는 <code>aria-current</code>로 표시됩니다.</li>
+<li>보이는 영역의 슬라이드만 탭 순서에 포함되고 스크린 리더로 읽을 수 있습니다. 반복할 때 빈 곳을 채우는 복제본은 포함되지 않습니다.</li>
+<li>슬라이더의 이름은 <code>_labels.carousel</code>로 지정됩니다. 더 알맞은 이름을 붙이려면 <code>sliderm</code> 요소에 <code>aria-label</code>을 설정하세요.</li>
+<li>사용자가 동작 줄이기를 설정한 경우 슬라이드는 전환 효과 없이 이동하며, 저절로 움직이지 않습니다. 또한 슬라이드 안의 요소에 포커스가 있는 동안에는 자동 재생이 대기합니다.</li>
+<li>숨겨진 슬라이드 안의 요소가 포커스를 받거나 <code>#photo-5</code>와 같은 링크의 대상이 되면 슬라이더가 그 위치로 이동합니다. 직접 작성한 코드에서는 <code>scrollIntoView()</code> 대신 <code>slideTo()</code>를 사용하세요.</li>
+<li>포커스가 있는 슬라이드가 화면 밖으로 이동하면 슬라이드 컨테이너가 포커스를 받습니다. 따라서 다음에 Tab 키를 누르면 보이는 슬라이드에서 이어집니다.</li>
+</ul>
+<p>복제본은 <code>cloneNode()</code>로 만들어지며, 이 메서드는 이벤트 리스너를 복사하지 않습니다. 슬라이드에 이벤트 리스너가 필요하다면 <code>sliderm</code> 요소에 리스너를 하나 추가하세요. 복제본의 양식 필드에 사용자가 입력한 내용은 제출되지 않으므로, 양식 필드가 있는 슬라이드에는 <code>loop: false</code>와 <code>preview: false</code>를 사용하세요.</p>
+<h2 id="1x에서-업그레이드하기">1.x에서 업그레이드하기</h2>
+<p>대부분의 프로젝트에서는 파일만 교체하면 됩니다. 변경 사항은 다음과 같습니다.</p>
+<ul>
+<li>왼쪽으로 스와이프하면 다음 슬라이드로, 오른쪽으로 스와이프하면 이전 슬라이드로 이동합니다. 이전에는 반대였습니다.</li>
+<li>화살표와 페이지네이션 점이 <code>&lt;div&gt;</code> 대신 <code>&lt;button&gt;</code> 요소로 바뀌었습니다. 클래스 이름은 그대로이지만, CSS가 태그 이름에 의존한다면 확인하세요. <code>sliderm.css</code>는 같은 버전의 파일을 사용하세요.</li>
+<li><code>destory()</code>는 <code>destroy()</code>로, <code>destory</code> 이벤트는 <code>destroy</code>로 이름이 바뀌었습니다. 이전 이름도 여전히 작동하지만 더 이상 권장되지 않습니다(deprecated).</li>
+<li>슬라이더마다 옵션과 확장 기능이 따로 적용됩니다. 필요한 슬라이더마다 각각 전달하세요.</li>
+<li>기본 브레이크포인트가 더 이상 <code>columns</code>의 개수를 늘리지 않습니다. 예를 들어 이전에는 너비가 900픽셀인 화면에서 <code>columns: 2</code>가 3열로 바뀌었습니다.</li>
+<li><code>slide.end</code>는 슬라이더가 움직이기 시작할 때가 아니라 멈췄을 때 발생합니다.</li>
+<li><code>getPosition()</code>은 반복이 처음으로 돌아가는 동안에도 새 페이지를 바로 반환하므로, 번호가 범위를 벗어나지 않습니다.</li>
+<li><code>slideTo()</code>는 존재하지 않는 페이지를 무시합니다.</li>
+<li>슬라이드가 <code>columns</code>보다 적거나 그룹이 하나뿐인 슬라이더는 움직이지 않습니다.</li>
+<li>슬라이드의 복제본에는 <code>id</code> 속성과 <code>name</code> 속성이 없습니다.</li>
+<li>위치는 <code>transform</code> 스타일에 픽셀이 아닌 백분율로 설정됩니다.</li>
+<li>넓은 콘텐츠가 더 이상 슬라이드를 늘리지 않습니다. <a href="#%EC%8A%A4%ED%83%80%EC%9D%BC">스타일</a>을 참고하세요.</li>
+<li>확장 기능이 내장 모듈 <code>transform</code>을 대체하는 경우, 숫자 대신 <code>&#39;calc(-100% + 80px)&#39;</code>와 같은 CSS 길이를 전달받습니다. <code>sliderm.go(&#39;transform&#39;, -100)</code>은 여전히 픽셀을 의미합니다.</li>
+<li>확장 기능이 내장 모듈 <code>slide</code>를 대체하는 경우, 세 번째 인수가 <code>&#39;stop&#39;</code> 또는 <code>&#39;layout&#39;</code>일 수 있습니다. 이는 전환 효과 없이 이동하라는 뜻입니다. 1.x용으로 작성된 모듈은 더 이상 슬라이드의 위치를 알 수 없습니다. <code>preview</code>를 사용하면 양쪽에 복제본이 하나씩 더 생기고, 슬라이드가 <code>columns</code>보다 적으면 복제본이 없기 때문입니다. 위치 계산은 <code>sliderm.getPage()</code>에 맡기세요: <code>sliderm.go(&#39;transform&#39;, page.axis(page.cell(position)))</code>.</li>
+<li><code>clone</code>처럼 슬라이드 배치를 담당하는 모듈은 열 개수가 바뀌면 다시 호출됩니다. 그 전에 클래스 이름이 <code>sliderm__slide--clone</code> 또는 <code>sliderm__slide--empty</code>인 요소는 제거됩니다.</li>
+<li>Sliderm은 TypeScript로 작성되었으며, 패키지에 타입이 포함되어 있습니다. <code>src</code>의 파일은 이제 <code>.ts</code> 파일이므로 <code>sliderm/src/...</code> 대신 <code>sliderm</code>을 가져오세요.</li>
+<li><code>sliderm.js</code>는 ES 모듈을 지원하는 브라우저용으로 빌드되었습니다. Internet Explorer는 지원하지 않습니다.</li>
+</ul>
+
+  </main>
+</div>
+<footer><div class="wrap">
+  <p>Sliderm은 MIT 라이선스로 배포됩니다.</p>
+  <nav aria-label="바닥글"><a href="../">플레이그라운드</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script>
+// Mark the section that is being read.
+const links = [...document.querySelectorAll('.toc a')];
+const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+const mark = () => {
+  const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
+  links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+};
+const menu = document.querySelector('.languages');
+document.addEventListener('click', ({ target }) => {
+  menu.open = menu.open && menu.contains(target);
+});
+document.addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@
   ],
   "scripts": {
     "build": "webpack --mode production && tsc -p tsconfig.build.json && npm run docs",
-    "docs": "node scripts/docs.js",
+    "docs": "node scripts/site/build.js",
     "watch": "webpack --watch --mode development",
     "lint": "eslint --ext .js,.ts src tests webpack.config.js",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tests",

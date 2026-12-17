@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<!-- Made from README.md and readmes/ by scripts/site/build.js. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokumentasi Sliderm: opsi, efek, method, dan event</title>
+  <meta name="description" content="Cara menginstal Sliderm, beserta semua opsi, efek, method, dan event-nya.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/id/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Langsung ke konten</a>
+<div class="paper">
+  <header class="wrap bar">
+    <a class="home" href="../" dir="ltr" aria-label="Sliderm, beranda">Slider<span class="on"><i></i>m</span></a>
+    <a href="../#playground">Playground</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="Bahasa: Bahasa Indonesia">Bahasa Indonesia</summary>
+      <nav aria-label="Bahasa"><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id" aria-current="true">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+</div>
+<div class="wrap manual">
+  <nav class="toc" aria-label="Di halaman ini">
+    <ul>
+      <li><a href="#memulai">Memulai</a></li>
+      <li><a href="#contoh">Contoh</a></li>
+      <li><a href="#opsi">Opsi</a></li>
+      <li><a href="#efek">Efek</a></li>
+      <li><a href="#lightbox">Lightbox</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#gaya">Gaya</a></li>
+      <li><a href="#event">Event</a></li>
+      <li><a href="#aksesibilitas">Aksesibilitas</a></li>
+      <li><a href="#upgrade-dari-1x">Upgrade dari 1.x</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>Dokumentasi</h1>
+<p>Lebih suka langsung mencoba? <a href="../">Playground</a> akan menuliskan kodenya untuk Anda.</p>
+<h2 id="memulai">Memulai</h2>
+<p>Instalasi</p>
+<pre dir="ltr"><code>npm install sliderm
+</code></pre>
+<p>Import</p>
+<pre dir="ltr"><code class="language-javascript">import Sliderm from &#39;sliderm&#39;;
+import &#39;sliderm/dist/css/sliderm.css&#39;;
+</code></pre>
+<p>Jika proyek Anda mengompilasi Sass, Anda dapat mengimpor <code>sliderm/src/assets/scss/index.scss</code> sebagai pengganti file CSS.</p>
+<p>Atau sertakan file dari direktori <code>dist</code> di dokumen HTML Anda. <code>Sliderm</code> kemudian tersedia sebagai variabel global.</p>
+<pre dir="ltr"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./dist/css/sliderm.css&quot; /&gt;
+&lt;script src=&quot;./dist/js/sliderm.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<h2 id="contoh">Contoh</h2>
+<p>Struktur HTML ini wajib digunakan.</p>
+<h4 id="html">HTML</h4>
+<pre dir="ltr"><code class="language-html">&lt;div class=&quot;sliderm your-class-name&quot;&gt;
+  &lt;div class=&quot;sliderm__slider&quot;&gt;
+    &lt;div class=&quot;sliderm__slides&quot;&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/1.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/2.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/3.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/4.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/5.jpg&quot; /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h4 id="javascript">JavaScript</h4>
+<pre dir="ltr"><code class="language-javascript">const sliderm = new Sliderm(&#39;.your-class-name&#39;, {
+  arrow: true,
+  pagination: true,
+  grouping: false,
+  loop: true,
+  preview: false,
+  columns: 4,
+  duration: 1000,
+  spacing: 10,
+  align: &#39;center&#39;,
+});
+
+sliderm.on(&#39;slide.start&#39;, () =&gt; {
+  console.log(&#39;Just starting to slide!&#39;);
+});
+
+sliderm.on(&#39;slide.end&#39;, () =&gt; {
+  console.log(&#39;The slider is stopped.&#39;);
+});
+</code></pre>
+<h2 id="opsi">Opsi</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Opsi</th>
+<th>Default</th>
+<th>Deskripsi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>arrow</code></td>
+<td><code>true</code></td>
+<td>Menampilkan tombol panah.</td>
+</tr>
+<tr>
+<td><code>pagination</code></td>
+<td><code>true</code></td>
+<td>Menampilkan titik-titik paginasi.</td>
+</tr>
+<tr>
+<td><code>spinner</code></td>
+<td><code>true</code></td>
+<td>Menampilkan spinner selama slider diinisialisasi.</td>
+</tr>
+<tr>
+<td><code>grouping</code></td>
+<td><code>false</code></td>
+<td>Seberapa jauh pergeserannya: <code>false</code> berarti satu item setiap kali, <code>true</code> berarti seluruh baris. Dengan tiga kolom, 1 2 3 menjadi 2 3 4 atau 4 5 6.</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td><code>true</code></td>
+<td>Kembali ke awal setelah item terakhir.</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td><code>false</code></td>
+<td>Menampilkan tepi item sebelumnya dan berikutnya.</td>
+</tr>
+<tr>
+<td><code>breakpoint</code></td>
+<td><code>true</code></td>
+<td>Mengurangi jumlah kolom pada layar sempit.</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td><code>true</code></td>
+<td>Mengaktifkan gestur geser pada perangkat sentuh.</td>
+</tr>
+<tr>
+<td><code>autoplay</code></td>
+<td><code>false</code></td>
+<td>Bergeser secara otomatis.</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>4</code></td>
+<td>Jumlah item yang terlihat.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><code>1000</code></td>
+<td>Durasi transisi, dalam milidetik.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td><code>10</code></td>
+<td>Jarak antaritem, dalam piksel.</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td><code>&#39;center&#39;</code></td>
+<td>Perataan vertikal item: <code>&#39;top&#39;</code>, <code>&#39;center&#39;</code>, atau <code>&#39;bottom&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td>Cara pergantian slide. <code>&#39;slide&#39;</code> menggeser slide, lihat <a href="#efek">Efek</a> untuk pilihan lainnya.</td>
+</tr>
+<tr>
+<td><code>lightbox</code></td>
+<td><code>false</code></td>
+<td>Menampilkan foto dalam ukuran penuh, lihat <a href="#lightbox">Lightbox</a>.</td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>[]</code></td>
+<td>Modul dan komponen buatan Anda sendiri. Masing-masing berupa fungsi bernama.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Selain selector CSS, Anda juga dapat memberikan elemen DOM: <code>new Sliderm(element, options)</code>.</p>
+<p>Detail suatu fitur diatur melalui opsi bernama sama dengan awalan <code>_</code>. Field yang tidak Anda isi tetap memakai nilai default.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Opsi</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_arrow</code></td>
+<td><code>{ color: &#39;#ffffff&#39;, bgColor: &#39;#000000&#39;, opacity: 0.5, size: 16, shape: &#39;circle&#39;, bold: 2 }</code></td>
+</tr>
+<tr>
+<td><code>_pagination</code></td>
+<td><code>{ color: &#39;#aaaaaa&#39;, activeColor: &#39;#00a0a0&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_preview</code></td>
+<td><code>{ edge: 40 }</code></td>
+</tr>
+<tr>
+<td><code>_spinner</code></td>
+<td><code>{ color: &#39;#1cbbb4&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_breakpoint</code></td>
+<td><code>{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }</code></td>
+</tr>
+<tr>
+<td><code>_touch</code></td>
+<td><code>{ threshold: 10, duration: 300 }</code></td>
+</tr>
+<tr>
+<td><code>_autoplay</code></td>
+<td><code>{ direction: &#39;right&#39;, duration: 5000 }</code></td>
+</tr>
+<tr>
+<td><code>_effect</code></td>
+<td><code>{ target: &#39;slide&#39;, stagger: 0.4 }</code></td>
+</tr>
+<tr>
+<td><code>_lightbox</code></td>
+<td><code>{ trigger: &#39;image&#39;, caption: true }</code></td>
+</tr>
+<tr>
+<td><code>_labels</code></td>
+<td><code>{ carousel: &#39;Carousel&#39;, slide: &#39;Slide {index} of {total}&#39;, previous: &#39;Previous slide&#39;, next: &#39;Next slide&#39;, pagination: &#39;Pagination&#39;, page: &#39;Go to page {index}&#39; }</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><code>_arrow</code>: <code>size</code> bernilai antara 13 dan 28, <code>shape</code> adalah <code>&#39;circle&#39;</code>, <code>&#39;square&#39;</code>, atau <code>&#39;none&#39;</code>, dan <code>bold</code> adalah 1, 2, atau 3.</li>
+<li><code>_pagination</code>: warna garis tepi titik-titik paginasi, dan warna garis tepi titik untuk halaman saat ini. Semua warna CSS dapat digunakan.</li>
+<li><code>_breakpoint</code>: key-nya adalah jumlah kolom, dan nilainya adalah lebar layar dalam piksel; jumlah kolom tersebut berlaku jika layar lebih sempit dari nilai itu. Breakpoint hanya mengurangi jumlah <code>columns</code>. Jika Anda mengatur field <code>columns</code>, semua breakpoint default akan digantikan.</li>
+<li><code>_touch</code>: <code>threshold</code> adalah jarak minimum gestur geser dalam piksel, dan <code>duration</code> adalah durasi maksimumnya dalam milidetik. Gerakan yang lebih pendek dianggap sebagai ketukan, sehingga membuka tautan. Browser sendiri menganggap gerakan 10 hingga 15 piksel sebagai ketukan, jadi nilai threshold yang jauh lebih rendah membuat tautan lebih sulit diketuk.</li>
+<li><code>_labels</code>: teks untuk pembaca layar. Terjemahkan jika situs Anda tidak berbahasa Inggris.</li>
+</ul>
+<h2 id="efek">Efek</h2>
+<p>Ganti slide dengan salah satu dari 118 efek, alih-alih menggesernya seperti perilaku default (<code>effect: &#39;slide&#39;</code>). Efek-efek ini berada di file tersendiri, sehingga yang tidak membutuhkannya tidak perlu memuatnya.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermEffects from &#39;sliderm/dist/js/sliderm-effects.js&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  columns: 1,
+  effect: &#39;cube&#39;,
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Grup</th>
+<th>Efek</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Objek 3D</td>
+<td><code>cube</code>, <code>cube-up</code>, <code>cube-inside</code>, <code>flip</code>, <code>flip-up</code>, <code>flip-diagonal</code>, <code>book</code>, <code>calendar</code>, <code>fold</code>, <code>fold-up</code>, <code>blinds</code>, <code>blinds-vertical</code>, <code>mosaic</code>, <code>mosaic-random</code>, <code>mosaic-center</code></td>
+</tr>
+<tr>
+<td>Gerakan</td>
+<td><code>fade</code>, <code>fade-black</code>, <code>fade-white</code>, <code>blur</code>, <code>zoom</code>, <code>zoom-out</code>, <code>push</code>, <code>push-up</code>, <code>parallax</code>, <code>cover</code>, <code>cover-up</code>, <code>uncover</code>, <code>uncover-up</code>, <code>squeeze</code>, <code>spin</code>, <code>newspaper</code>, <code>swing</code>, <code>fall</code>, <code>rise</code>, <code>hinge</code>, <code>carousel</code>, <code>coverflow</code>, <code>shuffle</code>, <code>toss</code>, <code>drop</code>, <code>depart</code>, <code>wheel</code></td>
+</tr>
+<tr>
+<td>Kepingan</td>
+<td><code>shatter</code>, <code>explode</code>, <code>assemble</code>, <code>vortex</code>, <code>crumble</code>, <code>bricks</code>, <code>shred</code>, <code>dominoes</code>, <code>tiles-shrink</code>, <code>tiles-spiral</code>, <code>tiles-snake</code>, <code>checker</code>, <code>diamonds</code>, <code>bubbles</code>, <code>comb</code>, <code>comb-wide</code>, <code>curtain</code>, <code>stairs</code>, <code>strips</code>, <code>louver</code>, <code>quarters</code>, <code>split</code>, <code>split-up</code>, <code>doors</code>, <code>doors-close</code>, <code>hatch</code></td>
+</tr>
+<tr>
+<td>Bentuk</td>
+<td><code>iris</code>, <code>iris-close</code>, <code>star</code>, <code>heart</code>, <code>diamond</code>, <code>hexagon</code>, <code>triangle</code>, <code>flower</code>, <code>gear</code>, <code>corner</code>, <code>eye</code>, <code>barn</code>, <code>wipe</code>, <code>wipe-diagonal</code>, <code>wipe-soft</code>, <code>zigzag</code>, <code>waves</code>, <code>clock</code>, <code>propeller</code>, <code>fan</code>, <code>dots</code>, <code>stripes</code></td>
+</tr>
+<tr>
+<td>Efek shader (WebGL)</td>
+<td><code>ripple</code>, <code>burn</code>, <code>liquid</code>, <code>pixelate</code>, <code>glitch</code>, <code>swirl</code>, <code>dust</code>, <code>kaleidoscope</code>, <code>honeycomb</code>, <code>halftone</code>, <code>ink</code>, <code>smoke</code>, <code>melt</code>, <code>wind</code>, <code>channel</code>, <code>beam</code>, <code>hyperspace</code>, <code>glass</code>, <code>neon</code>, <code>frost</code>, <code>globe</code>, <code>curl</code></td>
+</tr>
+<tr>
+<td>Foto 3D (WebGL)</td>
+<td><code>depth</code>, <code>depth-orbit</code>, <code>depth-scan</code>, <code>depth-fog</code>, <code>depth-theater</code>, <code>depth-focus</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Efek dengan WebGL memerlukan gambar di setiap slide. Efek lainnya dapat digunakan dengan konten apa pun.</li>
+<li>Efek tidak dapat digunakan bersama <code>preview</code>. Dalam kondisi itu, slide bergeser seperti biasa.</li>
+<li>Efek kedalaman mengubah foto menjadi adegan 3D yang mengikuti mouse atau gerakan ponsel. Tambahkan depth map ke gambar, putih berarti dekat dan hitam berarti jauh: <code>&lt;img src=&quot;photo.jpg&quot; data-depth=&quot;photo-depth.jpg&quot;&gt;</code>. iPhone tidak memberikan data gerakan tanpa izin, jadi di sana foto bergerak sendiri. Dengan beberapa kolom, foto hanya memiliki kedalaman selama pergantian.</li>
+<li>Gambar dari situs lain memerlukan atribut <code>crossorigin</code> dan izin dari situs tersebut. Jika suatu efek tidak dapat digunakan, efek itu diganti dengan <code>fade</code>.</li>
+<li>Pengguna yang memilih pengurangan gerakan tidak akan melihat efek apa pun.</li>
+</ul>
+<h3 id="beberapa-kolom">Beberapa kolom</h3>
+<p>Setiap slide berganti sendiri-sendiri, satu demi satu. Dengan <code>grouping: true</code>, semuanya diganti dengan slide baru.</p>
+<pre dir="ltr"><code class="language-js">new Sliderm(&#39;#example&#39;, {
+  columns: 3,
+  grouping: true,
+  effect: &#39;flip&#39;,
+  _effect: { target: &#39;slide&#39;, stagger: 0.4 },
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Deskripsi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td><code>&#39;slide&#39;</code> mengganti setiap slide sendiri-sendiri, <code>&#39;row&#39;</code> mengganti seluruh baris sebagai satu gambar.</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td><code>0.4</code></td>
+<td>Seberapa lambat slide terakhir dimulai dibandingkan slide pertama, sebagai bagian dari <code>duration</code>: <code>0</code> (semua sekaligus) hingga <code>0.9</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="lightbox">Lightbox</h2>
+<p>Tampilkan foto dalam ukuran penuh. Lightbox adalah ekstensi dengan file skrip dan file CSS tersendiri.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermLightbox from &#39;sliderm/dist/js/sliderm-lightbox.js&#39;;
+import &#39;sliderm/dist/css/sliderm-lightbox.css&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  lightbox: true,
+  _lightbox: { trigger: &#39;button&#39; },
+  extensions: [SlidermLightbox],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Deskripsi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>trigger</code></td>
+<td><code>&#39;image&#39;</code></td>
+<td>Cara membuka lightbox: <code>&#39;image&#39;</code> berarti klik di bagian mana pun pada foto, <code>&#39;button&#39;</code> berarti tombol di sudut kanan bawah foto.</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td><code>true</code></td>
+<td>Menampilkan teks dari <code>data-caption</code>, atau dari <code>&lt;figcaption&gt;</code> di dalam slide.</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Lightbox menggunakan gambar pertama di setiap slide. Tentukan file yang lebih besar dengan <code>&lt;img src=&quot;small.jpg&quot; data-full=&quot;large.jpg&quot;&gt;</code>, atau tautkan gambar ke file tersebut.</li>
+<li>Jika foto merupakan tautan ke halaman lain, gunakan <code>trigger: &#39;button&#39;</code>. Dengan <code>&#39;image&#39;</code>, klik akan membuka lightbox, bukan tautannya.</li>
+<li>Lightbox dapat dikendalikan dengan tombol panah, tombol Escape, dan gestur geser. Setelah lightbox ditutup, slider menampilkan foto yang sama.</li>
+<li>Lightbox memicu event <code>lightbox.open</code> dan <code>lightbox.close</code>. Terjemahkan tombolnya dengan <code>_labels: { enlarge: &#39;Enlarge image {index}&#39;, close: &#39;Close&#39; }</code>.</li>
+</ul>
+<h2 id="method">Method</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Deskripsi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slideTo(page)</code></td>
+<td>Bergeser ke suatu halaman, dimulai dari 1. <code>&#39;&gt;&#39;</code> berarti halaman berikutnya dan <code>&#39;&lt;&#39;</code> berarti halaman sebelumnya. Halaman yang tidak ada akan diabaikan.</td>
+</tr>
+<tr>
+<td><code>getPosition()</code></td>
+<td>Mengembalikan nomor halaman saat ini.</td>
+</tr>
+<tr>
+<td><code>on(event, handler)</code></td>
+<td>Menambahkan event listener.</td>
+</tr>
+<tr>
+<td><code>off(event, handler)</code></td>
+<td>Menghapus event listener, atau semuanya jika handler tidak diisi.</td>
+</tr>
+<tr>
+<td><code>getOption(name)</code></td>
+<td>Mengembalikan nilai suatu opsi, misalnya <code>&#39;columns&#39;</code> atau <code>&#39;arrow.size&#39;</code>. <code>columns</code> adalah jumlah yang sesuai dengan layar saat ini.</td>
+</tr>
+<tr>
+<td><code>updateOption(name, value)</code></td>
+<td>Mengubah suatu opsi. Slide disusun ulang jika opsi tersebut berkaitan dengan tata letak: <code>columns</code>, <code>grouping</code>, <code>loop</code>, <code>preview</code>, <code>preview.edge</code>, <code>breakpoint</code>, <code>breakpoint.columns</code>, <code>spacing</code>, dan <code>align</code>.</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>Menghapus semua yang ditambahkan Sliderm dan mengembalikan HTML aslinya. Setelah itu, semua method tidak melakukan apa-apa.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Setelah ukuran berubah, slider tetap menampilkan slide yang sebelumnya berada di posisi pertama, selama pengguna tidak menggesernya.</p>
+<h2 id="gaya">Gaya</h2>
+<p>Semua slide memiliki lebar yang sama, yang hanya bergantung pada <code>columns</code>. Sliderm mengatur <code>flex</code>, <code>min-width</code>, <code>max-width</code>, <code>box-sizing</code>, <code>margin</code> horizontal, dan <code>padding</code> pada slide, jadi atur gaya elemen di dalamnya saja, dan gunakan opsi <code>spacing</code> untuk jarak antarslide. Konten yang lebih lebar dari slide tidak akan melebarkannya: gambar, video, dan iframe diperkecil, kata yang panjang dipenggal ke baris baru, dan untuk konten lain, seperti tabel yang lebar, letakkan di dalam elemen dengan <code>overflow-x: auto</code>. Geseran sentuh pada elemen seperti itu akan menggulir isinya, bukan menggerakkan slider.</p>
+<h2 id="event">Event</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Deskripsi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slide.start</code></td>
+<td>Slider mulai bergeser.</td>
+</tr>
+<tr>
+<td><code>slide.end</code></td>
+<td>Slider telah berhenti. Event ini hanya dipicu sekali jika suatu gerakan terpotong oleh gerakan berikutnya.</td>
+</tr>
+<tr>
+<td><code>breakpoint.changed</code></td>
+<td>Jumlah kolom telah berubah.</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td>Slider akan segera dihancurkan.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="aksesibilitas">Aksesibilitas</h2>
+<ul>
+<li>Panah dan paginasi berupa tombol yang memiliki nama, dan halaman saat ini ditandai dengan <code>aria-current</code>.</li>
+<li>Hanya slide di area yang terlihat yang masuk dalam urutan tab dan tersedia bagi pembaca layar. Salinan yang mengisi celah pada loop tidak termasuk.</li>
+<li>Slider diberi nama melalui <code>_labels.carousel</code>. Tambahkan <code>aria-label</code> pada elemen <code>sliderm</code> Anda untuk memberinya nama yang lebih baik.</li>
+<li>Jika pengguna memilih pengurangan gerakan, slide berpindah tanpa transisi dan tidak bergerak sendiri. Putar otomatis juga menunggu selama ada elemen di dalam slide yang mendapat fokus.</li>
+<li>Jika elemen di dalam slide yang tersembunyi mendapat fokus, atau menjadi target tautan seperti <code>#photo-5</code>, slider akan bergeser ke sana. Dari kode Anda sendiri, gunakan <code>slideTo()</code>, bukan <code>scrollIntoView()</code>.</li>
+<li>Jika slide yang memiliki fokus bergeser keluar, kontainer slide akan menerima fokus, sehingga penekanan tombol Tab berikutnya berlanjut di slide yang terlihat.</li>
+</ul>
+<p>Salinan dibuat dengan <code>cloneNode()</code>, yang tidak menyalin event listener. Jika slide Anda membutuhkannya, tambahkan satu listener pada elemen <code>sliderm</code>. Isian pengguna pada field formulir di dalam salinan tidak ikut dikirim, jadi gunakan <code>loop: false</code> dan <code>preview: false</code> untuk slide yang berisi field formulir.</p>
+<h2 id="upgrade-dari-1x">Upgrade dari 1.x</h2>
+<p>Sebagian besar proyek hanya perlu mengganti filenya. Berikut hal-hal yang berubah:</p>
+<ul>
+<li>Geser ke kiri menuju slide berikutnya, dan geser ke kanan menuju slide sebelumnya. Dulu arahnya terbalik.</li>
+<li>Panah dan titik-titik paginasi kini berupa elemen <code>&lt;button&gt;</code>, bukan <code>&lt;div&gt;</code>. Nama class-nya tetap sama, tetapi periksa CSS Anda jika bergantung pada nama tag. Gunakan <code>sliderm.css</code> dari versi yang sama.</li>
+<li><code>destory()</code> kini bernama <code>destroy()</code>, dan event <code>destory</code> kini bernama <code>destroy</code>. Nama lama masih berfungsi, tetapi sudah deprecated.</li>
+<li>Setiap slider memiliki opsi dan ekstensinya sendiri. Berikan keduanya ke setiap slider yang membutuhkannya.</li>
+<li>Breakpoint default tidak lagi menambah jumlah <code>columns</code>. Sebagai contoh, dulu <code>columns: 2</code> menjadi 3 kolom pada layar 900 piksel.</li>
+<li><code>slide.end</code> dipicu ketika slider telah berhenti, bukan ketika mulai bergerak.</li>
+<li><code>getPosition()</code> langsung mengembalikan halaman baru saat loop kembali ke awal, sehingga nomornya tidak pernah di luar rentang.</li>
+<li><code>slideTo()</code> mengabaikan halaman yang tidak ada.</li>
+<li>Slider dengan jumlah slide kurang dari <code>columns</code>, atau hanya dengan satu grup, tidak bergerak.</li>
+<li>Salinan slide tidak memiliki atribut <code>id</code> dan <code>name</code>.</li>
+<li>Posisi diatur sebagai persentase dalam style <code>transform</code>, bukan dalam piksel.</li>
+<li>Konten yang lebar tidak lagi melebarkan slide. Lihat <a href="#gaya">Gaya</a>.</li>
+<li>Jika sebuah ekstensi menggantikan modul bawaan <code>transform</code>, ekstensi itu menerima nilai panjang CSS seperti <code>&#39;calc(-100% + 80px)&#39;</code>, bukan angka. <code>sliderm.go(&#39;transform&#39;, -100)</code> tetap berarti piksel.</li>
+<li>Jika sebuah ekstensi menggantikan modul bawaan <code>slide</code>, argumen ketiganya dapat berupa <code>&#39;stop&#39;</code> atau <code>&#39;layout&#39;</code>: pindah ke sana tanpa transisi. Modul yang ditulis untuk 1.x tidak lagi mengetahui posisi slide: dengan <code>preview</code> ada satu salinan tambahan di setiap sisi, dan tidak ada salinan jika jumlah slide kurang dari <code>columns</code>. Biarkan <code>sliderm.getPage()</code> yang menghitungnya: <code>sliderm.go(&#39;transform&#39;, page.axis(page.cell(position)))</code>.</li>
+<li>Modul untuk penyusunan slide, seperti <code>clone</code>, dipanggil lagi ketika jumlah kolom berubah. Elemen dengan nama class <code>sliderm__slide--clone</code> atau <code>sliderm__slide--empty</code> dihapus sebelum itu.</li>
+<li>Sliderm ditulis dalam TypeScript, dan paketnya sudah menyertakan definisi tipe. File di <code>src</code> kini berupa file <code>.ts</code>, jadi impor <code>sliderm</code>, bukan <code>sliderm/src/...</code>.</li>
+<li><code>sliderm.js</code> dibuat untuk browser yang mendukung ES module. Internet Explorer tidak didukung.</li>
+</ul>
+
+  </main>
+</div>
+<footer><div class="wrap">
+  <p>Sliderm dirilis dengan lisensi MIT.</p>
+  <nav aria-label="Footer"><a href="../">Playground</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script>
+// Mark the section that is being read.
+const links = [...document.querySelectorAll('.toc a')];
+const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+const mark = () => {
+  const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
+  links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+};
+const menu = document.querySelector('.languages');
+document.addEventListener('click', ({ target }) => {
+  menu.open = menu.open && menu.contains(target);
+});
+document.addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>

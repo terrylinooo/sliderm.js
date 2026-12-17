@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hans-CN" dir="ltr" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm：118 种特效的 JavaScript 幻灯片轮播库</title>
+  <meta name="description" content="零依赖的幻灯片轮播库。在浏览器中试用 118 种特效和全部选项，然后复制代码。">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/zh-cn/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sliderm：JavaScript 幻灯片轮播库">
+  <meta property="og:description" content="在浏览器中试用 118 种特效和全部选项，然后复制代码。">
+  <meta property="og:url" content="https://terrylinooo.github.io/sliderm.js/zh-cn/">
+  <meta property="og:image" content="https://terrylinooo.github.io/sliderm.js/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101917">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../lib/sliderm.css">
+  <link rel="stylesheet" href="../lib/sliderm-lightbox.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Sliderm","description":"A slider and carousel JavaScript library without dependencies.","codeRepository":"https://github.com/terrylinooo/sliderm.js","url":"https://terrylinooo.github.io/sliderm.js/zh-cn/","inLanguage":"zh-Hans-CN","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}
+  </script>
+</head>
+<body>
+<a class="skip" href="#playground">跳到在线演练场</a>
+<div class="hero">
+  <div class="glow" aria-hidden="true"><div style="background-image:url(../assets/img/kitten-glow.jpg)"></div><div style="background-image:url(../assets/img/forest-glow.jpg)"></div><div style="background-image:url(../assets/img/lighthouse-glow.jpg)"></div><div style="background-image:url(../assets/img/lake-glow.jpg)"></div><div style="background-image:url(../assets/img/street-glow.jpg)"></div><div style="background-image:url(../assets/img/waterfall-glow.jpg)"></div></div>
+  <header class="wrap bar">
+    <a class="home" id="mark" dir="ltr" href="./" aria-label="Sliderm 首页"></a>
+    <a href="reference/">文档</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="语言: 简体中文">简体中文</summary>
+      <nav aria-label="语言"><a href="../" lang="en" hreflang="en">English</a><a href="../zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN" aria-current="true">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+  <main class="wrap" id="playground">
+    <div class="title">
+      <h1>JavaScript 轮播，118&nbsp;种幻灯片切换特效</h1>
+      <div class="command" dir="ltr"><code id="install">npm install sliderm</code><button type="button" class="copy" data-copy="install">复制</button></div>
+    </div>
+    <div class="desk">
+      <div class="stage" id="stage"></div>
+      <form class="panel" id="settings" aria-label="设置">
+        <fieldset class="row"><legend>列数</legend><div class="seg"><label><input type="radio" name="columns" value="1"><span>1</span></label><label><input type="radio" name="columns" value="2"><span>2</span></label><label><input type="radio" name="columns" value="3"><span>3</span></label><label><input type="radio" name="columns" value="4"><span>4</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>每次移动</legend><div class="seg"><label><input type="radio" name="grouping" value=""><span>一张</span></label><label><input type="radio" name="grouping" value="1"><span>一整行</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>特效对象</legend><div class="seg"><label><input type="radio" name="target" value="slide"><span>每张</span></label><label><input type="radio" name="target" value="row"><span>整行</span></label></div></fieldset>
+        <label class="row" data-many>延迟<span class="slide"><input type="range" name="stagger" min="0" max="0.9" step="0.1"><output></output></span></label>
+        <label class="row">时长<span class="slide"><input type="range" name="duration" min="200" max="3000" step="100"><output></output></span></label>
+        <label class="row">间距<span class="slide"><input type="range" name="spacing" min="0" max="40" step="2"><output></output></span></label>
+        <fieldset class="row"><legend>Lightbox</legend><div class="seg"><label><input type="radio" name="lightbox" value=""><span>关闭</span></label><label><input type="radio" name="lightbox" value="image"><span>照片</span></label><label><input type="radio" name="lightbox" value="button"><span>按钮</span></label></div></fieldset>
+        <div class="row"><span>圆点</span><span class="colors"><label><input type="color" name="color">边框</label><label><input type="color" name="activeColor">当前</label></span></div>
+        <div class="chips"><label><input type="checkbox" name="arrow"><span>箭头</span></label><label><input type="checkbox" name="pagination"><span>圆点</span></label><label><input type="checkbox" name="loop"><span>循环</span></label><label><input type="checkbox" name="autoplay"><span>自动播放</span></label><label><input type="checkbox" name="breakpoint"><span>响应式</span></label></div>
+        <button type="button" class="get" id="get" aria-expanded="false" aria-controls="code">获取代码</button>
+      </form>
+      <section class="film" aria-label="特效">
+        <header>
+          <h2 id="name">slide</h2>
+          <div class="tabs" id="tabs"></div>
+          <input type="search" id="search" placeholder="查找特效" aria-label="查找特效" autocomplete="off">
+          <button type="button" class="tour" id="show" hidden></button>
+        </header>
+        <div class="strip" id="list"></div>
+      </section>
+      <section class="code" id="code" aria-label="代码" hidden>
+        <form id="format">
+          <div class="seg"><label><input type="radio" name="scope" value="all" checked><span>全部选项</span></label><label><input type="radio" name="scope" value="changed"><span>仅我的更改</span></label></div>
+          <div class="seg"><label><input type="radio" name="source" value="npm" checked><span>npm</span></label><label><input type="radio" name="source" value="cdn"><span>Script 标签</span></label></div>
+          <button type="button" class="copy" data-copy="output">复制</button>
+        </form>
+        <pre dir="ltr" tabindex="0" role="region" aria-label="生成的代码"><code id="output"></code></pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<section class="wrap depth">
+  <div>
+    <h2>让平面照片变成 3D 场景</h2>
+    <p>给图片加上深度图，白色表示近，黑色表示远，轮播就会让镜头在照片中穿行。把指针移到图片上，即可环顾四周。</p>
+    <pre dir="ltr"><code>&lt;img src="photo.jpg" data-depth="photo-depth.jpg"&gt;</code></pre>
+  </div>
+  <div class="view"><div id="depth"></div><img src="../assets/img/lighthouse-depth.jpg" alt="这张照片的深度图" width="800" height="450" loading="lazy"></div>
+</section>
+
+<section class="parts"><div class="wrap">
+  <h2>只加载你用到的部分</h2>
+  <p>零依赖。文件大小为 JavaScript 与 CSS 之和，经 gzip 压缩。</p>
+  <ul>
+    <li><b>17 <small>KB</small></b><h3>轮播主体</h3><p>多列、触摸、循环、自动播放、箭头和圆点。</p></li>
+    <li><b>18 <small>KB</small></b><h3>特效</h3><p>全部 118 种，可用于单张照片或一整行照片。</p></li>
+    <li><b>4 <small>KB</small></b><h3>Lightbox</h3><p>以完整尺寸打开照片，支持方向键和滑动手势。</p></li>
+  </ul>
+</div></section>
+
+<section class="wrap about" aria-label="关于作者">
+  <p>Sliderm 由 <a href="https://terryl.in">Terry Lin</a> 开发，采用 MIT 许可证。Terry 还撰写 <a href="https://terryl.in/zh-cn/blog">3D 与 AI 研究</a>方面的文章，并开发了 PCDIY，提供<a href="https://pcdiy.com">在线图片工具</a>，可以为你的幻灯片压缩图片、调整大小和转换格式。</p>
+</section>
+
+<div class="wrap two">
+  <section>
+    <h2>为键盘和屏幕阅读器而设计</h2>
+    <p>箭头和圆点都是带有名称的真正按钮。隐藏的幻灯片不会进入 Tab 键顺序。在系统中设置了减少动态效果的用户，不会看到特效，也不会自动播放。</p>
+    <p><a href="reference/#无障碍">阅读无障碍说明</a></p>
+  </section>
+  <section>
+    <h2>使用 TypeScript 编写</h2>
+    <p>包中自带类型，编辑器可以自动补全每个选项。只需编写普通函数，就能添加自己的特效或控件。</p>
+    <p><a href="reference/">阅读文档</a></p>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <p>Sliderm 基于 MIT 许可证发布。</p>
+  <nav aria-label="页脚"><a href="reference/">文档</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script type="application/json" id="texts">{"all":"全部","objects":"3D 物体","movements":"运动","pieces":"碎片","shapes":"形状","shaders":"着色器特效","photos":"3D 照片","none":"没有这个名称的特效。","playTour":"播放导览","stopTour":"停止导览","getCode":"获取代码","hideCode":"隐藏代码","copied":"已复制","pressCopy":"请按 Ctrl+C","html":"对应的 HTML：","px":"px","ms":"ms","photo":{"kitten":["小猫","沙发上的蓝眼睛小猫"],"forest":["森林","穿过秋日森林的小路"],"lighthouse":["灯塔","日落时分矗立在岩石上的灯塔"],"lake":["湖泊","雪山脚下的碧绿湖泊"],"street":["街道","俯瞰城市街道"],"waterfall":["瀑布","长满青苔的岩石间的瀑布"]},"labels":{"carousel":"轮播","slide":"第 {index} 张幻灯片，共 {total} 张","previous":"上一张幻灯片","next":"下一张幻灯片","pagination":"分页","page":"前往第 {index} 页","enlarge":"放大第 {index} 张图片","close":"关闭"}}</script>
+<script src="../lib/sliderm.js"></script>
+<script src="../lib/sliderm-effects.js"></script>
+<script src="../lib/sliderm-lightbox.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

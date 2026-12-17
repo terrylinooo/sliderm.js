@@ -3,27 +3,21 @@
   const { Sliderm, SlidermEffects, SlidermLightbox } = window;
   const $ = (selector) => document.querySelector(selector);
 
-  const photos = {
-    kitten: ['Kitten', 'A kitten with blue eyes on a couch'],
-    forest: ['Forest', 'A path through a forest in autumn'],
-    lighthouse: ['Lighthouse', 'A lighthouse on rocks at sunset'],
-    lake: ['Lake', 'A turquoise lake below snowy mountains'],
-    street: ['Street', 'A city street seen from above'],
-    waterfall: ['Waterfall', 'A waterfall between mossy rocks'],
-  };
+  const texts = JSON.parse($('#texts').textContent);
+  const images = `${document.documentElement.dataset.root}assets/img/`;
   // Where the groups of the effects start in the list of names.
   const groups = {
-    '3D objects': 'cube',
-    Movements: 'fade',
-    Pieces: 'shatter',
-    Shapes: 'iris',
-    'Shader effects': 'ripple',
-    '3D photos': 'depth',
+    objects: 'cube',
+    movements: 'fade',
+    pieces: 'shatter',
+    shapes: 'iris',
+    shaders: 'ripple',
+    photos: 'depth',
   };
   const showcase = ['cube', 'burn', 'depth-orbit', 'heart', 'shatter', 'ripple', 'coverflow', 'curl'];
 
   const slides = (path) =>
-    Object.entries(photos)
+    Object.entries(texts.photo)
       .map(([file, [title, alt]]) => `
     <div class="sliderm__slide">
       <figure><img src="${path}${file}.jpg" data-depth="${path}${file}-depth.jpg" data-caption="${title}" alt="${alt}"></figure>
@@ -58,16 +52,29 @@
     activeColor: '#7fffd4',
   };
 
-  // A link can contain settings.
-  new URLSearchParams(window.location.hash.slice(1)).forEach((value, key) => {
-    if (key === 'effect' ? SlidermEffects.names.includes(value) : key in state) {
-      const type = typeof state[key];
-      const number = Number(value);
-      if (type === 'number') {
-        state[key] = Number.isFinite(number) ? number : state[key];
-      } else {
-        state[key] = type === 'boolean' ? value === 'true' : value;
-      }
+  // A link can contain settings. Only the known ones are used, because they end up in the code.
+  const isColor = (value) => /^#[\da-f]{6}$/i.test(value);
+  const isNumber = (value) => value !== '' && Number(value) >= 0 && Number(value) <= 10000;
+  const isOneOf = (...values) => (value) => values.includes(value);
+  const checks = {
+    effect: isOneOf('slide', ...SlidermEffects.names),
+    target: isOneOf('slide', 'row'),
+    lightbox: isOneOf('', 'image', 'button'),
+    color: isColor,
+    activeColor: isColor,
+  };
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  Object.entries(state).forEach(([key, initial]) => {
+    const value = params.get(key);
+    if (value === null) {
+      return;
+    }
+    if (typeof initial === 'boolean') {
+      state[key] = value === 'true';
+    } else if (typeof initial === 'number') {
+      state[key] = isNumber(value) ? Number(value) : initial;
+    } else if (checks[key](value)) {
+      state[key] = value;
     }
   });
   state.columns = Math.min(Math.max(Math.round(state.columns), 1), 4);
@@ -100,7 +107,7 @@
   };
   moveTile();
   window.addEventListener('resize', () => moveTile());
-  document.fonts?.ready.then(() => moveTile());
+  document.fonts?.ready.then(() => moveTile()).catch(() => {});
 
   /* The backdrop has the colors of the current photo. */
   const glows = [...document.querySelectorAll('.glow div')];
@@ -120,9 +127,11 @@
     const page = slider && layout === current ? slider.getPosition() : 1;
     layout = current;
     slider?.destroy();
-    stage.innerHTML = wrap('example', slides('assets/img/'));
+    stage.innerHTML = wrap('example', slides(images));
     slider = new Sliderm('#stage .example', {
       ...getOptions(),
+      // Not in the code below: these are the texts of this website.
+      _labels: texts.labels,
       extensions: [SlidermEffects, SlidermLightbox],
     });
     const fit = () => stage.style.setProperty('--n', slider.getOption('columns'));
@@ -219,7 +228,7 @@ ${[1, 2, 3]
           : []),
         ['', false],
         ...call,
-        ...plain(`\n// The HTML for it:\n${markup.replace(/^/gm, '// ')}`),
+        ...plain(`\n// ${texts.html}\n${markup.replace(/^/gm, '// ')}`),
       ];
     }
     const cdn = 'https://cdn.jsdelivr.net/npm/sliderm@2/dist';
@@ -248,7 +257,7 @@ ${[1, 2, 3]
 
   /* The settings */
   const form = $('#settings');
-  const units = { spacing: (v) => `${v} px`, duration: (v) => `${v} ms`, stagger: (v) => v };
+  const units = { spacing: (v) => `${v} ${texts.px}`, duration: (v) => `${v} ${texts.ms}`, stagger: (v) => v };
   const showSettings = () => {
     [...form.elements].forEach((field) => {
       if (!field.name) {
@@ -325,12 +334,12 @@ ${[1, 2, 3]
   /* The list of effects */
   const { names } = SlidermEffects;
   const starts = Object.values(groups).map((name) => names.indexOf(name));
-  const tabs = ['All', ...Object.keys(groups)];
+  const tabs = ['all', ...Object.keys(groups)].map((name) => texts[name]);
   $('#tabs').innerHTML = tabs.map((title, i) => `<button type="button" data-tab="${i}" aria-pressed="${!i}">${title}</button>`).join('');
   // The pictures are in one file, ten in a row.
   $('#list').innerHTML = `${['slide', ...names]
     .map((name, i) => `<button type="button" data-name="${name}" aria-pressed="false"><i style="background-position:${((i % 10) / 9) * 100}% ${(Math.floor(i / 10) / 11) * 100}%"></i>${name}</button>`)
-    .join('')}<p hidden>No effect has this name.</p>`;
+    .join('')}<p hidden>${texts.none}</p>`;
   const thumbs = [...document.querySelectorAll('#list button')];
   let tab = 0;
   const filter = () => {
@@ -379,7 +388,7 @@ ${[1, 2, 3]
     }
     isShowing = isOn;
     clearInterval(tour);
-    toggle.textContent = isOn ? 'Stop tour' : 'Play tour';
+    toggle.textContent = isOn ? texts.stopTour : texts.playTour;
     if (isOn) {
       next();
       tour = setInterval(next, 3200);
@@ -389,7 +398,7 @@ ${[1, 2, 3]
   };
   const canMove = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   toggle.hidden = !canMove;
-  toggle.textContent = 'Play tour';
+  toggle.textContent = texts.playTour;
   toggle.addEventListener('click', () => setTour(!isShowing));
   ['pointerdown', 'keydown', 'focusin'].forEach((name) => {
     document.addEventListener(name, ({ target }) => {
@@ -404,7 +413,7 @@ ${[1, 2, 3]
   get.addEventListener('click', () => {
     const isOpen = get.getAttribute('aria-expanded') !== 'true';
     get.setAttribute('aria-expanded', String(isOpen));
-    get.textContent = isOpen ? 'Hide code' : 'Get code';
+    get.textContent = isOpen ? texts.hideCode : texts.getCode;
     $('#code').hidden = !isOpen;
     if (isOpen) {
       $('#code').scrollIntoView({ block: 'start' });
@@ -418,10 +427,10 @@ ${[1, 2, 3]
       const source = document.getElementById(node.dataset.copy);
       try {
         await navigator.clipboard.writeText(source.textContent.trim());
-        node.textContent = 'Copied';
+        node.textContent = texts.copied;
       } catch (err) {
         window.getSelection().selectAllChildren(source);
-        node.textContent = 'Press Ctrl+C';
+        node.textContent = texts.pressCopy;
       }
       setTimeout(() => {
         node.textContent = label;
@@ -429,16 +438,31 @@ ${[1, 2, 3]
     });
   });
 
+  /* The menu of the languages */
+  const menu = $('.languages');
+  document.addEventListener('click', ({ target }) => {
+    if (!menu.contains(target)) {
+      menu.open = false;
+    }
+  });
+  menu.addEventListener('keydown', ({ key }) => {
+    if (key === 'Escape') {
+      menu.open = false;
+      menu.firstElementChild.focus();
+    }
+  });
+
   update({});
 
   /* The photo in 3D */
-  $('#depth').innerHTML = wrap('depth-example', slides('assets/img/'));
+  $('#depth').innerHTML = wrap('depth-example', slides(images));
   const depth = new Sliderm('.depth-example', {
     columns: 1,
     effect: 'depth',
     spacing: 0,
     duration: 1400,
     pagination: false,
+    _labels: texts.labels,
     extensions: [SlidermEffects],
   });
   depth.slideTo(3);

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<!-- Made from README.md and readmes/ by scripts/site/build.js. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm ドキュメント：オプション、エフェクト、メソッド、イベント</title>
+  <meta name="description" content="Sliderm のインストール方法と、すべてのオプション、エフェクト、メソッド、イベントの説明。">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/ja/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">本文へ移動</a>
+<div class="paper">
+  <header class="wrap bar">
+    <a class="home" href="../" dir="ltr" aria-label="Sliderm ホーム">Slider<span class="on"><i></i>m</span></a>
+    <a href="../#playground">プレイグラウンド</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="言語: 日本語">日本語</summary>
+      <nav aria-label="言語"><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja" aria-current="true">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+</div>
+<div class="wrap manual">
+  <nav class="toc" aria-label="このページの内容">
+    <ul>
+      <li><a href="#はじめに">はじめに</a></li>
+      <li><a href="#使用例">使用例</a></li>
+      <li><a href="#オプション">オプション</a></li>
+      <li><a href="#エフェクト">エフェクト</a></li>
+      <li><a href="#lightbox">Lightbox</a></li>
+      <li><a href="#メソッド">メソッド</a></li>
+      <li><a href="#スタイル">スタイル</a></li>
+      <li><a href="#イベント">イベント</a></li>
+      <li><a href="#アクセシビリティ">アクセシビリティ</a></li>
+      <li><a href="#1x-からのアップグレード">1.x からのアップグレード</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>ドキュメント</h1>
+<p>実際に試してみたい場合は、<a href="../">プレイグラウンド</a>をご利用ください。コードも自動で生成されます。</p>
+<h2 id="はじめに">はじめに</h2>
+<p>インストール</p>
+<pre dir="ltr"><code>npm install sliderm
+</code></pre>
+<p>インポート</p>
+<pre dir="ltr"><code class="language-javascript">import Sliderm from &#39;sliderm&#39;;
+import &#39;sliderm/dist/css/sliderm.css&#39;;
+</code></pre>
+<p>プロジェクトで Sass をコンパイルしている場合は、CSS ファイルの代わりに <code>sliderm/src/assets/scss/index.scss</code> をインポートできます。</p>
+<p>または、<code>dist</code> ディレクトリのファイルを HTML ドキュメントで読み込みます。この場合、<code>Sliderm</code> はグローバル変数として利用できます。</p>
+<pre dir="ltr"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./dist/css/sliderm.css&quot; /&gt;
+&lt;script src=&quot;./dist/js/sliderm.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<h2 id="使用例">使用例</h2>
+<p>次の HTML 構造が必要です。</p>
+<h4 id="html">HTML</h4>
+<pre dir="ltr"><code class="language-html">&lt;div class=&quot;sliderm your-class-name&quot;&gt;
+  &lt;div class=&quot;sliderm__slider&quot;&gt;
+    &lt;div class=&quot;sliderm__slides&quot;&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/1.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/2.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/3.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/4.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/5.jpg&quot; /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h4 id="javascript">JavaScript</h4>
+<pre dir="ltr"><code class="language-javascript">const sliderm = new Sliderm(&#39;.your-class-name&#39;, {
+  arrow: true,
+  pagination: true,
+  grouping: false,
+  loop: true,
+  preview: false,
+  columns: 4,
+  duration: 1000,
+  spacing: 10,
+  align: &#39;center&#39;,
+});
+
+sliderm.on(&#39;slide.start&#39;, () =&gt; {
+  console.log(&#39;Just starting to slide!&#39;);
+});
+
+sliderm.on(&#39;slide.end&#39;, () =&gt; {
+  console.log(&#39;The slider is stopped.&#39;);
+});
+</code></pre>
+<h2 id="オプション">オプション</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>デフォルト値</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>arrow</code></td>
+<td><code>true</code></td>
+<td>矢印ボタンを表示します。</td>
+</tr>
+<tr>
+<td><code>pagination</code></td>
+<td><code>true</code></td>
+<td>ページネーションのドットを表示します。</td>
+</tr>
+<tr>
+<td><code>spinner</code></td>
+<td><code>true</code></td>
+<td>スライダーの初期化中にスピナーを表示します。</td>
+</tr>
+<tr>
+<td><code>grouping</code></td>
+<td><code>false</code></td>
+<td>一度にスライドする量。<code>false</code> は 1 アイテムずつ、<code>true</code> は 1 行分です。3 カラムの場合、1 2 3 の次はそれぞれ 2 3 4、4 5 6 になります。</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td><code>true</code></td>
+<td>最後のアイテムの次は最初に戻ります。</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td><code>false</code></td>
+<td>前後のアイテムの端を表示します。</td>
+</tr>
+<tr>
+<td><code>breakpoint</code></td>
+<td><code>true</code></td>
+<td>狭い画面でカラム数を減らします。</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td><code>true</code></td>
+<td>タッチデバイスでのスワイプを有効にします。</td>
+</tr>
+<tr>
+<td><code>autoplay</code></td>
+<td><code>false</code></td>
+<td>自動でスライドします。</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>4</code></td>
+<td>表示するアイテムの数。</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><code>1000</code></td>
+<td>トランジションの時間（ミリ秒）。</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td><code>10</code></td>
+<td>アイテム間の余白（ピクセル）。</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td><code>&#39;center&#39;</code></td>
+<td>アイテムの垂直方向の配置。<code>&#39;top&#39;</code>、<code>&#39;center&#39;</code>、<code>&#39;bottom&#39;</code> のいずれかです。</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td>スライドの切り替え方法。<code>&#39;slide&#39;</code> はスライドを移動させます。その他は<a href="#%E3%82%A8%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88">エフェクト</a>をご覧ください。</td>
+</tr>
+<tr>
+<td><code>lightbox</code></td>
+<td><code>false</code></td>
+<td>写真をフルサイズで表示します。<a href="#lightbox">Lightbox</a> をご覧ください。</td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>[]</code></td>
+<td>独自のモジュールとコンポーネント。それぞれ名前付き関数で指定します。</td>
+</tr>
+</tbody></table>
+</div>
+<p>CSS セレクターの代わりに DOM 要素を渡すこともできます：<code>new Sliderm(element, options)</code>。</p>
+<p>各機能の詳細は、同じ名前の先頭に <code>_</code> を付けたオプションで設定します。省略したフィールドにはデフォルト値が使われます。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>デフォルト値</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_arrow</code></td>
+<td><code>{ color: &#39;#ffffff&#39;, bgColor: &#39;#000000&#39;, opacity: 0.5, size: 16, shape: &#39;circle&#39;, bold: 2 }</code></td>
+</tr>
+<tr>
+<td><code>_pagination</code></td>
+<td><code>{ color: &#39;#aaaaaa&#39;, activeColor: &#39;#00a0a0&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_preview</code></td>
+<td><code>{ edge: 40 }</code></td>
+</tr>
+<tr>
+<td><code>_spinner</code></td>
+<td><code>{ color: &#39;#1cbbb4&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_breakpoint</code></td>
+<td><code>{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }</code></td>
+</tr>
+<tr>
+<td><code>_touch</code></td>
+<td><code>{ threshold: 10, duration: 300 }</code></td>
+</tr>
+<tr>
+<td><code>_autoplay</code></td>
+<td><code>{ direction: &#39;right&#39;, duration: 5000 }</code></td>
+</tr>
+<tr>
+<td><code>_effect</code></td>
+<td><code>{ target: &#39;slide&#39;, stagger: 0.4 }</code></td>
+</tr>
+<tr>
+<td><code>_lightbox</code></td>
+<td><code>{ trigger: &#39;image&#39;, caption: true }</code></td>
+</tr>
+<tr>
+<td><code>_labels</code></td>
+<td><code>{ carousel: &#39;Carousel&#39;, slide: &#39;Slide {index} of {total}&#39;, previous: &#39;Previous slide&#39;, next: &#39;Next slide&#39;, pagination: &#39;Pagination&#39;, page: &#39;Go to page {index}&#39; }</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><code>_arrow</code>：<code>size</code> は 13～28、<code>shape</code> は <code>&#39;circle&#39;</code>、<code>&#39;square&#39;</code>、<code>&#39;none&#39;</code> のいずれか、<code>bold</code> は 1、2、3 のいずれかです。</li>
+<li><code>_pagination</code>：ドットの枠線の色と、現在のページのドットの枠線の色です。CSS の色であれば何でも使えます。</li>
+<li><code>_breakpoint</code>：キーはカラム数、値は画面幅（ピクセル）で、画面幅がその値を下回ると適用されます。ブレークポイントは <code>columns</code> の数を減らすだけで、増やすことはありません。<code>columns</code> フィールドを設定すると、デフォルトのブレークポイントはすべて置き換えられます。</li>
+<li><code>_touch</code>：<code>threshold</code> はスワイプと判定する最小距離（ピクセル）、<code>duration</code> はスワイプの最大時間（ミリ秒）です。それより短い動きはタップとみなされ、リンクが開きます。ブラウザー自体も 10～15 ピクセルまでの動きをタップとして扱うため、この距離を大幅に小さくするとリンクをタップしにくくなります。</li>
+<li><code>_labels</code>：スクリーンリーダー向けのテキストです。サイトが英語でない場合は翻訳してください。</li>
+</ul>
+<h2 id="エフェクト">エフェクト</h2>
+<p>デフォルトの動作（<code>effect: &#39;slide&#39;</code>）ではスライドが移動しますが、代わりに 118 種類のエフェクトのいずれかで切り替えることができます。エフェクトは別ファイルになっているため、使わない場合は読み込む必要がありません。</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermEffects from &#39;sliderm/dist/js/sliderm-effects.js&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  columns: 1,
+  effect: &#39;cube&#39;,
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>グループ</th>
+<th>エフェクト</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3D オブジェクト</td>
+<td><code>cube</code>, <code>cube-up</code>, <code>cube-inside</code>, <code>flip</code>, <code>flip-up</code>, <code>flip-diagonal</code>, <code>book</code>, <code>calendar</code>, <code>fold</code>, <code>fold-up</code>, <code>blinds</code>, <code>blinds-vertical</code>, <code>mosaic</code>, <code>mosaic-random</code>, <code>mosaic-center</code></td>
+</tr>
+<tr>
+<td>動き</td>
+<td><code>fade</code>, <code>fade-black</code>, <code>fade-white</code>, <code>blur</code>, <code>zoom</code>, <code>zoom-out</code>, <code>push</code>, <code>push-up</code>, <code>parallax</code>, <code>cover</code>, <code>cover-up</code>, <code>uncover</code>, <code>uncover-up</code>, <code>squeeze</code>, <code>spin</code>, <code>newspaper</code>, <code>swing</code>, <code>fall</code>, <code>rise</code>, <code>hinge</code>, <code>carousel</code>, <code>coverflow</code>, <code>shuffle</code>, <code>toss</code>, <code>drop</code>, <code>depart</code>, <code>wheel</code></td>
+</tr>
+<tr>
+<td>分割</td>
+<td><code>shatter</code>, <code>explode</code>, <code>assemble</code>, <code>vortex</code>, <code>crumble</code>, <code>bricks</code>, <code>shred</code>, <code>dominoes</code>, <code>tiles-shrink</code>, <code>tiles-spiral</code>, <code>tiles-snake</code>, <code>checker</code>, <code>diamonds</code>, <code>bubbles</code>, <code>comb</code>, <code>comb-wide</code>, <code>curtain</code>, <code>stairs</code>, <code>strips</code>, <code>louver</code>, <code>quarters</code>, <code>split</code>, <code>split-up</code>, <code>doors</code>, <code>doors-close</code>, <code>hatch</code></td>
+</tr>
+<tr>
+<td>図形</td>
+<td><code>iris</code>, <code>iris-close</code>, <code>star</code>, <code>heart</code>, <code>diamond</code>, <code>hexagon</code>, <code>triangle</code>, <code>flower</code>, <code>gear</code>, <code>corner</code>, <code>eye</code>, <code>barn</code>, <code>wipe</code>, <code>wipe-diagonal</code>, <code>wipe-soft</code>, <code>zigzag</code>, <code>waves</code>, <code>clock</code>, <code>propeller</code>, <code>fan</code>, <code>dots</code>, <code>stripes</code></td>
+</tr>
+<tr>
+<td>シェーダーエフェクト（WebGL）</td>
+<td><code>ripple</code>, <code>burn</code>, <code>liquid</code>, <code>pixelate</code>, <code>glitch</code>, <code>swirl</code>, <code>dust</code>, <code>kaleidoscope</code>, <code>honeycomb</code>, <code>halftone</code>, <code>ink</code>, <code>smoke</code>, <code>melt</code>, <code>wind</code>, <code>channel</code>, <code>beam</code>, <code>hyperspace</code>, <code>glass</code>, <code>neon</code>, <code>frost</code>, <code>globe</code>, <code>curl</code></td>
+</tr>
+<tr>
+<td>3D 写真（WebGL）</td>
+<td><code>depth</code>, <code>depth-orbit</code>, <code>depth-scan</code>, <code>depth-fog</code>, <code>depth-theater</code>, <code>depth-focus</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>WebGL のエフェクトには、各スライドに画像が必要です。その他のエフェクトはどのようなコンテンツでも使えます。</li>
+<li>エフェクトは <code>preview</code> と併用できません。併用した場合、スライドは通常どおり移動します。</li>
+<li>奥行きのあるエフェクトは、写真を 3D シーンに変え、マウスやスマートフォンの動きに追従させます。画像には深度マップを追加してください。白が手前、黒が奥です：<code>&lt;img src=&quot;photo.jpg&quot; data-depth=&quot;photo-depth.jpg&quot;&gt;</code>。iPhone では許可がないと端末の動きを取得できないため、写真は自動で動きます。複数カラムの場合、写真に奥行きが付くのは切り替え中だけです。</li>
+<li>別のサイトの画像には、<code>crossorigin</code> 属性とそのサイトの許可が必要です。エフェクトを使用できない場合は、<code>fade</code> に置き換えられます。</li>
+<li>「動きを減らす」設定を有効にしているユーザーには、エフェクトは表示されません。</li>
+</ul>
+<h3 id="複数カラム">複数カラム</h3>
+<p>スライドは 1 枚ずつ順番に切り替わります。<code>grouping: true</code> の場合は、すべてが新しいスライドに入れ替わります。</p>
+<pre dir="ltr"><code class="language-js">new Sliderm(&#39;#example&#39;, {
+  columns: 3,
+  grouping: true,
+  effect: &#39;flip&#39;,
+  _effect: { target: &#39;slide&#39;, stagger: 0.4 },
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>フィールド</th>
+<th>デフォルト値</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td><code>&#39;slide&#39;</code> はスライドを 1 枚ずつ個別に、<code>&#39;row&#39;</code> は行全体を 1 枚の画像として切り替えます。</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td><code>0.4</code></td>
+<td>最初のスライドに対する最後のスライドの開始の遅れ。<code>duration</code> に対する割合を <code>0</code>（すべて同時）から <code>0.9</code> で指定します。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="lightbox">Lightbox</h2>
+<p>写真をフルサイズで表示します。専用のスクリプトと CSS ファイルを持つ拡張機能です。</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermLightbox from &#39;sliderm/dist/js/sliderm-lightbox.js&#39;;
+import &#39;sliderm/dist/css/sliderm-lightbox.css&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  lightbox: true,
+  _lightbox: { trigger: &#39;button&#39; },
+  extensions: [SlidermLightbox],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>フィールド</th>
+<th>デフォルト値</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>trigger</code></td>
+<td><code>&#39;image&#39;</code></td>
+<td>Lightbox を開く方法。<code>&#39;image&#39;</code> は写真のどこをクリックしても開き、<code>&#39;button&#39;</code> は写真の右下のボタンで開きます。</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td><code>true</code></td>
+<td><code>data-caption</code> のテキスト、またはスライド内の <code>&lt;figcaption&gt;</code> のテキストを表示します。</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>各スライドの最初の画像が使われます。より大きなファイルを表示するには、<code>&lt;img src=&quot;small.jpg&quot; data-full=&quot;large.jpg&quot;&gt;</code> のように指定するか、画像にそのファイルへのリンクを設定します。</li>
+<li>写真が他のページへのリンクになっている場合は、<code>trigger: &#39;button&#39;</code> を使ってください。<code>&#39;image&#39;</code> では、クリックするとリンク先ではなく Lightbox が開きます。</li>
+<li>矢印キー、Escape キー、スワイプで操作できます。閉じた後は、スライダーにも同じ写真が表示されます。</li>
+<li><code>lightbox.open</code> と <code>lightbox.close</code> のイベントを発行します。ボタンのテキストは <code>_labels: { enlarge: &#39;Enlarge image {index}&#39;, close: &#39;Close&#39; }</code> で翻訳できます。</li>
+</ul>
+<h2 id="メソッド">メソッド</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>メソッド</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slideTo(page)</code></td>
+<td>指定したページへスライドします。ページ番号は 1 から始まります。<code>&#39;&gt;&#39;</code> は次のページ、<code>&#39;&lt;&#39;</code> は前のページです。存在しないページは無視されます。</td>
+</tr>
+<tr>
+<td><code>getPosition()</code></td>
+<td>現在のページ番号を返します。</td>
+</tr>
+<tr>
+<td><code>on(event, handler)</code></td>
+<td>イベントリスナーを追加します。</td>
+</tr>
+<tr>
+<td><code>off(event, handler)</code></td>
+<td>イベントリスナーを削除します。ハンドラーを省略すると、すべて削除します。</td>
+</tr>
+<tr>
+<td><code>getOption(name)</code></td>
+<td>オプションの値を返します（例：<code>&#39;columns&#39;</code>、<code>&#39;arrow.size&#39;</code>）。<code>columns</code> は現在の画面に合わせたカラム数です。</td>
+</tr>
+<tr>
+<td><code>updateOption(name, value)</code></td>
+<td>オプションを変更します。レイアウトに関わるオプション（<code>columns</code>、<code>grouping</code>、<code>loop</code>、<code>preview</code>、<code>preview.edge</code>、<code>breakpoint</code>、<code>breakpoint.columns</code>、<code>spacing</code>、<code>align</code>）の場合は、スライドが再配置されます。</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>Sliderm が追加したものをすべて削除し、元の HTML に戻します。以降、メソッドを呼び出しても何も起こりません。</td>
+</tr>
+</tbody></table>
+</div>
+<p>リサイズしても、ユーザーがスライダーを動かさない限り、それまで先頭にあったスライドが引き続き表示されます。</p>
+<h2 id="スタイル">スタイル</h2>
+<p>すべてのスライドは同じ幅で、その幅は <code>columns</code> だけで決まります。スライドの <code>flex</code>、<code>min-width</code>、<code>max-width</code>、<code>box-sizing</code>、左右の <code>margin</code>、<code>padding</code> は Sliderm が設定するため、スタイルはスライド内の要素に指定し、スライド間の余白には <code>spacing</code> オプションを使ってください。スライドより幅の広いコンテンツがあっても、スライドは広がりません。画像、動画、iframe は縮小され、長い単語は折り返されます。幅の広い表など、それ以外のものは <code>overflow-x: auto</code> を指定した要素に入れてください。そのような要素をタッチで操作すると要素自体がスクロールし、スライダーは動きません。</p>
+<h2 id="イベント">イベント</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>イベント</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slide.start</code></td>
+<td>スライダーが動き始めたとき。</td>
+</tr>
+<tr>
+<td><code>slide.end</code></td>
+<td>スライダーが停止したとき。動きの途中で次の動きが始まった場合は、1 回だけ発行されます。</td>
+</tr>
+<tr>
+<td><code>breakpoint.changed</code></td>
+<td>カラム数が変わったとき。</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td>スライダーが破棄される直前。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="アクセシビリティ">アクセシビリティ</h2>
+<ul>
+<li>矢印とページネーションは名前の付いたボタンで、現在のページには <code>aria-current</code> が付きます。</li>
+<li>タブ順序に含まれ、スクリーンリーダーで読み上げられるのは、表示領域内のスライドだけです。ループの隙間を埋めるための複製は対象外です。</li>
+<li>スライダーの名前には <code>_labels.carousel</code> が使われます。より適切な名前を付けるには、<code>sliderm</code> 要素に <code>aria-label</code> を設定してください。</li>
+<li>ユーザーが「動きを減らす」設定を有効にしている場合、スライドはトランジションなしで切り替わり、自動では動きません。また、スライド内の要素にフォーカスがある間は、自動再生も待機します。</li>
+<li>非表示のスライド内の要素がフォーカスを受け取った場合や、<code>#photo-5</code> のようなリンクのターゲットになった場合、スライダーはその位置へ移動します。独自のコードから移動させる場合は、<code>scrollIntoView()</code> ではなく <code>slideTo()</code> を使ってください。</li>
+<li>フォーカスのあるスライドが表示領域の外へ移動すると、スライドのコンテナーがフォーカスを受け取ります。そのため、次に Tab キーを押すと、表示中のスライドから続けて移動できます。</li>
+</ul>
+<p>複製は <code>cloneNode()</code> で作成されるため、イベントリスナーはコピーされません。スライドにイベントリスナーが必要な場合は、<code>sliderm</code> 要素に 1 つ追加してください。複製のフォームフィールドにユーザーが入力した内容は送信されないため、フォームフィールドを含むスライドでは <code>loop: false</code> と <code>preview: false</code> を使ってください。</p>
+<h2 id="1x-からのアップグレード">1.x からのアップグレード</h2>
+<p>ほとんどのプロジェクトでは、ファイルを置き換えるだけで済みます。変更点は次のとおりです。</p>
+<ul>
+<li>左にスワイプすると次のスライド、右にスワイプすると前のスライドへ移動します。以前は逆でした。</li>
+<li>矢印とページネーションのドットは、<code>&lt;div&gt;</code> ではなく <code>&lt;button&gt;</code> 要素になりました。クラス名は同じですが、CSS がタグ名に依存している場合は確認してください。<code>sliderm.css</code> は同じバージョンのものを使ってください。</li>
+<li><code>destory()</code> は <code>destroy()</code> に、イベント <code>destory</code> は <code>destroy</code> に名前が変わりました。古い名前も引き続き使えますが、非推奨です。</li>
+<li>オプションと拡張機能は、スライダーごとに独立しています。必要とするスライダーそれぞれに渡してください。</li>
+<li>デフォルトのブレークポイントによって <code>columns</code> の数が増えることはなくなりました。以前は、たとえば <code>columns: 2</code> が幅 900 ピクセルの画面で 3 カラムになっていました。</li>
+<li><code>slide.end</code> は、スライダーが動き始めたときではなく、停止したときに発行されます。</li>
+<li><code>getPosition()</code> は、ループが最初に戻る途中でもすぐに新しいページを返すため、番号が範囲外になることはありません。</li>
+<li><code>slideTo()</code> は存在しないページを無視します。</li>
+<li>スライドの数が <code>columns</code> より少ないスライダーや、グループが 1 つしかないスライダーは動きません。</li>
+<li>スライドの複製には <code>id</code> 属性と <code>name</code> 属性が付きません。</li>
+<li>位置は <code>transform</code> スタイルに、ピクセルではなくパーセントで設定されます。</li>
+<li>幅の広いコンテンツによってスライドが広がることはなくなりました。<a href="#%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB">スタイル</a>をご覧ください。</li>
+<li>拡張機能で組み込みモジュール <code>transform</code> を置き換えている場合、数値ではなく <code>&#39;calc(-100% + 80px)&#39;</code> のような CSS の長さが渡されます。<code>sliderm.go(&#39;transform&#39;, -100)</code> は引き続きピクセルを意味します。</li>
+<li>拡張機能で組み込みモジュール <code>slide</code> を置き換えている場合、第 3 引数に <code>&#39;stop&#39;</code> または <code>&#39;layout&#39;</code> が渡されることがあります。これは、トランジションなしで移動することを意味します。1.x 向けに書かれたモジュールでは、スライドの位置を正しく把握できなくなりました。<code>preview</code> を使うと両側に複製が 1 つずつ増え、スライドの数が <code>columns</code> より少ない場合は複製が作られないためです。位置の計算は <code>sliderm.getPage()</code> に任せてください：<code>sliderm.go(&#39;transform&#39;, page.axis(page.cell(position)))</code>。</li>
+<li><code>clone</code> など、スライドの配置を担うモジュールは、カラム数が変わると再度呼び出されます。その前に、クラス名が <code>sliderm__slide--clone</code> または <code>sliderm__slide--empty</code> の要素は削除されます。</li>
+<li>Sliderm は TypeScript で書かれており、パッケージには型定義が含まれています。<code>src</code> 内のファイルは <code>.ts</code> ファイルになったため、<code>sliderm/src/...</code> ではなく <code>sliderm</code> をインポートしてください。</li>
+<li><code>sliderm.js</code> は ES モジュールに対応したブラウザー向けにビルドされています。Internet Explorer には対応していません。</li>
+</ul>
+
+  </main>
+</div>
+<footer><div class="wrap">
+  <p>Sliderm は MIT ライセンスで公開されています。</p>
+  <nav aria-label="フッター"><a href="../">プレイグラウンド</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script>
+// Mark the section that is being read.
+const links = [...document.querySelectorAll('.toc a')];
+const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+const mark = () => {
+  const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
+  links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+};
+const menu = document.querySelector('.languages');
+document.addEventListener('click', ({ target }) => {
+  menu.open = menu.open && menu.contains(target);
+});
+document.addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>

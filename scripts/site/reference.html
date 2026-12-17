@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<!-- Made from README.md and readmes/ by scripts/site/build.js. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{docsTitle}}</title>
+  <meta name="description" content="{{docsDescription}}">
+  <link rel="canonical" href="{{url}}">
+  {{alternates}}
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{root}}assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">{{skipContent}}</a>
+<div class="paper">
+  <header class="wrap bar">
+    <a class="home" href="../" dir="ltr" aria-label="{{home}}">Slider<span class="on"><i></i>m</span></a>
+    <a href="../#playground">{{playground}}</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    {{languages}}
+  </header>
+</div>
+<div class="wrap manual">
+  <nav class="toc" aria-label="{{onThisPage}}">
+    <ul>
+      {{toc}}
+    </ul>
+  </nav>
+  <main id="content">
+<h1>{{docs}}</h1>
+<p>{{docsIntro}}</p>
+{{content}}
+  </main>
+</div>
+<footer><div class="wrap">
+  <p>{{license}}</p>
+  <nav aria-label="{{footer}}"><a href="../">{{playground}}</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script>
+// Mark the section that is being read.
+const links = [...document.querySelectorAll('.toc a')];
+const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+const mark = () => {
+  const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
+  links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+};
+const menu = document.querySelector('.languages');
+document.addEventListener('click', ({ target }) => {
+  menu.open = menu.open && menu.contains(target);
+});
+document.addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>
