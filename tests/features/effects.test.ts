@@ -239,6 +239,8 @@ describe('Testing the effects...', () => {
     isUsual({ effect: 'cube', duration: 0 });
     isUsual({ effect: 'unknown' });
     isUsual({});
+    expect(sliderm.getOption('effect')).toBe('slide');
+    isUsual({ effect: 'slide' });
     window.matchMedia = jest.fn(() => ({ matches: true } as MediaQueryList));
     isUsual({ effect: 'cube' });
     isUsual({ effect: 'depth' });

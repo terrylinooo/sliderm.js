@@ -73,6 +73,16 @@ export interface EffectOptions {
 }
 
 /**
+ * How the lightbox works.
+ */
+export interface LightboxOptions {
+  /** What opens it: a click anywhere on the photo, or a button in its bottom right corner. */
+  trigger: 'image' | 'button';
+  /** Display the text of `data-caption` or `<figcaption>`. */
+  caption: boolean;
+}
+
+/**
  * The texts for screen readers. {index} and {total} are replaced with numbers.
  */
 export interface Labels {
@@ -82,6 +92,10 @@ export interface Labels {
   next: string;
   pagination: string;
   page: string;
+  /** Opens the lightbox. Only for that extension, like the next one. */
+  enlarge?: string;
+  /** Closes the lightbox. */
+  close?: string;
 }
 
 /**
@@ -114,6 +128,10 @@ export interface KnownOptions {
   spacing: number;
   /** Align the slide items vertically. */
   align: 'top' | 'center' | 'bottom';
+  /** How to change the slides. `slide` moves them. */
+  effect: string;
+  /** Show the photos in full size. */
+  lightbox: boolean;
   /** Your own modules and view components. */
   extensions: Extension[];
   _arrow: ArrowOptions;
@@ -122,6 +140,8 @@ export interface KnownOptions {
   _breakpoint: BreakpointOptions;
   _touch: TouchOptions;
   _autoplay: AutoplayOptions;
+  _effect: EffectOptions;
+  _lightbox: LightboxOptions;
   _labels: Labels;
 }
 
@@ -143,8 +163,10 @@ export interface SlidermOptions {
   breakpoint?: boolean;
   touch?: boolean;
   autoplay?: boolean;
-  /** How to change the slides, for the extension in `sliderm/effects`. */
+  /** How to change the slides: `slide` (default), or the name of an effect. */
   effect?: string;
+  /** Show the photos in full size. It needs the lightbox extension. */
+  lightbox?: boolean;
   columns?: number;
   duration?: number;
   spacing?: number;
@@ -158,5 +180,6 @@ export interface SlidermOptions {
   _autoplay?: Partial<AutoplayOptions>;
   _labels?: Partial<Labels>;
   _effect?: Partial<EffectOptions>;
+  _lightbox?: Partial<LightboxOptions>;
   [name: string]: unknown;
 }

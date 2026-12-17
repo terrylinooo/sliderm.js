@@ -7,7 +7,6 @@ import { drawDepth, drawImage, findImage } from './picture';
 import Space, { inset } from './space';
 import Stage, { createLayer, ease, locate, stagger, } from './stage';
 const shaders = { ...drawings, ...spaces };
-const defaults = { target: 'slide', stagger: 0.4 };
 /**
  * The area around all slides, without the spacing between them.
  */
@@ -166,7 +165,7 @@ class Player {
             };
         });
         // The columns start one after another, in the direction of reading.
-        const delay = Math.min(Math.max(Number(this.getOptions().stagger) || 0, 0), 0.9);
+        const delay = Math.min(Math.max(Number(sliderm.getOption('_effect').stagger) || 0, 0), 0.9);
         const last = Math.max(renders.length - 1, 1);
         const render = (progress) => renders.forEach((renderColumn, index) => {
             const order = (isForward ? index : renders.length - 1 - index) / last;
@@ -180,9 +179,6 @@ class Player {
         view.append(layer);
         this.run(render);
     }
-    getOptions() {
-        return { ...defaults, ...this.sliderm.getOption('_effect') };
-    }
     /**
      * Decide which slides are replaced by which ones, and where. It's one area for each column, or
      * a single one for the whole row.
@@ -190,7 +186,7 @@ class Player {
     split(view, from, to) {
         const { sliderm } = this;
         const isRow = sliderm.getOption('columns') === 1 ||
-            this.getOptions().target === 'row' ||
+            sliderm.getOption('_effect').target === 'row' ||
             // The columns of a group aren't at the same place on each page then.
             !Number.isInteger(sliderm.getPage().unit());
         if (isRow) {
@@ -259,6 +255,7 @@ class Player {
  */
 function effect(sliderm) {
     const name = String(sliderm.getOption('effect'));
+    // That includes the default value, `slide`.
     if (!names.includes(name)) {
         return;
     }

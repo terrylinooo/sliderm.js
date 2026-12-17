@@ -72,6 +72,17 @@ const config: ResolvedOptions = {
   align: 'center',
 
   /**
+   * How to change the slides. They move by default. The other effects need an extension, and
+   * without it or with an unknown name, the slides move as well.
+   */
+  effect: 'slide',
+
+  /**
+   * Show the photos in full size. It needs an extension.
+   */
+  lightbox: false,
+
+  /**
    * Install the customized functional modules and view components.
    * Each extension is a named function, an anonymous function is not acceptable here.
    *
@@ -186,6 +197,37 @@ const config: ResolvedOptions = {
      * In milliseconds.
      */
     duration: 5000,
+  },
+
+  /**
+   * The customized options for the effects.
+   */
+  _effect: {
+    /**
+     * With several columns, change each slide on its own, or the whole row as one picture.
+     * Expected value: slide | row
+     */
+    target: 'slide',
+    /**
+     * How much later the last slide starts than the first one, as a part of the duration.
+     * Expected value: 0 - 0.9
+     */
+    stagger: 0.4,
+  },
+
+  /**
+   * The customized options for the lightbox.
+   */
+  _lightbox: {
+    /**
+     * What opens it: a click on the photo, or on a button in its bottom right corner.
+     * Expected value: image | button
+     */
+    trigger: 'image',
+    /**
+     * Display the captions of the photos.
+     */
+    caption: true,
   },
 
   /**

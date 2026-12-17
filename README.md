@@ -112,6 +112,8 @@ sliderm.on('slide.end', () => {
 | `duration` | `1000` | The duration of the transition, in milliseconds. |
 | `spacing` | `10` | The space between the items, in pixels. |
 | `align` | `'center'` | The vertical alignment of the items: `'top'`, `'center'` or `'bottom'`. |
+| `effect` | `'slide'` | How to change the slides. `'slide'` moves them, see [Effects](#effects) for the others. |
+| `lightbox` | `false` | Shows the photos in full size, see [Lightbox](#lightbox). |
 | `extensions` | `[]` | Your own modules and components. Each one is a named function. |
 
 Instead of a CSS selector, you can also pass a DOM element: `new Sliderm(element, options)`.
@@ -126,6 +128,8 @@ The details of a feature are set by an option of the same name with the prefix `
 | `_breakpoint` | `{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }` |
 | `_touch` | `{ threshold: 10, duration: 300 }` |
 | `_autoplay` | `{ direction: 'right', duration: 5000 }` |
+| `_effect` | `{ target: 'slide', stagger: 0.4 }` |
+| `_lightbox` | `{ trigger: 'image', caption: true }` |
 | `_labels` | `{ carousel: 'Carousel', slide: 'Slide {index} of {total}', previous: 'Previous slide', next: 'Next slide', pagination: 'Pagination', page: 'Go to page {index}' }` |
 
 - `_arrow`: `size` is between 13 and 28, `shape` is `'circle'`, `'square'` or `'none'`, and `bold` is 1, 2 or 3.
@@ -135,7 +139,7 @@ The details of a feature are set by an option of the same name with the prefix `
 
 ## Effects
 
-Change the slides with one of 118 effects instead of moving them. The effects are in a file of their own, so nobody else has to load them.
+Change the slides with one of 118 effects instead of moving them, which is the default (`effect: 'slide'`). The effects are in a file of their own, so nobody else has to load them.
 
 ```js
 import Sliderm from 'sliderm';
@@ -181,6 +185,32 @@ new Sliderm('#example', {
 |---|---|---|
 | `target` | `'slide'` | `'slide'` changes each slide on its own, `'row'` changes the whole row as one picture. |
 | `stagger` | `0.4` | How much later the last slide starts than the first one, as a part of `duration`: `0` (all at once) to `0.9`. |
+
+## Lightbox
+
+Show the photos in full size. It's an extension with a script and a CSS file of its own.
+
+```js
+import Sliderm from 'sliderm';
+import SlidermLightbox from 'sliderm/dist/js/sliderm-lightbox.js';
+import 'sliderm/dist/css/sliderm-lightbox.css';
+
+new Sliderm('#example', {
+  lightbox: true,
+  _lightbox: { trigger: 'button' },
+  extensions: [SlidermLightbox],
+});
+```
+
+| Field | Default | Description |
+|---|---|---|
+| `trigger` | `'image'` | What opens the lightbox: `'image'` is a click anywhere on the photo, `'button'` is a button in its bottom right corner. |
+| `caption` | `true` | Displays the text of `data-caption`, or of the `<figcaption>` in the slide. |
+
+- It uses the first image of each slide. Set a larger file with `<img src="small.jpg" data-full="large.jpg">`, or link the image to it.
+- If the photos are links to other pages, use `trigger: 'button'`. With `'image'`, a click opens the lightbox instead of the link.
+- It can be used with the arrow keys, the Escape key and swipes. The slider shows the same photo after it has been closed.
+- It emits the events `lightbox.open` and `lightbox.close`. Translate its buttons with `_labels: { enlarge: 'Enlarge image {index}', close: 'Close' }`.
 
 ## Methods
 

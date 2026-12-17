@@ -20,6 +20,8 @@ const files = [
   'tests/browser/page.js',
   'dist/js/sliderm.js',
   'dist/js/sliderm-effects.js',
+  'dist/js/sliderm-lightbox.js',
+  'dist/css/sliderm-lightbox.css',
   'dist/css/sliderm.css',
 ];
 const commands = [

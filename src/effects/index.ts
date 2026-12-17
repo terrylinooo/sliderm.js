@@ -1,5 +1,5 @@
 import type Sliderm from '../sliderm';
-import type { Direction, EffectOptions, Extension } from '../types';
+import type { Direction, Extension } from '../types';
 import { noItem } from '../core/selector';
 import { prefersReducedMotion } from '../utilities/dom';
 import { elements, names, pictures as drawings, spaces } from './catalog';
@@ -19,8 +19,6 @@ import Stage, {
 } from './stage';
 
 const shaders = { ...drawings, ...spaces };
-
-const defaults: EffectOptions = { target: 'slide', stagger: 0.4 };
 
 /**
  * A part of the visible area with slides that are replaced at once.
@@ -205,7 +203,7 @@ class Player {
       };
     });
     // The columns start one after another, in the direction of reading.
-    const delay = Math.min(Math.max(Number(this.getOptions().stagger) || 0, 0), 0.9);
+    const delay = Math.min(Math.max(Number(sliderm.getOption('_effect').stagger) || 0, 0), 0.9);
     const last = Math.max(renders.length - 1, 1);
     const render = (progress: number) =>
       renders.forEach((renderColumn, index) => {
@@ -222,10 +220,6 @@ class Player {
     this.run(render);
   }
 
-  private getOptions(): EffectOptions {
-    return { ...defaults, ...this.sliderm.getOption('_effect') };
-  }
-
   /**
    * Decide which slides are replaced by which ones, and where. It's one area for each column, or
    * a single one for the whole row.
@@ -234,7 +228,7 @@ class Player {
     const { sliderm } = this;
     const isRow =
       sliderm.getOption('columns') === 1 ||
-      this.getOptions().target === 'row' ||
+      sliderm.getOption('_effect').target === 'row' ||
       // The columns of a group aren't at the same place on each page then.
       !Number.isInteger(sliderm.getPage().unit());
     if (isRow) {
@@ -309,6 +303,7 @@ class Player {
  */
 function effect(sliderm: Sliderm) {
   const name = String(sliderm.getOption('effect'));
+  // That includes the default value, `slide`.
   if (!names.includes(name)) {
     return;
   }

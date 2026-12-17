@@ -29,17 +29,19 @@ const open = async (width, options, setup = {}) => {
     .join('');
   frame.style.cssText = `width: ${width}px; height: 300px; border: 0`;
   frame.srcdoc = `<!doctype html><html ${attr}>
-    <link rel="stylesheet" href="../../dist/css/sliderm.css"><style>body{margin:0}${css}</style>
+    <link rel="stylesheet" href="../../dist/css/sliderm.css">
+    <link rel="stylesheet" href="../../dist/css/sliderm-lightbox.css"><style>body{margin:0}${css}</style>
     <${tag}><div class="sliderm"><div class="sliderm__slider">
     <div class="sliderm__slides">${slides}</div></div></div></${tag}>
     <script src="../../dist/js/sliderm.js"></script>
-    <script src="../../dist/js/sliderm-effects.js"></script></html>`;
+    <script src="../../dist/js/sliderm-effects.js"></script>
+    <script src="../../dist/js/sliderm-lightbox.js"></script></html>`;
   document.body.append(frame);
   await new Promise((resolve) => {
     frame.onload = resolve;
   });
   const page = frame.contentWindow;
-  const extensions = [page.SlidermEffects];
+  const extensions = [page.SlidermEffects, page.SlidermLightbox];
   const slider = new page.Sliderm('.sliderm', { duration: 100, extensions, ...options });
 
   /**
@@ -349,6 +351,61 @@ const tests = {
       check(`${title} ends`, [find('[inert]').length, visible()], [0, '456']);
       close();
     };
+    await cases.reduce((previous, item) => previous.then(() => run(item)), Promise.resolve());
+  },
+
+  Lightbox: async () => {
+    const picture = `data:image/svg+xml,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>',
+    )}`;
+    const content = (i) => `<img src="${picture}" alt="${i}">`;
+    const css = 'img{display:block;height:150px}';
+    const run = async ([trigger, columns, effect, attr]) => {
+      const options = { columns, breakpoint: false, spacing: 20, lightbox: true, effect };
+      const { page, slider, visible, close } = await open(
+        900,
+        { ...options, _lightbox: { trigger } },
+        { content, css, attr },
+      );
+      const { document: doc } = page;
+      const title = `Lightbox with ${trigger}, ${columns} columns, ${effect} ${attr}`;
+      await wait(200);
+      const images = () =>
+        Array.from(doc.querySelectorAll('.sliderm__slides img'))
+          .map((image) => image.getBoundingClientRect())
+          .filter(({ left, right }) => left >= 0 && right <= 900);
+      const at = (x, y) => doc.elementFromPoint(x, y).classList.contains('sliderm__zoom');
+      const { left, top, right, bottom } = images().pop();
+      check(`${title}, center`, at((left + right) / 2, (top + bottom) / 2), trigger === 'image');
+      check(`${title}, corner`, at(right - 30, bottom - 30), true);
+
+      // The last column is a cloned slide here.
+      slider.slideTo(6);
+      await wait(250);
+      const last = images().sort((a, b) => a.left - b.left)[attr ? 0 : columns - 1];
+      doc.elementFromPoint(last.right - 30, last.bottom - 30).click();
+      const dialog = doc.querySelector('dialog');
+      const alt = () => dialog.querySelector('img').alt;
+      check(`${title}, opened`, [dialog.open, alt()], [true, columns === 1 ? '6' : '2']);
+      check(`${title}, focus`, dialog.contains(doc.activeElement), true);
+      dialog.querySelector('.sliderm__lightbox-next').click();
+      dialog.querySelector('.sliderm__lightbox-next').click();
+      const photo = alt();
+      dialog.close();
+      await wait(50);
+      check(`${title}, same photo`, visible().includes(photo), true);
+      check(`${title}, focus is back`, doc.activeElement.className.includes('zoom'), true);
+      slider.destroy();
+      check(`${title}, destroyed`, doc.querySelectorAll('dialog, button, [style]').length, 0);
+      close();
+    };
+    const cases = [
+      ['image', 1, 'slide', ''],
+      ['button', 1, 'depth', ''],
+      ['image', 3, 'slide', ''],
+      ['button', 3, 'flip', ''],
+      ['button', 3, 'slide', 'dir="rtl"'],
+    ];
     await cases.reduce((previous, item) => previous.then(() => run(item)), Promise.resolve());
   },
 
