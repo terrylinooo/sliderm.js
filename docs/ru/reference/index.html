@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<!-- Made from README.md and readmes/ by scripts/site/build.js. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Документация Sliderm: параметры, эффекты, методы, события</title>
+  <meta name="description" content="Как установить Sliderm, а также все параметры, эффекты, методы и события библиотеки.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/ru/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержимому</a>
+<div class="paper">
+  <header class="wrap bar">
+    <a class="home" href="../" dir="ltr" aria-label="Sliderm, главная">Slider<span class="on"><i></i>m</span></a>
+    <a href="../#playground">Песочница</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="Язык: Русский">Русский</summary>
+      <nav aria-label="Язык"><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru" aria-current="true">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+</div>
+<div class="wrap manual">
+  <nav class="toc" aria-label="На этой странице">
+    <ul>
+      <li><a href="#начало-работы">Начало работы</a></li>
+      <li><a href="#примеры">Примеры</a></li>
+      <li><a href="#параметры">Параметры</a></li>
+      <li><a href="#эффекты">Эффекты</a></li>
+      <li><a href="#lightbox">Lightbox</a></li>
+      <li><a href="#методы">Методы</a></li>
+      <li><a href="#стили">Стили</a></li>
+      <li><a href="#события">События</a></li>
+      <li><a href="#доступность">Доступность</a></li>
+      <li><a href="#обновление-с-версии-1x">Обновление с версии 1.x</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>Документация</h1>
+<p>Хотите сразу попробовать? <a href="../">Песочница</a> напишет код за вас.</p>
+<h2 id="начало-работы">Начало работы</h2>
+<p>Установка</p>
+<pre dir="ltr"><code>npm install sliderm
+</code></pre>
+<p>Импорт</p>
+<pre dir="ltr"><code class="language-javascript">import Sliderm from &#39;sliderm&#39;;
+import &#39;sliderm/dist/css/sliderm.css&#39;;
+</code></pre>
+<p>Если в вашем проекте компилируется Sass, вместо CSS-файла можно импортировать <code>sliderm/src/assets/scss/index.scss</code>.</p>
+<p>Или подключите файлы из каталога <code>dist</code> в HTML-документе. Тогда <code>Sliderm</code> будет доступен как глобальная переменная.</p>
+<pre dir="ltr"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./dist/css/sliderm.css&quot; /&gt;
+&lt;script src=&quot;./dist/js/sliderm.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<h2 id="примеры">Примеры</h2>
+<p>Такая структура HTML обязательна.</p>
+<h4 id="html">HTML</h4>
+<pre dir="ltr"><code class="language-html">&lt;div class=&quot;sliderm your-class-name&quot;&gt;
+  &lt;div class=&quot;sliderm__slider&quot;&gt;
+    &lt;div class=&quot;sliderm__slides&quot;&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/1.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/2.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/3.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/4.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/5.jpg&quot; /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h4 id="javascript">JavaScript</h4>
+<pre dir="ltr"><code class="language-javascript">const sliderm = new Sliderm(&#39;.your-class-name&#39;, {
+  arrow: true,
+  pagination: true,
+  grouping: false,
+  loop: true,
+  preview: false,
+  columns: 4,
+  duration: 1000,
+  spacing: 10,
+  align: &#39;center&#39;,
+});
+
+sliderm.on(&#39;slide.start&#39;, () =&gt; {
+  console.log(&#39;Just starting to slide!&#39;);
+});
+
+sliderm.on(&#39;slide.end&#39;, () =&gt; {
+  console.log(&#39;The slider is stopped.&#39;);
+});
+</code></pre>
+<h2 id="параметры">Параметры</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>По умолчанию</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>arrow</code></td>
+<td><code>true</code></td>
+<td>Показывает кнопки со стрелками.</td>
+</tr>
+<tr>
+<td><code>pagination</code></td>
+<td><code>true</code></td>
+<td>Показывает точки пагинации.</td>
+</tr>
+<tr>
+<td><code>spinner</code></td>
+<td><code>true</code></td>
+<td>Показывает индикатор загрузки, пока слайдер инициализируется.</td>
+</tr>
+<tr>
+<td><code>grouping</code></td>
+<td><code>false</code></td>
+<td>Шаг прокрутки: <code>false</code> — по одному слайду, <code>true</code> — сразу весь ряд. При трёх колонках после 1 2 3 будет 2 3 4 или 4 5 6.</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td><code>true</code></td>
+<td>После последнего слайда начинает сначала.</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td><code>false</code></td>
+<td>Показывает края предыдущего и следующего слайдов.</td>
+</tr>
+<tr>
+<td><code>breakpoint</code></td>
+<td><code>true</code></td>
+<td>Уменьшает количество колонок на узких экранах.</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td><code>true</code></td>
+<td>Включает свайпы на сенсорных устройствах.</td>
+</tr>
+<tr>
+<td><code>autoplay</code></td>
+<td><code>false</code></td>
+<td>Прокручивает слайды автоматически.</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>4</code></td>
+<td>Количество видимых слайдов.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><code>1000</code></td>
+<td>Длительность перехода в миллисекундах.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td><code>10</code></td>
+<td>Расстояние между слайдами в пикселях.</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td><code>&#39;center&#39;</code></td>
+<td>Вертикальное выравнивание слайдов: <code>&#39;top&#39;</code>, <code>&#39;center&#39;</code> или <code>&#39;bottom&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td>Способ смены слайдов. <code>&#39;slide&#39;</code> сдвигает их, об остальных вариантах читайте в разделе <a href="#%D1%8D%D1%84%D1%84%D0%B5%D0%BA%D1%82%D1%8B">«Эффекты»</a>.</td>
+</tr>
+<tr>
+<td><code>lightbox</code></td>
+<td><code>false</code></td>
+<td>Показывает фотографии в полном размере, см. <a href="#lightbox">Lightbox</a>.</td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>[]</code></td>
+<td>Ваши собственные модули и компоненты. Каждый из них — именованная функция.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Вместо CSS-селектора можно передать DOM-элемент: <code>new Sliderm(element, options)</code>.</p>
+<p>Тонкая настройка каждой функции задаётся одноимённым параметром с префиксом <code>_</code>. Пропущенные поля сохраняют значения по умолчанию.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>По умолчанию</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_arrow</code></td>
+<td><code>{ color: &#39;#ffffff&#39;, bgColor: &#39;#000000&#39;, opacity: 0.5, size: 16, shape: &#39;circle&#39;, bold: 2 }</code></td>
+</tr>
+<tr>
+<td><code>_pagination</code></td>
+<td><code>{ color: &#39;#aaaaaa&#39;, activeColor: &#39;#00a0a0&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_preview</code></td>
+<td><code>{ edge: 40 }</code></td>
+</tr>
+<tr>
+<td><code>_spinner</code></td>
+<td><code>{ color: &#39;#1cbbb4&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_breakpoint</code></td>
+<td><code>{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }</code></td>
+</tr>
+<tr>
+<td><code>_touch</code></td>
+<td><code>{ threshold: 10, duration: 300 }</code></td>
+</tr>
+<tr>
+<td><code>_autoplay</code></td>
+<td><code>{ direction: &#39;right&#39;, duration: 5000 }</code></td>
+</tr>
+<tr>
+<td><code>_effect</code></td>
+<td><code>{ target: &#39;slide&#39;, stagger: 0.4 }</code></td>
+</tr>
+<tr>
+<td><code>_lightbox</code></td>
+<td><code>{ trigger: &#39;image&#39;, caption: true }</code></td>
+</tr>
+<tr>
+<td><code>_labels</code></td>
+<td><code>{ carousel: &#39;Carousel&#39;, slide: &#39;Slide {index} of {total}&#39;, previous: &#39;Previous slide&#39;, next: &#39;Next slide&#39;, pagination: &#39;Pagination&#39;, page: &#39;Go to page {index}&#39; }</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><code>_arrow</code>: <code>size</code> — от 13 до 28, <code>shape</code> — <code>&#39;circle&#39;</code>, <code>&#39;square&#39;</code> или <code>&#39;none&#39;</code>, а <code>bold</code> — 1, 2 или 3.</li>
+<li><code>_pagination</code>: цвет рамки точек и отдельно — точки текущей страницы. Подойдёт любой цвет CSS.</li>
+<li><code>_breakpoint</code>: ключи — количество колонок, значения — ширина экрана в пикселях, ниже которой оно применяется. Контрольные точки могут только уменьшить число <code>columns</code>. Если задать поле <code>columns</code>, оно заменит все контрольные точки по умолчанию.</li>
+<li><code>_touch</code>: <code>threshold</code> — минимальная длина свайпа в пикселях, <code>duration</code> — его максимальная длительность в миллисекундах. Более короткое движение считается касанием и поэтому открывает ссылку. Сами браузеры считают касанием движение до 10–15 пикселей, поэтому при гораздо меньшем пороге попасть по ссылке будет труднее.</li>
+<li><code>_labels</code>: тексты для скринридеров. Переведите их, если ваш сайт не на английском языке.</li>
+</ul>
+<h2 id="эффекты">Эффекты</h2>
+<p>Слайды можно не сдвигать, как это происходит по умолчанию (<code>effect: &#39;slide&#39;</code>), а менять с помощью одного из 118 эффектов. Эффекты вынесены в отдельный файл, поэтому тем, кому они не нужны, загружать их не придётся.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermEffects from &#39;sliderm/dist/js/sliderm-effects.js&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  columns: 1,
+  effect: &#39;cube&#39;,
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Группа</th>
+<th>Эффекты</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3D-объекты</td>
+<td><code>cube</code>, <code>cube-up</code>, <code>cube-inside</code>, <code>flip</code>, <code>flip-up</code>, <code>flip-diagonal</code>, <code>book</code>, <code>calendar</code>, <code>fold</code>, <code>fold-up</code>, <code>blinds</code>, <code>blinds-vertical</code>, <code>mosaic</code>, <code>mosaic-random</code>, <code>mosaic-center</code></td>
+</tr>
+<tr>
+<td>Движение</td>
+<td><code>fade</code>, <code>fade-black</code>, <code>fade-white</code>, <code>blur</code>, <code>zoom</code>, <code>zoom-out</code>, <code>push</code>, <code>push-up</code>, <code>parallax</code>, <code>cover</code>, <code>cover-up</code>, <code>uncover</code>, <code>uncover-up</code>, <code>squeeze</code>, <code>spin</code>, <code>newspaper</code>, <code>swing</code>, <code>fall</code>, <code>rise</code>, <code>hinge</code>, <code>carousel</code>, <code>coverflow</code>, <code>shuffle</code>, <code>toss</code>, <code>drop</code>, <code>depart</code>, <code>wheel</code></td>
+</tr>
+<tr>
+<td>Фрагменты</td>
+<td><code>shatter</code>, <code>explode</code>, <code>assemble</code>, <code>vortex</code>, <code>crumble</code>, <code>bricks</code>, <code>shred</code>, <code>dominoes</code>, <code>tiles-shrink</code>, <code>tiles-spiral</code>, <code>tiles-snake</code>, <code>checker</code>, <code>diamonds</code>, <code>bubbles</code>, <code>comb</code>, <code>comb-wide</code>, <code>curtain</code>, <code>stairs</code>, <code>strips</code>, <code>louver</code>, <code>quarters</code>, <code>split</code>, <code>split-up</code>, <code>doors</code>, <code>doors-close</code>, <code>hatch</code></td>
+</tr>
+<tr>
+<td>Фигуры</td>
+<td><code>iris</code>, <code>iris-close</code>, <code>star</code>, <code>heart</code>, <code>diamond</code>, <code>hexagon</code>, <code>triangle</code>, <code>flower</code>, <code>gear</code>, <code>corner</code>, <code>eye</code>, <code>barn</code>, <code>wipe</code>, <code>wipe-diagonal</code>, <code>wipe-soft</code>, <code>zigzag</code>, <code>waves</code>, <code>clock</code>, <code>propeller</code>, <code>fan</code>, <code>dots</code>, <code>stripes</code></td>
+</tr>
+<tr>
+<td>Шейдерные эффекты (WebGL)</td>
+<td><code>ripple</code>, <code>burn</code>, <code>liquid</code>, <code>pixelate</code>, <code>glitch</code>, <code>swirl</code>, <code>dust</code>, <code>kaleidoscope</code>, <code>honeycomb</code>, <code>halftone</code>, <code>ink</code>, <code>smoke</code>, <code>melt</code>, <code>wind</code>, <code>channel</code>, <code>beam</code>, <code>hyperspace</code>, <code>glass</code>, <code>neon</code>, <code>frost</code>, <code>globe</code>, <code>curl</code></td>
+</tr>
+<tr>
+<td>3D-фотографии (WebGL)</td>
+<td><code>depth</code>, <code>depth-orbit</code>, <code>depth-scan</code>, <code>depth-fog</code>, <code>depth-theater</code>, <code>depth-focus</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Для эффектов с WebGL в каждом слайде должно быть изображение. Остальные работают с любым содержимым.</li>
+<li>Эффекты несовместимы с <code>preview</code>: в этом случае слайды сдвигаются как обычно.</li>
+<li>Эффекты глубины превращают фотографию в 3D-сцену, которая следует за мышью или движением телефона. Добавьте к изображению карту глубины, где белое — близко, а чёрное — далеко: <code>&lt;img src=&quot;photo.jpg&quot; data-depth=&quot;photo-depth.jpg&quot;&gt;</code>. На iPhone данные о движении недоступны без разрешения, поэтому там фотография движется сама. Если колонок несколько, глубина у фотографий появляется только во время смены.</li>
+<li>Для изображений с другого сайта нужны атрибут <code>crossorigin</code> и разрешение этого сайта. Если эффект нельзя применить, вместо него используется <code>fade</code>.</li>
+<li>Пользователи, у которых включено уменьшение движения, эффектов не видят.</li>
+</ul>
+<h3 id="несколько-колонок">Несколько колонок</h3>
+<p>Слайды меняются по отдельности, один за другим. С <code>grouping: true</code> все они заменяются новыми.</p>
+<pre dir="ltr"><code class="language-js">new Sliderm(&#39;#example&#39;, {
+  columns: 3,
+  grouping: true,
+  effect: &#39;flip&#39;,
+  _effect: { target: &#39;slide&#39;, stagger: 0.4 },
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>По умолчанию</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td><code>&#39;slide&#39;</code> меняет каждый слайд по отдельности, <code>&#39;row&#39;</code> меняет весь ряд как единое изображение.</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td><code>0.4</code></td>
+<td>Насколько позже первого слайда начинает меняться последний, в долях от <code>duration</code>: от <code>0</code> (все сразу) до <code>0.9</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="lightbox">Lightbox</h2>
+<p>Показывает фотографии в полном размере. Это расширение с отдельными скриптом и CSS-файлом.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermLightbox from &#39;sliderm/dist/js/sliderm-lightbox.js&#39;;
+import &#39;sliderm/dist/css/sliderm-lightbox.css&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  lightbox: true,
+  _lightbox: { trigger: &#39;button&#39; },
+  extensions: [SlidermLightbox],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>По умолчанию</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>trigger</code></td>
+<td><code>&#39;image&#39;</code></td>
+<td>Что открывает Lightbox: <code>&#39;image&#39;</code> — щелчок в любом месте фотографии, <code>&#39;button&#39;</code> — кнопка в её правом нижнем углу.</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td><code>true</code></td>
+<td>Показывает текст из <code>data-caption</code> или из элемента <code>&lt;figcaption&gt;</code> в слайде.</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Используется первое изображение каждого слайда. Укажите файл большего размера с помощью <code>&lt;img src=&quot;small.jpg&quot; data-full=&quot;large.jpg&quot;&gt;</code> или сделайте изображение ссылкой на него.</li>
+<li>Если фотографии служат ссылками на другие страницы, используйте <code>trigger: &#39;button&#39;</code>. При значении <code>&#39;image&#39;</code> щелчок откроет Lightbox, а не ссылку.</li>
+<li>Управлять можно клавишами со стрелками, клавишей Escape и свайпами. После закрытия слайдер показывает ту же фотографию.</li>
+<li>Расширение генерирует события <code>lightbox.open</code> и <code>lightbox.close</code>. Переведите подписи кнопок с помощью <code>_labels: { enlarge: &#39;Enlarge image {index}&#39;, close: &#39;Close&#39; }</code>.</li>
+</ul>
+<h2 id="методы">Методы</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slideTo(page)</code></td>
+<td>Переходит к странице, нумерация начинается с 1. <code>&#39;&gt;&#39;</code> — следующая, <code>&#39;&lt;&#39;</code> — предыдущая. Несуществующая страница игнорируется.</td>
+</tr>
+<tr>
+<td><code>getPosition()</code></td>
+<td>Возвращает номер текущей страницы.</td>
+</tr>
+<tr>
+<td><code>on(event, handler)</code></td>
+<td>Добавляет обработчик события.</td>
+</tr>
+<tr>
+<td><code>off(event, handler)</code></td>
+<td>Удаляет обработчик события или все обработчики, если он не указан.</td>
+</tr>
+<tr>
+<td><code>getOption(name)</code></td>
+<td>Возвращает значение параметра, например <code>&#39;columns&#39;</code> или <code>&#39;arrow.size&#39;</code>. Для <code>columns</code> это количество, подходящее для текущего экрана.</td>
+</tr>
+<tr>
+<td><code>updateOption(name, value)</code></td>
+<td>Изменяет параметр. Слайды раскладываются заново, если параметр влияет на раскладку: <code>columns</code>, <code>grouping</code>, <code>loop</code>, <code>preview</code>, <code>preview.edge</code>, <code>breakpoint</code>, <code>breakpoint.columns</code>, <code>spacing</code> и <code>align</code>.</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>Удаляет всё, что добавил Sliderm, и восстанавливает исходный HTML. После этого методы ничего не делают.</td>
+</tr>
+</tbody></table>
+</div>
+<p>После изменения размера окна слайдер по-прежнему показывает тот слайд, который был первым до этого, пока пользователь не прокрутит слайдер.</p>
+<h2 id="стили">Стили</h2>
+<p>Все слайды одинаковой ширины, и она зависит только от <code>columns</code>. Sliderm сам задаёт для слайдов <code>flex</code>, <code>min-width</code>, <code>max-width</code>, <code>box-sizing</code>, горизонтальный <code>margin</code> и <code>padding</code>, поэтому стилизуйте элементы внутри слайдов, а для промежутков между ними используйте параметр <code>spacing</code>. Содержимое шире слайда его не растягивает: изображения, видео и элементы iframe уменьшаются, длинные слова переносятся, а всё остальное, например широкую таблицу, поместите в элемент с <code>overflow-x: auto</code>. Жест по такому элементу прокручивает его, а не слайдер.</p>
+<h2 id="события">События</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Событие</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slide.start</code></td>
+<td>Слайдер начинает прокрутку.</td>
+</tr>
+<tr>
+<td><code>slide.end</code></td>
+<td>Слайдер остановился. Если движение прервано следующим, событие генерируется только один раз.</td>
+</tr>
+<tr>
+<td><code>breakpoint.changed</code></td>
+<td>Количество колонок изменилось.</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td>Слайдер сейчас будет уничтожен.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="доступность">Доступность</h2>
+<ul>
+<li>Стрелки и точки пагинации — это кнопки с названиями, а текущая страница отмечена атрибутом <code>aria-current</code>.</li>
+<li>Только слайды в видимой области участвуют в обходе клавишей Tab и доступны скринридерам. Копии, которые заполняют пустоты при бесконечном цикле, — нет.</li>
+<li>Название слайдера берётся из <code>_labels.carousel</code>. Чтобы дать ему более подходящее, задайте <code>aria-label</code> для вашего элемента <code>sliderm</code>.</li>
+<li>Если пользователь включил уменьшение движения, слайды сменяются без перехода и не прокручиваются сами. Автопрокрутка также приостанавливается, пока фокус находится внутри слайда.</li>
+<li>Если фокус получает элемент в скрытом слайде или на такой элемент ведёт ссылка вида <code>#photo-5</code>, слайдер переходит к нему. В своём коде используйте <code>slideTo()</code> вместо <code>scrollIntoView()</code>.</li>
+<li>Если слайд с фокусом уходит из видимой области, фокус получает контейнер слайдов, чтобы следующее нажатие Tab продолжило обход с видимых слайдов.</li>
+</ul>
+<p>Копии создаются методом <code>cloneNode()</code>, который не копирует обработчики событий. Если они нужны вашим слайдам, добавьте один обработчик на элемент <code>sliderm</code>. Данные, введённые в поле формы внутри копии, не отправляются, поэтому для слайдов с полями форм используйте <code>loop: false</code> и <code>preview: false</code>.</p>
+<h2 id="обновление-с-версии-1x">Обновление с версии 1.x</h2>
+<p>В большинстве проектов достаточно заменить файлы. Вот что изменилось:</p>
+<ul>
+<li>Свайп влево переходит к следующему слайду, а свайп вправо — к предыдущему. Раньше было наоборот.</li>
+<li>Стрелки и точки пагинации теперь элементы <code>&lt;button&gt;</code>, а не <code>&lt;div&gt;</code>. Имена классов прежние, но проверьте свой CSS, если он опирается на имена тегов. Используйте <code>sliderm.css</code> той же версии.</li>
+<li><code>destory()</code> теперь называется <code>destroy()</code>, а событие <code>destory</code> — <code>destroy</code>. Старые имена ещё работают, но считаются устаревшими.</li>
+<li>У каждого слайдера свои параметры и расширения. Передавайте их каждому слайдеру, которому они нужны.</li>
+<li>Контрольные точки по умолчанию больше не увеличивают число <code>columns</code>. Раньше, например, <code>columns: 2</code> на экране шириной 900 пикселей превращалось в 3 колонки.</li>
+<li><code>slide.end</code> генерируется, когда слайдер остановился, а не когда он начинает движение.</li>
+<li><code>getPosition()</code> сразу возвращает новую страницу, когда цикл начинается заново, поэтому номер никогда не выходит за пределы диапазона.</li>
+<li><code>slideTo()</code> игнорирует несуществующую страницу.</li>
+<li>Слайдер, в котором слайдов меньше, чем <code>columns</code>, или всего одна группа, не прокручивается.</li>
+<li>У копий слайдов нет атрибутов <code>id</code> и <code>name</code>.</li>
+<li>Положение задаётся в стиле <code>transform</code> в процентах, а не в пикселях.</li>
+<li>Широкое содержимое больше не растягивает слайд. См. раздел <a href="#%D1%81%D1%82%D0%B8%D0%BB%D0%B8">«Стили»</a>.</li>
+<li>Если расширение заменяет встроенный модуль <code>transform</code>, он получает вместо числа значение длины CSS, например <code>&#39;calc(-100% + 80px)&#39;</code>. <code>sliderm.go(&#39;transform&#39;, -100)</code> по-прежнему означает пиксели.</li>
+<li>Если расширение заменяет встроенный модуль <code>slide</code>, третьим аргументом может быть <code>&#39;stop&#39;</code> или <code>&#39;layout&#39;</code>: это значит, что перейти нужно без анимации перехода. Модуль, написанный для 1.x, больше не знает, где находятся слайды: с <code>preview</code> с каждой стороны на одну копию больше, а если слайдов меньше, чем <code>columns</code>, копий нет вовсе. Поручите расчёт методу <code>sliderm.getPage()</code>: <code>sliderm.go(&#39;transform&#39;, page.axis(page.cell(position)))</code>.</li>
+<li>Модули, отвечающие за расположение слайдов, например <code>clone</code>, вызываются снова при изменении количества колонок. Перед этим удаляются элементы с классом <code>sliderm__slide--clone</code> или <code>sliderm__slide--empty</code>.</li>
+<li>Sliderm написан на TypeScript, и типы входят в пакет. Файлы в <code>src</code> теперь имеют расширение <code>.ts</code>, поэтому импортируйте <code>sliderm</code>, а не <code>sliderm/src/...</code>.</li>
+<li><code>sliderm.js</code> собран для браузеров с поддержкой ES-модулей. Internet Explorer не поддерживается.</li>
+</ul>
+
+  </main>
+</div>
+<footer><div class="wrap">
+  <p>Sliderm распространяется по лицензии MIT.</p>
+  <nav aria-label="Нижнее меню"><a href="../">Песочница</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script>
+// Mark the section that is being read.
+const links = [...document.querySelectorAll('.toc a')];
+const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+const mark = () => {
+  const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
+  links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+};
+const menu = document.querySelector('.languages');
+document.addEventListener('click', ({ target }) => {
+  menu.open = menu.open && menu.contains(target);
+});
+document.addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>

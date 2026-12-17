@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<!-- Made from README.md and readmes/ by scripts/site/build.js. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentazione di Sliderm: opzioni, effetti, metodi ed eventi</title>
+  <meta name="description" content="Come installare Sliderm, con tutte le sue opzioni, gli effetti, i metodi e gli eventi.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/it/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Vai al contenuto</a>
+<div class="paper">
+  <header class="wrap bar">
+    <a class="home" href="../" dir="ltr" aria-label="Sliderm, home page">Slider<span class="on"><i></i>m</span></a>
+    <a href="../#playground">Playground</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="Lingua: Italiano">Italiano</summary>
+      <nav aria-label="Lingua"><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it" aria-current="true">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+</div>
+<div class="wrap manual">
+  <nav class="toc" aria-label="In questa pagina">
+    <ul>
+      <li><a href="#per-iniziare">Per iniziare</a></li>
+      <li><a href="#esempi">Esempi</a></li>
+      <li><a href="#opzioni">Opzioni</a></li>
+      <li><a href="#effetti">Effetti</a></li>
+      <li><a href="#lightbox">Lightbox</a></li>
+      <li><a href="#metodi">Metodi</a></li>
+      <li><a href="#stili">Stili</a></li>
+      <li><a href="#eventi">Eventi</a></li>
+      <li><a href="#accessibilità">Accessibilità</a></li>
+      <li><a href="#aggiornamento-dalla-versione-1x">Aggiornamento dalla versione 1.x</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>Documentazione</h1>
+<p>Preferisci provare di persona? Il <a href="../">playground</a> scrive il codice per te.</p>
+<h2 id="per-iniziare">Per iniziare</h2>
+<p>Installazione</p>
+<pre dir="ltr"><code>npm install sliderm
+</code></pre>
+<p>Importazione</p>
+<pre dir="ltr"><code class="language-javascript">import Sliderm from &#39;sliderm&#39;;
+import &#39;sliderm/dist/css/sliderm.css&#39;;
+</code></pre>
+<p>Se il tuo progetto compila Sass, puoi importare <code>sliderm/src/assets/scss/index.scss</code> al posto del file CSS.</p>
+<p>In alternativa, includi i file della directory <code>dist</code> nel tuo documento HTML. <code>Sliderm</code> sarà quindi disponibile come variabile globale.</p>
+<pre dir="ltr"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./dist/css/sliderm.css&quot; /&gt;
+&lt;script src=&quot;./dist/js/sliderm.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<h2 id="esempi">Esempi</h2>
+<p>Questa struttura HTML è obbligatoria.</p>
+<h4 id="html">HTML</h4>
+<pre dir="ltr"><code class="language-html">&lt;div class=&quot;sliderm your-class-name&quot;&gt;
+  &lt;div class=&quot;sliderm__slider&quot;&gt;
+    &lt;div class=&quot;sliderm__slides&quot;&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/1.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/2.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/3.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/4.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/5.jpg&quot; /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h4 id="javascript">JavaScript</h4>
+<pre dir="ltr"><code class="language-javascript">const sliderm = new Sliderm(&#39;.your-class-name&#39;, {
+  arrow: true,
+  pagination: true,
+  grouping: false,
+  loop: true,
+  preview: false,
+  columns: 4,
+  duration: 1000,
+  spacing: 10,
+  align: &#39;center&#39;,
+});
+
+sliderm.on(&#39;slide.start&#39;, () =&gt; {
+  console.log(&#39;Just starting to slide!&#39;);
+});
+
+sliderm.on(&#39;slide.end&#39;, () =&gt; {
+  console.log(&#39;The slider is stopped.&#39;);
+});
+</code></pre>
+<h2 id="opzioni">Opzioni</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Opzione</th>
+<th>Predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>arrow</code></td>
+<td><code>true</code></td>
+<td>Mostra i pulsanti freccia.</td>
+</tr>
+<tr>
+<td><code>pagination</code></td>
+<td><code>true</code></td>
+<td>Mostra i punti della paginazione.</td>
+</tr>
+<tr>
+<td><code>spinner</code></td>
+<td><code>true</code></td>
+<td>Mostra un indicatore di caricamento durante l&#39;inizializzazione dello slider.</td>
+</tr>
+<tr>
+<td><code>grouping</code></td>
+<td><code>false</code></td>
+<td>Di quanto scorrere: <code>false</code> è un elemento alla volta, <code>true</code> è l&#39;intera riga. Con tre colonne, 1 2 3 diventa 2 3 4 oppure 4 5 6.</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td><code>true</code></td>
+<td>Ricomincia dall&#39;inizio dopo l&#39;ultimo elemento.</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td><code>false</code></td>
+<td>Mostra i bordi degli elementi precedente e successivo.</td>
+</tr>
+<tr>
+<td><code>breakpoint</code></td>
+<td><code>true</code></td>
+<td>Riduce il numero di colonne sugli schermi stretti.</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td><code>true</code></td>
+<td>Abilita lo swipe sui dispositivi touch.</td>
+</tr>
+<tr>
+<td><code>autoplay</code></td>
+<td><code>false</code></td>
+<td>Fa scorrere le slide automaticamente.</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>4</code></td>
+<td>Il numero di elementi visibili.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><code>1000</code></td>
+<td>La durata della transizione, in millisecondi.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td><code>10</code></td>
+<td>Lo spazio tra gli elementi, in pixel.</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td><code>&#39;center&#39;</code></td>
+<td>L&#39;allineamento verticale degli elementi: <code>&#39;top&#39;</code>, <code>&#39;center&#39;</code> o <code>&#39;bottom&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td>Come cambiare le slide. <code>&#39;slide&#39;</code> le sposta; per gli altri valori, vedi <a href="#effetti">Effetti</a>.</td>
+</tr>
+<tr>
+<td><code>lightbox</code></td>
+<td><code>false</code></td>
+<td>Mostra le foto a grandezza intera, vedi <a href="#lightbox">Lightbox</a>.</td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>[]</code></td>
+<td>I tuoi moduli e componenti. Ognuno è una funzione con nome.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Al posto di un selettore CSS puoi passare anche un elemento DOM: <code>new Sliderm(element, options)</code>.</p>
+<p>I dettagli di una funzionalità si impostano con un&#39;opzione dallo stesso nome e con il prefisso <code>_</code>. I campi che ometti mantengono i valori predefiniti.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Opzione</th>
+<th>Predefinito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_arrow</code></td>
+<td><code>{ color: &#39;#ffffff&#39;, bgColor: &#39;#000000&#39;, opacity: 0.5, size: 16, shape: &#39;circle&#39;, bold: 2 }</code></td>
+</tr>
+<tr>
+<td><code>_pagination</code></td>
+<td><code>{ color: &#39;#aaaaaa&#39;, activeColor: &#39;#00a0a0&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_preview</code></td>
+<td><code>{ edge: 40 }</code></td>
+</tr>
+<tr>
+<td><code>_spinner</code></td>
+<td><code>{ color: &#39;#1cbbb4&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_breakpoint</code></td>
+<td><code>{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }</code></td>
+</tr>
+<tr>
+<td><code>_touch</code></td>
+<td><code>{ threshold: 10, duration: 300 }</code></td>
+</tr>
+<tr>
+<td><code>_autoplay</code></td>
+<td><code>{ direction: &#39;right&#39;, duration: 5000 }</code></td>
+</tr>
+<tr>
+<td><code>_effect</code></td>
+<td><code>{ target: &#39;slide&#39;, stagger: 0.4 }</code></td>
+</tr>
+<tr>
+<td><code>_lightbox</code></td>
+<td><code>{ trigger: &#39;image&#39;, caption: true }</code></td>
+</tr>
+<tr>
+<td><code>_labels</code></td>
+<td><code>{ carousel: &#39;Carousel&#39;, slide: &#39;Slide {index} of {total}&#39;, previous: &#39;Previous slide&#39;, next: &#39;Next slide&#39;, pagination: &#39;Pagination&#39;, page: &#39;Go to page {index}&#39; }</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><code>_arrow</code>: <code>size</code> è compreso tra 13 e 28, <code>shape</code> è <code>&#39;circle&#39;</code>, <code>&#39;square&#39;</code> o <code>&#39;none&#39;</code>, e <code>bold</code> è 1, 2 o 3.</li>
+<li><code>_pagination</code>: i colori del bordo dei punti e del punto della pagina corrente. Va bene qualsiasi colore CSS.</li>
+<li><code>_breakpoint</code>: le chiavi sono i numeri di colonne e i valori sono le larghezze dello schermo in pixel al di sotto delle quali si applicano. I breakpoint possono solo ridurre il numero di <code>columns</code>. Se imposti il campo <code>columns</code>, sostituisce tutti i breakpoint predefiniti.</li>
+<li><code>_touch</code>: <code>threshold</code> è la distanza minima di uno swipe in pixel e <code>duration</code> è la sua durata massima in millisecondi. Un movimento più corto è un tocco, quindi apre un link. I browser stessi considerano un tocco i movimenti da 10 a 15 pixel, quindi con una soglia molto più bassa diventa più difficile toccare i link.</li>
+<li><code>_labels</code>: i testi per gli screen reader. Traducili se il tuo sito non è in inglese.</li>
+</ul>
+<h2 id="effetti">Effetti</h2>
+<p>Cambia le slide con uno dei 118 effetti invece di spostarle, che è il comportamento predefinito (<code>effect: &#39;slide&#39;</code>). Gli effetti si trovano in un file separato, così chi non li usa non deve caricarli.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermEffects from &#39;sliderm/dist/js/sliderm-effects.js&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  columns: 1,
+  effect: &#39;cube&#39;,
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Gruppo</th>
+<th>Effetti</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Oggetti 3D</td>
+<td><code>cube</code>, <code>cube-up</code>, <code>cube-inside</code>, <code>flip</code>, <code>flip-up</code>, <code>flip-diagonal</code>, <code>book</code>, <code>calendar</code>, <code>fold</code>, <code>fold-up</code>, <code>blinds</code>, <code>blinds-vertical</code>, <code>mosaic</code>, <code>mosaic-random</code>, <code>mosaic-center</code></td>
+</tr>
+<tr>
+<td>Movimenti</td>
+<td><code>fade</code>, <code>fade-black</code>, <code>fade-white</code>, <code>blur</code>, <code>zoom</code>, <code>zoom-out</code>, <code>push</code>, <code>push-up</code>, <code>parallax</code>, <code>cover</code>, <code>cover-up</code>, <code>uncover</code>, <code>uncover-up</code>, <code>squeeze</code>, <code>spin</code>, <code>newspaper</code>, <code>swing</code>, <code>fall</code>, <code>rise</code>, <code>hinge</code>, <code>carousel</code>, <code>coverflow</code>, <code>shuffle</code>, <code>toss</code>, <code>drop</code>, <code>depart</code>, <code>wheel</code></td>
+</tr>
+<tr>
+<td>Frammenti</td>
+<td><code>shatter</code>, <code>explode</code>, <code>assemble</code>, <code>vortex</code>, <code>crumble</code>, <code>bricks</code>, <code>shred</code>, <code>dominoes</code>, <code>tiles-shrink</code>, <code>tiles-spiral</code>, <code>tiles-snake</code>, <code>checker</code>, <code>diamonds</code>, <code>bubbles</code>, <code>comb</code>, <code>comb-wide</code>, <code>curtain</code>, <code>stairs</code>, <code>strips</code>, <code>louver</code>, <code>quarters</code>, <code>split</code>, <code>split-up</code>, <code>doors</code>, <code>doors-close</code>, <code>hatch</code></td>
+</tr>
+<tr>
+<td>Forme</td>
+<td><code>iris</code>, <code>iris-close</code>, <code>star</code>, <code>heart</code>, <code>diamond</code>, <code>hexagon</code>, <code>triangle</code>, <code>flower</code>, <code>gear</code>, <code>corner</code>, <code>eye</code>, <code>barn</code>, <code>wipe</code>, <code>wipe-diagonal</code>, <code>wipe-soft</code>, <code>zigzag</code>, <code>waves</code>, <code>clock</code>, <code>propeller</code>, <code>fan</code>, <code>dots</code>, <code>stripes</code></td>
+</tr>
+<tr>
+<td>Effetti shader (WebGL)</td>
+<td><code>ripple</code>, <code>burn</code>, <code>liquid</code>, <code>pixelate</code>, <code>glitch</code>, <code>swirl</code>, <code>dust</code>, <code>kaleidoscope</code>, <code>honeycomb</code>, <code>halftone</code>, <code>ink</code>, <code>smoke</code>, <code>melt</code>, <code>wind</code>, <code>channel</code>, <code>beam</code>, <code>hyperspace</code>, <code>glass</code>, <code>neon</code>, <code>frost</code>, <code>globe</code>, <code>curl</code></td>
+</tr>
+<tr>
+<td>Foto 3D (WebGL)</td>
+<td><code>depth</code>, <code>depth-orbit</code>, <code>depth-scan</code>, <code>depth-fog</code>, <code>depth-theater</code>, <code>depth-focus</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Gli effetti WebGL richiedono un&#39;immagine in ogni slide. Gli altri funzionano con qualsiasi contenuto.</li>
+<li>Gli effetti non funzionano insieme a <code>preview</code>. In quel caso le slide si spostano come al solito.</li>
+<li>Gli effetti di profondità trasformano una foto in una scena 3D che segue il mouse o il movimento di un telefono. Aggiungi all&#39;immagine una mappa di profondità, in cui il bianco è vicino e il nero è lontano: <code>&lt;img src=&quot;photo.jpg&quot; data-depth=&quot;photo-depth.jpg&quot;&gt;</code>. Gli iPhone non comunicano il movimento senza un&#39;autorizzazione, quindi lì la foto si muove da sola. Con più colonne, le foto hanno profondità solo durante il cambio.</li>
+<li>Le immagini di un altro sito richiedono l&#39;attributo <code>crossorigin</code> e l&#39;autorizzazione di quel sito. Se un effetto non può essere usato, viene sostituito da <code>fade</code>.</li>
+<li>Gli utenti che preferiscono il movimento ridotto non vedono alcun effetto.</li>
+</ul>
+<h3 id="più-colonne">Più colonne</h3>
+<p>Ogni slide cambia per conto proprio, una dopo l&#39;altra. Con <code>grouping: true</code> vengono tutte sostituite da slide nuove.</p>
+<pre dir="ltr"><code class="language-js">new Sliderm(&#39;#example&#39;, {
+  columns: 3,
+  grouping: true,
+  effect: &#39;flip&#39;,
+  _effect: { target: &#39;slide&#39;, stagger: 0.4 },
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td><code>&#39;slide&#39;</code> cambia ogni slide singolarmente, <code>&#39;row&#39;</code> cambia l&#39;intera riga come un&#39;unica immagine.</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td><code>0.4</code></td>
+<td>Con quanto ritardo parte l&#39;ultima slide rispetto alla prima, come frazione di <code>duration</code>: da <code>0</code> (tutte insieme) a <code>0.9</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="lightbox">Lightbox</h2>
+<p>Mostra le foto a grandezza intera. È un&#39;estensione con uno script e un file CSS propri.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermLightbox from &#39;sliderm/dist/js/sliderm-lightbox.js&#39;;
+import &#39;sliderm/dist/css/sliderm-lightbox.css&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  lightbox: true,
+  _lightbox: { trigger: &#39;button&#39; },
+  extensions: [SlidermLightbox],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Predefinito</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>trigger</code></td>
+<td><code>&#39;image&#39;</code></td>
+<td>Che cosa apre la lightbox: <code>&#39;image&#39;</code> è un clic in qualsiasi punto della foto, <code>&#39;button&#39;</code> è un pulsante nell&#39;angolo in basso a destra della foto.</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td><code>true</code></td>
+<td>Mostra il testo di <code>data-caption</code> oppure quello dell&#39;elemento <code>&lt;figcaption&gt;</code> nella slide.</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Usa la prima immagine di ogni slide. Imposta un file più grande con <code>&lt;img src=&quot;small.jpg&quot; data-full=&quot;large.jpg&quot;&gt;</code>, oppure inserisci l&#39;immagine in un link a quel file.</li>
+<li>Se le foto sono link ad altre pagine, usa <code>trigger: &#39;button&#39;</code>. Con <code>&#39;image&#39;</code>, un clic apre la lightbox invece del link.</li>
+<li>Si può usare con i tasti freccia, il tasto Esc e lo swipe. Dopo la chiusura, lo slider mostra la stessa foto.</li>
+<li>Emette gli eventi <code>lightbox.open</code> e <code>lightbox.close</code>. Traduci i suoi pulsanti con <code>_labels: { enlarge: &#39;Enlarge image {index}&#39;, close: &#39;Close&#39; }</code>.</li>
+</ul>
+<h2 id="metodi">Metodi</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Metodo</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slideTo(page)</code></td>
+<td>Scorre fino a una pagina, a partire da 1. <code>&#39;&gt;&#39;</code> è la successiva e <code>&#39;&lt;&#39;</code> è la precedente. Una pagina che non esiste viene ignorata.</td>
+</tr>
+<tr>
+<td><code>getPosition()</code></td>
+<td>Restituisce il numero della pagina corrente.</td>
+</tr>
+<tr>
+<td><code>on(event, handler)</code></td>
+<td>Aggiunge un listener di eventi.</td>
+</tr>
+<tr>
+<td><code>off(event, handler)</code></td>
+<td>Rimuove un listener di eventi, oppure tutti se ometti l&#39;handler.</td>
+</tr>
+<tr>
+<td><code>getOption(name)</code></td>
+<td>Restituisce un&#39;opzione, per esempio <code>&#39;columns&#39;</code> o <code>&#39;arrow.size&#39;</code>. <code>columns</code> è il numero adatto allo schermo corrente.</td>
+</tr>
+<tr>
+<td><code>updateOption(name, value)</code></td>
+<td>Modifica un&#39;opzione. Le slide vengono ridisposte se l&#39;opzione riguarda il loro layout: <code>columns</code>, <code>grouping</code>, <code>loop</code>, <code>preview</code>, <code>preview.edge</code>, <code>breakpoint</code>, <code>breakpoint.columns</code>, <code>spacing</code> e <code>align</code>.</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>Rimuove tutto ciò che Sliderm ha aggiunto e ripristina l&#39;HTML originale. Dopo, i metodi non hanno più alcun effetto.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Dopo un ridimensionamento, lo slider mostra ancora la slide che prima era la prima, finché l&#39;utente non lo sposta.</p>
+<h2 id="stili">Stili</h2>
+<p>Tutte le slide hanno la stessa larghezza, che dipende solo da <code>columns</code>. Sliderm imposta <code>flex</code>, <code>min-width</code>, <code>max-width</code>, <code>box-sizing</code>, il <code>margin</code> orizzontale e il <code>padding</code> delle slide, quindi applica gli stili agli elementi al loro interno e usa l&#39;opzione <code>spacing</code> per lo spazio tra una slide e l&#39;altra. Un contenuto più largo di una slide non la allarga: immagini, video e iframe vengono rimpiccioliti, le parole lunghe vanno a capo e qualsiasi altro contenuto, come una tabella larga, va inserito in un elemento con <code>overflow-x: auto</code>. Toccando un elemento di questo tipo lo si fa scorrere, senza spostare lo slider.</p>
+<h2 id="eventi">Eventi</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Descrizione</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slide.start</code></td>
+<td>Lo slider inizia a scorrere.</td>
+</tr>
+<tr>
+<td><code>slide.end</code></td>
+<td>Lo slider si è fermato. L&#39;evento viene emesso una sola volta se un movimento è interrotto da quello successivo.</td>
+</tr>
+<tr>
+<td><code>breakpoint.changed</code></td>
+<td>Il numero di colonne è cambiato.</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td>Lo slider sta per essere distrutto.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="accessibilità">Accessibilità</h2>
+<ul>
+<li>Le frecce e la paginazione sono pulsanti con un nome, e la pagina corrente è contrassegnata con <code>aria-current</code>.</li>
+<li>Solo le slide nell&#39;area visibile fanno parte dell&#39;ordine di tabulazione e sono disponibili per gli screen reader. Le copie che riempiono gli spazi vuoti di un loop non lo sono.</li>
+<li>Il nome dello slider è dato da <code>_labels.carousel</code>. Imposta un <code>aria-label</code> sul tuo elemento <code>sliderm</code> per dargli un nome migliore.</li>
+<li>Se l&#39;utente preferisce il movimento ridotto, le slide cambiano senza transizione e non scorrono da sole. La riproduzione automatica attende anche finché un elemento di una slide ha il focus.</li>
+<li>Se un elemento in una slide nascosta riceve il focus, o se è la destinazione di un link come <code>#photo-5</code>, lo slider si sposta lì. Dal tuo codice, usa <code>slideTo()</code> invece di <code>scrollIntoView()</code>.</li>
+<li>Se la slide con il focus viene spostata fuori dall&#39;area visibile, il focus passa al contenitore delle slide, in modo che la successiva pressione del tasto Tab prosegua nelle slide visibili.</li>
+</ul>
+<p>Le copie vengono create con <code>cloneNode()</code>, che non copia i listener di eventi. Se le tue slide ne hanno bisogno, aggiungi un solo listener all&#39;elemento <code>sliderm</code>. Ciò che gli utenti scrivono in un campo di un modulo all&#39;interno di una copia non viene inviato, quindi usa <code>loop: false</code> e <code>preview: false</code> per le slide che contengono campi di moduli.</p>
+<h2 id="aggiornamento-dalla-versione-1x">Aggiornamento dalla versione 1.x</h2>
+<p>Nella maggior parte dei progetti basta sostituire i file. Ecco che cosa è cambiato:</p>
+<ul>
+<li>Lo swipe verso sinistra porta alla slide successiva e quello verso destra alla precedente. Prima era il contrario.</li>
+<li>Le frecce e i punti della paginazione sono elementi <code>&lt;button&gt;</code> invece di <code>&lt;div&gt;</code>. I nomi delle classi sono gli stessi, ma controlla il tuo CSS se si basa sui nomi dei tag. Usa il file <code>sliderm.css</code> della stessa versione.</li>
+<li><code>destory()</code> ora si chiama <code>destroy()</code> e l&#39;evento <code>destory</code> si chiama <code>destroy</code>. I vecchi nomi funzionano ancora, ma sono deprecati.</li>
+<li>Ogni slider ha le proprie opzioni ed estensioni. Passale a ogni slider che ne ha bisogno.</li>
+<li>I breakpoint predefiniti non aumentano più il numero di <code>columns</code>. Per esempio, <code>columns: 2</code> diventava 3 colonne su uno schermo da 900 pixel.</li>
+<li><code>slide.end</code> viene emesso quando lo slider si è fermato, non quando parte.</li>
+<li><code>getPosition()</code> restituisce subito la nuova pagina quando un loop ricomincia, quindi il numero non è mai fuori intervallo.</li>
+<li><code>slideTo()</code> ignora una pagina che non esiste.</li>
+<li>Uno slider con meno slide di <code>columns</code>, o con un solo gruppo, non si muove.</li>
+<li>Le copie delle slide non hanno gli attributi <code>id</code> e <code>name</code>.</li>
+<li>La posizione è impostata in percentuale nello stile <code>transform</code>, invece che in pixel.</li>
+<li>Un contenuto largo non allarga più la slide. Vedi <a href="#stili">Stili</a>.</li>
+<li>Se un&#39;estensione sostituisce il modulo integrato <code>transform</code>, riceve una lunghezza CSS come <code>&#39;calc(-100% + 80px)&#39;</code> invece di un numero. <code>sliderm.go(&#39;transform&#39;, -100)</code> indica ancora i pixel.</li>
+<li>Se un&#39;estensione sostituisce il modulo integrato <code>slide</code>, il suo terzo argomento può essere <code>&#39;stop&#39;</code> o <code>&#39;layout&#39;</code>: in questo caso bisogna spostarsi lì senza transizione. Un modulo scritto per la versione 1.x non sa più dove si trovano le slide: con <code>preview</code> c&#39;è una copia in più per lato, e non ci sono copie se le slide sono meno di <code>columns</code>. Lascia che sia <code>sliderm.getPage()</code> a fare il calcolo: <code>sliderm.go(&#39;transform&#39;, page.axis(page.cell(position)))</code>.</li>
+<li>I moduli per la disposizione delle slide, come <code>clone</code>, vengono richiamati quando cambia il numero di colonne. Prima vengono rimossi gli elementi con il nome di classe <code>sliderm__slide--clone</code> o <code>sliderm__slide--empty</code>.</li>
+<li>Sliderm è scritto in TypeScript e il pacchetto include i tipi. I file in <code>src</code> ora sono file <code>.ts</code>, quindi importa <code>sliderm</code> invece di <code>sliderm/src/...</code>.</li>
+<li><code>sliderm.js</code> è compilato per i browser che supportano i moduli ES. Internet Explorer non è supportato.</li>
+</ul>
+
+  </main>
+</div>
+<footer><div class="wrap">
+  <p>Sliderm è distribuito con licenza MIT.</p>
+  <nav aria-label="Piè di pagina"><a href="../">Playground</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script>
+// Mark the section that is being read.
+const links = [...document.querySelectorAll('.toc a')];
+const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+const mark = () => {
+  const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
+  links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+};
+const menu = document.querySelector('.languages');
+document.addEventListener('click', ({ target }) => {
+  menu.open = menu.open && menu.contains(target);
+});
+document.addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>

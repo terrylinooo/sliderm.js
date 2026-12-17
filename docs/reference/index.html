@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<!-- Made from README.md and readmes/ by scripts/site/build.js. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm docs: options, effects, methods and events</title>
+  <meta name="description" content="How to install Sliderm, and all of its options, effects, methods and events.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<div class="paper">
+  <header class="wrap bar">
+    <a class="home" href="../" dir="ltr" aria-label="Sliderm, home">Slider<span class="on"><i></i>m</span></a>
+    <a href="../#playground">Playground</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="Language: English">English</summary>
+      <nav aria-label="Language"><a href="../reference/" lang="en" hreflang="en" aria-current="true">English</a><a href="../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../es/reference/" lang="es" hreflang="es">Español</a><a href="../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+</div>
+<div class="wrap manual">
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#getting-started">Getting started</a></li>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#options">Options</a></li>
+      <li><a href="#effects">Effects</a></li>
+      <li><a href="#lightbox">Lightbox</a></li>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#styles">Styles</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#upgrading-from-1x">Upgrading from 1.x</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>Docs</h1>
+<p>Prefer to try things out? The <a href="../">playground</a> writes the code for you.</p>
+<h2 id="getting-started">Getting started</h2>
+<p>Install</p>
+<pre dir="ltr"><code>npm install sliderm
+</code></pre>
+<p>Import</p>
+<pre dir="ltr"><code class="language-javascript">import Sliderm from &#39;sliderm&#39;;
+import &#39;sliderm/dist/css/sliderm.css&#39;;
+</code></pre>
+<p>If your project compiles Sass, you can import <code>sliderm/src/assets/scss/index.scss</code> instead of the CSS file.</p>
+<p>Or include the files of the <code>dist</code> directory in your HTML document. <code>Sliderm</code> is then available as a global variable.</p>
+<pre dir="ltr"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./dist/css/sliderm.css&quot; /&gt;
+&lt;script src=&quot;./dist/js/sliderm.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<h2 id="examples">Examples</h2>
+<p>This HTML structure is required.</p>
+<h4 id="html">HTML</h4>
+<pre dir="ltr"><code class="language-html">&lt;div class=&quot;sliderm your-class-name&quot;&gt;
+  &lt;div class=&quot;sliderm__slider&quot;&gt;
+    &lt;div class=&quot;sliderm__slides&quot;&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/1.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/2.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/3.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/4.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/5.jpg&quot; /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h4 id="javascript">JavaScript</h4>
+<pre dir="ltr"><code class="language-javascript">const sliderm = new Sliderm(&#39;.your-class-name&#39;, {
+  arrow: true,
+  pagination: true,
+  grouping: false,
+  loop: true,
+  preview: false,
+  columns: 4,
+  duration: 1000,
+  spacing: 10,
+  align: &#39;center&#39;,
+});
+
+sliderm.on(&#39;slide.start&#39;, () =&gt; {
+  console.log(&#39;Just starting to slide!&#39;);
+});
+
+sliderm.on(&#39;slide.end&#39;, () =&gt; {
+  console.log(&#39;The slider is stopped.&#39;);
+});
+</code></pre>
+<h2 id="options">Options</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>arrow</code></td>
+<td><code>true</code></td>
+<td>Displays the arrow buttons.</td>
+</tr>
+<tr>
+<td><code>pagination</code></td>
+<td><code>true</code></td>
+<td>Displays the pagination dots.</td>
+</tr>
+<tr>
+<td><code>spinner</code></td>
+<td><code>true</code></td>
+<td>Displays a spinner while the slider is initializing.</td>
+</tr>
+<tr>
+<td><code>grouping</code></td>
+<td><code>false</code></td>
+<td>How far to slide: <code>false</code> is one item at a time, <code>true</code> is the whole row. With three columns, 1 2 3 becomes 2 3 4 or 4 5 6.</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td><code>true</code></td>
+<td>Starts over after the last item.</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td><code>false</code></td>
+<td>Shows the edges of the previous and next items.</td>
+</tr>
+<tr>
+<td><code>breakpoint</code></td>
+<td><code>true</code></td>
+<td>Reduces the number of columns on narrow screens.</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td><code>true</code></td>
+<td>Enables swiping on touch devices.</td>
+</tr>
+<tr>
+<td><code>autoplay</code></td>
+<td><code>false</code></td>
+<td>Slides automatically.</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>4</code></td>
+<td>The number of visible items.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><code>1000</code></td>
+<td>The duration of the transition, in milliseconds.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td><code>10</code></td>
+<td>The space between the items, in pixels.</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td><code>&#39;center&#39;</code></td>
+<td>The vertical alignment of the items: <code>&#39;top&#39;</code>, <code>&#39;center&#39;</code> or <code>&#39;bottom&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td>How to change the slides. <code>&#39;slide&#39;</code> moves them, see <a href="#effects">Effects</a> for the others.</td>
+</tr>
+<tr>
+<td><code>lightbox</code></td>
+<td><code>false</code></td>
+<td>Shows the photos in full size, see <a href="#lightbox">Lightbox</a>.</td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>[]</code></td>
+<td>Your own modules and components. Each one is a named function.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Instead of a CSS selector, you can also pass a DOM element: <code>new Sliderm(element, options)</code>.</p>
+<p>The details of a feature are set by an option of the same name with the prefix <code>_</code>. The fields you leave out keep their default values.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_arrow</code></td>
+<td><code>{ color: &#39;#ffffff&#39;, bgColor: &#39;#000000&#39;, opacity: 0.5, size: 16, shape: &#39;circle&#39;, bold: 2 }</code></td>
+</tr>
+<tr>
+<td><code>_pagination</code></td>
+<td><code>{ color: &#39;#aaaaaa&#39;, activeColor: &#39;#00a0a0&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_preview</code></td>
+<td><code>{ edge: 40 }</code></td>
+</tr>
+<tr>
+<td><code>_spinner</code></td>
+<td><code>{ color: &#39;#1cbbb4&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_breakpoint</code></td>
+<td><code>{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }</code></td>
+</tr>
+<tr>
+<td><code>_touch</code></td>
+<td><code>{ threshold: 10, duration: 300 }</code></td>
+</tr>
+<tr>
+<td><code>_autoplay</code></td>
+<td><code>{ direction: &#39;right&#39;, duration: 5000 }</code></td>
+</tr>
+<tr>
+<td><code>_effect</code></td>
+<td><code>{ target: &#39;slide&#39;, stagger: 0.4 }</code></td>
+</tr>
+<tr>
+<td><code>_lightbox</code></td>
+<td><code>{ trigger: &#39;image&#39;, caption: true }</code></td>
+</tr>
+<tr>
+<td><code>_labels</code></td>
+<td><code>{ carousel: &#39;Carousel&#39;, slide: &#39;Slide {index} of {total}&#39;, previous: &#39;Previous slide&#39;, next: &#39;Next slide&#39;, pagination: &#39;Pagination&#39;, page: &#39;Go to page {index}&#39; }</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><code>_arrow</code>: <code>size</code> is between 13 and 28, <code>shape</code> is <code>&#39;circle&#39;</code>, <code>&#39;square&#39;</code> or <code>&#39;none&#39;</code>, and <code>bold</code> is 1, 2 or 3.</li>
+<li><code>_pagination</code>: the border colors of the dots, and of the dot of the current page. Any CSS color works.</li>
+<li><code>_breakpoint</code>: the keys are the numbers of columns, and the values are the screen widths in pixels below which they apply. They only reduce the number of <code>columns</code>. If you set the <code>columns</code> field, it replaces all of the default breakpoints.</li>
+<li><code>_touch</code>: <code>threshold</code> is the minimum distance of a swipe in pixels, and <code>duration</code> is its maximum duration in milliseconds. A shorter movement is a tap, so it opens a link. Browsers treat 10 to 15 pixels as a tap themselves, so a much lower threshold makes links harder to tap.</li>
+<li><code>_labels</code>: the texts for screen readers. Translate them if your site is not in English.</li>
+</ul>
+<h2 id="effects">Effects</h2>
+<p>Change the slides with one of 118 effects instead of moving them, which is the default (<code>effect: &#39;slide&#39;</code>). The effects are in a file of their own, so nobody else has to load them.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermEffects from &#39;sliderm/dist/js/sliderm-effects.js&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  columns: 1,
+  effect: &#39;cube&#39;,
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Effects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3D objects</td>
+<td><code>cube</code>, <code>cube-up</code>, <code>cube-inside</code>, <code>flip</code>, <code>flip-up</code>, <code>flip-diagonal</code>, <code>book</code>, <code>calendar</code>, <code>fold</code>, <code>fold-up</code>, <code>blinds</code>, <code>blinds-vertical</code>, <code>mosaic</code>, <code>mosaic-random</code>, <code>mosaic-center</code></td>
+</tr>
+<tr>
+<td>Movements</td>
+<td><code>fade</code>, <code>fade-black</code>, <code>fade-white</code>, <code>blur</code>, <code>zoom</code>, <code>zoom-out</code>, <code>push</code>, <code>push-up</code>, <code>parallax</code>, <code>cover</code>, <code>cover-up</code>, <code>uncover</code>, <code>uncover-up</code>, <code>squeeze</code>, <code>spin</code>, <code>newspaper</code>, <code>swing</code>, <code>fall</code>, <code>rise</code>, <code>hinge</code>, <code>carousel</code>, <code>coverflow</code>, <code>shuffle</code>, <code>toss</code>, <code>drop</code>, <code>depart</code>, <code>wheel</code></td>
+</tr>
+<tr>
+<td>Pieces</td>
+<td><code>shatter</code>, <code>explode</code>, <code>assemble</code>, <code>vortex</code>, <code>crumble</code>, <code>bricks</code>, <code>shred</code>, <code>dominoes</code>, <code>tiles-shrink</code>, <code>tiles-spiral</code>, <code>tiles-snake</code>, <code>checker</code>, <code>diamonds</code>, <code>bubbles</code>, <code>comb</code>, <code>comb-wide</code>, <code>curtain</code>, <code>stairs</code>, <code>strips</code>, <code>louver</code>, <code>quarters</code>, <code>split</code>, <code>split-up</code>, <code>doors</code>, <code>doors-close</code>, <code>hatch</code></td>
+</tr>
+<tr>
+<td>Shapes</td>
+<td><code>iris</code>, <code>iris-close</code>, <code>star</code>, <code>heart</code>, <code>diamond</code>, <code>hexagon</code>, <code>triangle</code>, <code>flower</code>, <code>gear</code>, <code>corner</code>, <code>eye</code>, <code>barn</code>, <code>wipe</code>, <code>wipe-diagonal</code>, <code>wipe-soft</code>, <code>zigzag</code>, <code>waves</code>, <code>clock</code>, <code>propeller</code>, <code>fan</code>, <code>dots</code>, <code>stripes</code></td>
+</tr>
+<tr>
+<td>Shader effects (WebGL)</td>
+<td><code>ripple</code>, <code>burn</code>, <code>liquid</code>, <code>pixelate</code>, <code>glitch</code>, <code>swirl</code>, <code>dust</code>, <code>kaleidoscope</code>, <code>honeycomb</code>, <code>halftone</code>, <code>ink</code>, <code>smoke</code>, <code>melt</code>, <code>wind</code>, <code>channel</code>, <code>beam</code>, <code>hyperspace</code>, <code>glass</code>, <code>neon</code>, <code>frost</code>, <code>globe</code>, <code>curl</code></td>
+</tr>
+<tr>
+<td>3D photos (WebGL)</td>
+<td><code>depth</code>, <code>depth-orbit</code>, <code>depth-scan</code>, <code>depth-fog</code>, <code>depth-theater</code>, <code>depth-focus</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>The effects with WebGL need an image in each slide. The others work with any content.</li>
+<li>The effects don&#39;t work together with <code>preview</code>. The slides move as usual then.</li>
+<li>The effects with depth turn a photo into a 3D scene that follows the mouse or the movement of a phone. Add a depth map to the image, white is near and black is far: <code>&lt;img src=&quot;photo.jpg&quot; data-depth=&quot;photo-depth.jpg&quot;&gt;</code>. iPhones don&#39;t tell the movement without a permission, so the photo moves by itself there. With several columns, the photos only have depth while they change.</li>
+<li>Images from another site need the attribute <code>crossorigin</code> and the permission of that site. If an effect can&#39;t be used, it&#39;s replaced by <code>fade</code>.</li>
+<li>Users who prefer reduced motion don&#39;t see any effects.</li>
+</ul>
+<h3 id="several-columns">Several columns</h3>
+<p>Each slide changes on its own, one after another. With <code>grouping: true</code>, they are all replaced by new ones.</p>
+<pre dir="ltr"><code class="language-js">new Sliderm(&#39;#example&#39;, {
+  columns: 3,
+  grouping: true,
+  effect: &#39;flip&#39;,
+  _effect: { target: &#39;slide&#39;, stagger: 0.4 },
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td><code>&#39;slide&#39;</code> changes each slide on its own, <code>&#39;row&#39;</code> changes the whole row as one picture.</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td><code>0.4</code></td>
+<td>How much later the last slide starts than the first one, as a part of <code>duration</code>: <code>0</code> (all at once) to <code>0.9</code>.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="lightbox">Lightbox</h2>
+<p>Show the photos in full size. It&#39;s an extension with a script and a CSS file of its own.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermLightbox from &#39;sliderm/dist/js/sliderm-lightbox.js&#39;;
+import &#39;sliderm/dist/css/sliderm-lightbox.css&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  lightbox: true,
+  _lightbox: { trigger: &#39;button&#39; },
+  extensions: [SlidermLightbox],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>trigger</code></td>
+<td><code>&#39;image&#39;</code></td>
+<td>What opens the lightbox: <code>&#39;image&#39;</code> is a click anywhere on the photo, <code>&#39;button&#39;</code> is a button in its bottom right corner.</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td><code>true</code></td>
+<td>Displays the text of <code>data-caption</code>, or of the <code>&lt;figcaption&gt;</code> in the slide.</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>It uses the first image of each slide. Set a larger file with <code>&lt;img src=&quot;small.jpg&quot; data-full=&quot;large.jpg&quot;&gt;</code>, or link the image to it.</li>
+<li>If the photos are links to other pages, use <code>trigger: &#39;button&#39;</code>. With <code>&#39;image&#39;</code>, a click opens the lightbox instead of the link.</li>
+<li>It can be used with the arrow keys, the Escape key and swipes. The slider shows the same photo after it has been closed.</li>
+<li>It emits the events <code>lightbox.open</code> and <code>lightbox.close</code>. Translate its buttons with <code>_labels: { enlarge: &#39;Enlarge image {index}&#39;, close: &#39;Close&#39; }</code>.</li>
+</ul>
+<h2 id="methods">Methods</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slideTo(page)</code></td>
+<td>Slides to a page, starting from 1. <code>&#39;&gt;&#39;</code> is the next one and <code>&#39;&lt;&#39;</code> is the previous one. A page that doesn&#39;t exist is ignored.</td>
+</tr>
+<tr>
+<td><code>getPosition()</code></td>
+<td>Returns the number of the current page.</td>
+</tr>
+<tr>
+<td><code>on(event, handler)</code></td>
+<td>Adds an event listener.</td>
+</tr>
+<tr>
+<td><code>off(event, handler)</code></td>
+<td>Removes an event listener, or all of them if you leave out the handler.</td>
+</tr>
+<tr>
+<td><code>getOption(name)</code></td>
+<td>Returns an option, for example <code>&#39;columns&#39;</code> or <code>&#39;arrow.size&#39;</code>. <code>columns</code> is the number that fits the current screen.</td>
+</tr>
+<tr>
+<td><code>updateOption(name, value)</code></td>
+<td>Changes an option. The slides are rearranged if it&#39;s about their layout: <code>columns</code>, <code>grouping</code>, <code>loop</code>, <code>preview</code>, <code>preview.edge</code>, <code>breakpoint</code>, <code>breakpoint.columns</code>, <code>spacing</code> and <code>align</code>.</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>Removes everything Sliderm has added and puts the original HTML back. The methods do nothing afterwards.</td>
+</tr>
+</tbody></table>
+</div>
+<p>After a resize, the slider still displays the slide that was the first one before, as long as the user doesn&#39;t move it.</p>
+<h2 id="styles">Styles</h2>
+<p>Every slide has the same width, which depends only on <code>columns</code>. Sliderm sets <code>flex</code>, <code>min-width</code>, <code>max-width</code>, <code>box-sizing</code>, the horizontal <code>margin</code> and the <code>padding</code> of the slides, so style the elements inside of them instead, and use the option <code>spacing</code> for the space in between. Content that is wider than a slide doesn&#39;t stretch it: images, videos and iframes are scaled down, long words are wrapped, and for anything else, such as a wide table, put it in an element with <code>overflow-x: auto</code>. Touching such an element scrolls it, and doesn&#39;t move the slider.</p>
+<h2 id="events">Events</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slide.start</code></td>
+<td>The slider starts to slide.</td>
+</tr>
+<tr>
+<td><code>slide.end</code></td>
+<td>The slider has stopped. It&#39;s emitted only once if a movement is interrupted by the next one.</td>
+</tr>
+<tr>
+<td><code>breakpoint.changed</code></td>
+<td>The number of columns has changed.</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td>The slider is about to be destroyed.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>The arrows and the pagination are buttons with names, and the current page is marked with <code>aria-current</code>.</li>
+<li>Only the slides in the visible area are in the tab order and available to screen readers. The copies that fill the gaps of a loop are not.</li>
+<li>The slider is named by <code>_labels.carousel</code>. Set an <code>aria-label</code> on your <code>sliderm</code> element to give it a better name.</li>
+<li>The slides move without a transition, and not by themselves, if the user prefers reduced motion. Autoplay also waits while something in a slide has the focus.</li>
+<li>If something in a hidden slide gets the focus, or if it&#39;s the target of a link such as <code>#photo-5</code>, the slider moves there. From your own code, use <code>slideTo()</code> instead of <code>scrollIntoView()</code>.</li>
+<li>If the slide with the focus is moved away, the slide container gets the focus, so that the next Tab key continues in the visible slides.</li>
+</ul>
+<p>The copies are made with <code>cloneNode()</code>, which doesn&#39;t copy event listeners. If your slides need them, add one listener to the <code>sliderm</code> element. What users type into a form field of a copy isn&#39;t submitted, so use <code>loop: false</code> and <code>preview: false</code> for slides with form fields.</p>
+<h2 id="upgrading-from-1x">Upgrading from 1.x</h2>
+<p>Most projects only need to replace the files. These things have changed:</p>
+<ul>
+<li>Swiping left goes to the next slide, and swiping right to the previous one. It was the other way around.</li>
+<li>The arrows and the pagination dots are <code>&lt;button&gt;</code> elements instead of <code>&lt;div&gt;</code>. Their class names are the same, but check your CSS if it relies on the tag names. Use the <code>sliderm.css</code> of the same version.</li>
+<li><code>destory()</code> is now called <code>destroy()</code>, and the event <code>destory</code> is called <code>destroy</code>. The old names still work, but they are deprecated.</li>
+<li>Each slider has its own options and extensions. Pass them to every slider that needs them.</li>
+<li>The default breakpoints don&#39;t increase the number of <code>columns</code> anymore. For example, <code>columns: 2</code> became 3 columns on a 900-pixel screen.</li>
+<li><code>slide.end</code> is emitted when the slider has stopped, not when it starts.</li>
+<li><code>getPosition()</code> returns the new page right away while a loop starts over, so the number is never out of range.</li>
+<li><code>slideTo()</code> ignores a page that doesn&#39;t exist.</li>
+<li>A slider with fewer slides than <code>columns</code>, or with only one group, doesn&#39;t move.</li>
+<li>The copies of the slides have no <code>id</code> and <code>name</code> attributes.</li>
+<li>The position is set as a percentage in the <code>transform</code> style, instead of pixels.</li>
+<li>Wide content doesn&#39;t stretch a slide anymore. See <a href="#styles">Styles</a>.</li>
+<li>If an extension replaces the built-in module <code>transform</code>, it gets a CSS length such as <code>&#39;calc(-100% + 80px)&#39;</code> instead of a number. <code>sliderm.go(&#39;transform&#39;, -100)</code> still means pixels.</li>
+<li>If an extension replaces the built-in module <code>slide</code>, its third argument can be <code>&#39;stop&#39;</code> or <code>&#39;layout&#39;</code>: go there without a transition. A module written for 1.x doesn&#39;t know where the slides are anymore: with <code>preview</code> there is one more copy on each side, and there are no copies if there are fewer slides than <code>columns</code>. Let <code>sliderm.getPage()</code> calculate it: <code>sliderm.go(&#39;transform&#39;, page.axis(page.cell(position)))</code>.</li>
+<li>The modules for the arrangement of the slides, such as <code>clone</code>, are called again when the number of columns changes. Elements with the class name <code>sliderm__slide--clone</code> or <code>sliderm__slide--empty</code> are removed before that.</li>
+<li>Sliderm is written in TypeScript, and the package includes the types. The files in <code>src</code> are <code>.ts</code> files now, so import <code>sliderm</code> instead of <code>sliderm/src/...</code>.</li>
+<li><code>sliderm.js</code> is built for browsers that support ES modules. Internet Explorer is not supported.</li>
+</ul>
+
+  </main>
+</div>
+<footer><div class="wrap">
+  <p>Sliderm is released under the MIT license.</p>
+  <nav aria-label="Footer"><a href="../">Playground</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script>
+// Mark the section that is being read.
+const links = [...document.querySelectorAll('.toc a')];
+const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+const mark = () => {
+  const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
+  links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+};
+const menu = document.querySelector('.languages');
+document.addEventListener('click', ({ target }) => {
+  menu.open = menu.open && menu.contains(target);
+});
+document.addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>

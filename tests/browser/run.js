@@ -19,6 +19,9 @@ const files = [
   'tests/browser/index.html',
   'tests/browser/page.js',
   'dist/js/sliderm.js',
+  'dist/js/sliderm-effects.js',
+  'dist/js/sliderm-lightbox.js',
+  'dist/css/sliderm-lightbox.css',
   'dist/css/sliderm.css',
 ];
 const commands = [
@@ -84,6 +87,7 @@ const launch = () => {
       '--headless=new',
       '--no-first-run',
       '--touch-events=enabled',
+      '--enable-unsafe-swiftshader',
       '--window-size=1300,900',
       `--user-data-dir=${profile}`,
       ...(process.env.CHROME_FLAGS || '').split(' ').filter(Boolean),
@@ -96,4 +100,4 @@ const launch = () => {
 };
 
 server.listen(0, '127.0.0.1', launch);
-setTimeout(() => finish('There is no result after 60 seconds.', 1), 60000);
+setTimeout(() => finish('There is no result after 3 minutes.', 1), 180000);

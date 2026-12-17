@@ -29,16 +29,20 @@ const open = async (width, options, setup = {}) => {
     .join('');
   frame.style.cssText = `width: ${width}px; height: 300px; border: 0`;
   frame.srcdoc = `<!doctype html><html ${attr}>
-    <link rel="stylesheet" href="../../dist/css/sliderm.css"><style>body{margin:0}${css}</style>
+    <link rel="stylesheet" href="../../dist/css/sliderm.css">
+    <link rel="stylesheet" href="../../dist/css/sliderm-lightbox.css"><style>body{margin:0}${css}</style>
     <${tag}><div class="sliderm"><div class="sliderm__slider">
     <div class="sliderm__slides">${slides}</div></div></div></${tag}>
-    <script src="../../dist/js/sliderm.js"></script></html>`;
+    <script src="../../dist/js/sliderm.js"></script>
+    <script src="../../dist/js/sliderm-effects.js"></script>
+    <script src="../../dist/js/sliderm-lightbox.js"></script></html>`;
   document.body.append(frame);
   await new Promise((resolve) => {
     frame.onload = resolve;
   });
   const page = frame.contentWindow;
-  const slider = new page.Sliderm('.sliderm', { duration: 100, ...options });
+  const extensions = [page.SlidermEffects, page.SlidermLightbox];
+  const slider = new page.Sliderm('.sliderm', { duration: 100, extensions, ...options });
 
   /**
    * The slides that are completely visible, and whether the first one is at the very start.
@@ -269,6 +273,186 @@ const tests = {
     }
     await wait(500);
     check('Never blank', [blanks, slider.getPosition(), visible()], [0, 3, '34']);
+  },
+
+  Effects: async () => {
+    const picture = `data:image/svg+xml,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>',
+    )}`;
+    const photo = (i) => `<img src="${picture}" data-depth="${picture}"><p id="p${i}">${i}</p>`;
+    /* eslint-disable no-await-in-loop */
+    const { names } = window.SlidermEffects;
+    const needWebGL = names.slice(names.indexOf('ripple'));
+    const cases = [
+      ...names.map((name) => [name, true]),
+      ...['cube', 'star', 'shatter', 'burn', 'depth'].map((name) => [name, false]),
+    ];
+    for (let i = 0; i < cases.length; i += 1) {
+      const [effect, hasPhotos] = cases[i];
+      const content = hasPhotos ? photo : link;
+      const { page, slider, visible, close } = await open(400, { columns: 1, effect }, { content });
+      const log = [];
+      slider.on('slide.start', () => log.push('start'));
+      slider.on('slide.end', () => log.push('end'));
+      const stages = () => page.document.querySelectorAll('[inert]').length;
+      slider.slideTo('<');
+      const painted = page.document.querySelectorAll('[inert] canvas').length;
+      const state = [stages(), slider.getPosition(), log.join()];
+      slider.slideTo('>');
+      slider.slideTo('>');
+      await wait(250);
+      const title = `${effect} with ${hasPhotos ? 'photos' : 'text'}`;
+      check(`${title} starts`, state, [1, 6, 'start']);
+      check(`${title} ends`, [stages(), visible(), log.join()], [0, '2', 'start,start,start,end']);
+      check(`${title} uses WebGL`, painted, hasPhotos && needWebGL.includes(effect) ? 1 : 0);
+      slider.slideTo('>');
+      slider.destroy();
+      const left = page.document.querySelectorAll('[inert], canvas, [style]:not(a)').length;
+      check(`${title} leaves nothing`, left, 0);
+      close();
+    }
+    /* eslint-enable no-await-in-loop */
+  },
+
+  'Effects with round corners': async () => {
+    const picture = `data:image/svg+xml,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>',
+    )}`;
+    const content = () =>
+      `<img src="${picture}" style="display:block;width:100%;border-radius:10% / 20px">`;
+    const run = async (effect) => {
+      const { page, slider, close } = await open(400, { columns: 1, effect }, { content });
+      slider.slideTo('>');
+      const layer = page.document.querySelector('[inert]');
+      const radius = page.getComputedStyle(layer.querySelector(':scope > div')).borderRadius;
+      const canvas = layer.querySelector('canvas');
+      const { width } = page.document.querySelector('.sliderm__slide img').getBoundingClientRect();
+      check(`The stage of ${effect} is round`, radius, `${width / 10}px / 20px`);
+      check(
+        `The canvas of ${effect} is round`,
+        canvas ? page.getComputedStyle(canvas).clipPath.startsWith('path(') : null,
+        effect === 'zoom' ? null : true,
+      );
+      close();
+    };
+    await run('zoom');
+    await run('burn');
+    await run('depth');
+  },
+
+  'Effects with three columns': async () => {
+    const picture = `data:image/svg+xml,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>',
+    )}`;
+    const content = (i) => `<img src="${picture}"><p>${i}</p>`;
+    const places = (nodes) =>
+      Array.from(nodes).map((node) => {
+        const { left, top, width } = node.getBoundingClientRect();
+        return [left, top, width].map(Math.round).join();
+      });
+    const cases = ['fade', 'burn', 'depth'].flatMap((effect) => [
+      [effect, 'slide', ''],
+      [effect, 'slide', 'dir="rtl"'],
+      [effect, 'row', ''],
+    ]);
+    const run = async ([effect, target, attr]) => {
+      const options = { columns: 3, breakpoint: false, spacing: 20, grouping: true, effect };
+      const { page, slider, visible, close } = await open(
+        900,
+        { ...options, _effect: { target } },
+        { content, attr, css: 'img{display:block;width:100%}' },
+      );
+      const find = (selector) => page.document.querySelectorAll(selector);
+      const title = `${effect} for each ${target} ${attr}`;
+      const shown = places(find('.sliderm__slides img')).filter((place) => {
+        const left = Number.parseFloat(place);
+        return left >= 0 && left < 900;
+      });
+      slider.slideTo('>');
+      const copies = places(find('[inert] img'));
+      check(`${title} has its areas`, find('[inert] > div').length, target === 'row' ? 1 : 3);
+      check(`${title} uses WebGL`, find('[inert] canvas').length, effect === 'fade' ? 0 : 1);
+      check(
+        `${title} is where the slides are`,
+        [...new Set(copies)].sort((a, b) => a.localeCompare(b)),
+        shown.sort((a, b) => a.localeCompare(b)),
+      );
+      await wait(250);
+      check(`${title} ends`, [find('[inert]').length, visible()], [0, '456']);
+      close();
+    };
+    await cases.reduce((previous, item) => previous.then(() => run(item)), Promise.resolve());
+  },
+
+  Lightbox: async () => {
+    const picture = `data:image/svg+xml,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>',
+    )}`;
+    const content = (i) => `<img src="${picture}" alt="${i}">`;
+    const css = 'img{display:block;height:150px}';
+    const run = async ([trigger, columns, effect, attr]) => {
+      const options = { columns, breakpoint: false, spacing: 20, lightbox: true, effect };
+      const { page, slider, visible, close } = await open(
+        900,
+        { ...options, _lightbox: { trigger } },
+        { content, css, attr },
+      );
+      const { document: doc } = page;
+      const title = `Lightbox with ${trigger}, ${columns} columns, ${effect} ${attr}`;
+      await wait(200);
+      const images = () =>
+        Array.from(doc.querySelectorAll('.sliderm__slides img'))
+          .map((image) => image.getBoundingClientRect())
+          .filter(({ left, right }) => left >= 0 && right <= 900);
+      const at = (x, y) => doc.elementFromPoint(x, y).classList.contains('sliderm__zoom');
+      const { left, top, right, bottom } = images().pop();
+      check(`${title}, center`, at((left + right) / 2, (top + bottom) / 2), trigger === 'image');
+      check(`${title}, corner`, at(right - 30, bottom - 30), true);
+
+      // The last column is a cloned slide here.
+      slider.slideTo(6);
+      await wait(250);
+      const last = images().sort((a, b) => a.left - b.left)[attr ? 0 : columns - 1];
+      doc.elementFromPoint(last.right - 30, last.bottom - 30).click();
+      const dialog = doc.querySelector('dialog');
+      const alt = () => dialog.querySelector('img').alt;
+      check(`${title}, opened`, [dialog.open, alt()], [true, columns === 1 ? '6' : '2']);
+      check(`${title}, focus`, dialog.contains(doc.activeElement), true);
+      dialog.querySelector('.sliderm__lightbox-next').click();
+      dialog.querySelector('.sliderm__lightbox-next').click();
+      const photo = alt();
+      dialog.close();
+      await wait(50);
+      check(`${title}, same photo`, visible().includes(photo), true);
+      check(`${title}, focus is back`, doc.activeElement.className.includes('zoom'), true);
+      slider.destroy();
+      check(`${title}, destroyed`, doc.querySelectorAll('dialog, button, [style]').length, 0);
+      close();
+    };
+    const cases = [
+      ['image', 1, 'slide', ''],
+      ['button', 1, 'depth', ''],
+      ['image', 3, 'slide', ''],
+      ['button', 3, 'flip', ''],
+      ['button', 3, 'slide', 'dir="rtl"'],
+    ];
+    await cases.reduce((previous, item) => previous.then(() => run(item)), Promise.resolve());
+  },
+
+  'Colors of the pagination': async () => {
+    const run = async (options, expected) => {
+      const { page, close } = await open(900, { columns: 1, ...options });
+      const dots = Array.from(page.document.querySelectorAll('.sliderm__pagination'));
+      const colors = dots.slice(0, 2).map((dot) => page.getComputedStyle(dot).borderTopColor);
+      check(`Pagination ${JSON.stringify(options)}`, colors, expected);
+      close();
+    };
+    await run({}, ['rgb(0, 160, 160)', 'rgb(170, 170, 170)']);
+    await run({ _pagination: { color: 'red' } }, ['rgb(0, 160, 160)', 'rgb(255, 0, 0)']);
+    await run({ _pagination: { color: '#fff', activeColor: '#ffc857' } }, [
+      'rgb(255, 200, 87)',
+      'rgb(255, 255, 255)',
+    ]);
   },
 
   Destroying: async () => {

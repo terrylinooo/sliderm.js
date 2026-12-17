@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<!-- Made from README.md and readmes/ by scripts/site/build.js. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm belgeleri: seçenekler, efektler, metotlar ve olaylar</title>
+  <meta name="description" content="Sliderm kurulumu ve tüm seçenekleri, efektleri, metotları ve olayları.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/tr/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">İçeriğe geç</a>
+<div class="paper">
+  <header class="wrap bar">
+    <a class="home" href="../" dir="ltr" aria-label="Sliderm, ana sayfa">Slider<span class="on"><i></i>m</span></a>
+    <a href="../#playground">Deneme alanı</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="Dil: Türkçe">Türkçe</summary>
+      <nav aria-label="Dil"><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr" aria-current="true">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+</div>
+<div class="wrap manual">
+  <nav class="toc" aria-label="Bu sayfada">
+    <ul>
+      <li><a href="#başlarken">Başlarken</a></li>
+      <li><a href="#örnekler">Örnekler</a></li>
+      <li><a href="#seçenekler">Seçenekler</a></li>
+      <li><a href="#efektler">Efektler</a></li>
+      <li><a href="#lightbox">Lightbox</a></li>
+      <li><a href="#metotlar">Metotlar</a></li>
+      <li><a href="#stiller">Stiller</a></li>
+      <li><a href="#olaylar">Olaylar</a></li>
+      <li><a href="#erişilebilirlik">Erişilebilirlik</a></li>
+      <li><a href="#1x-sürümünden-yükseltme">1.x sürümünden yükseltme</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>Belgeler</h1>
+<p>Deneyerek öğrenmeyi mi tercih edersiniz? <a href="../">Deneme alanı</a> kodu sizin için yazar.</p>
+<h2 id="başlarken">Başlarken</h2>
+<p>Kurulum</p>
+<pre dir="ltr"><code>npm install sliderm
+</code></pre>
+<p>İçe aktarma</p>
+<pre dir="ltr"><code class="language-javascript">import Sliderm from &#39;sliderm&#39;;
+import &#39;sliderm/dist/css/sliderm.css&#39;;
+</code></pre>
+<p>Projeniz Sass derliyorsa CSS dosyası yerine <code>sliderm/src/assets/scss/index.scss</code> dosyasını içe aktarabilirsiniz.</p>
+<p>Dilerseniz <code>dist</code> dizinindeki dosyaları HTML belgenize ekleyebilirsiniz. Bu durumda <code>Sliderm</code> global değişken olarak kullanılabilir.</p>
+<pre dir="ltr"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./dist/css/sliderm.css&quot; /&gt;
+&lt;script src=&quot;./dist/js/sliderm.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<h2 id="örnekler">Örnekler</h2>
+<p>Bu HTML yapısı zorunludur.</p>
+<h4 id="html">HTML</h4>
+<pre dir="ltr"><code class="language-html">&lt;div class=&quot;sliderm your-class-name&quot;&gt;
+  &lt;div class=&quot;sliderm__slider&quot;&gt;
+    &lt;div class=&quot;sliderm__slides&quot;&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/1.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/2.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/3.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/4.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/5.jpg&quot; /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h4 id="javascript">JavaScript</h4>
+<pre dir="ltr"><code class="language-javascript">const sliderm = new Sliderm(&#39;.your-class-name&#39;, {
+  arrow: true,
+  pagination: true,
+  grouping: false,
+  loop: true,
+  preview: false,
+  columns: 4,
+  duration: 1000,
+  spacing: 10,
+  align: &#39;center&#39;,
+});
+
+sliderm.on(&#39;slide.start&#39;, () =&gt; {
+  console.log(&#39;Just starting to slide!&#39;);
+});
+
+sliderm.on(&#39;slide.end&#39;, () =&gt; {
+  console.log(&#39;The slider is stopped.&#39;);
+});
+</code></pre>
+<h2 id="seçenekler">Seçenekler</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Seçenek</th>
+<th>Varsayılan</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>arrow</code></td>
+<td><code>true</code></td>
+<td>Ok düğmelerini gösterir.</td>
+</tr>
+<tr>
+<td><code>pagination</code></td>
+<td><code>true</code></td>
+<td>Sayfalama noktalarını gösterir.</td>
+</tr>
+<tr>
+<td><code>spinner</code></td>
+<td><code>true</code></td>
+<td>Slider başlatılırken bir yükleme göstergesi görüntüler.</td>
+</tr>
+<tr>
+<td><code>grouping</code></td>
+<td><code>false</code></td>
+<td>Ne kadar kaydırılacağı: <code>false</code> her seferinde bir öğe, <code>true</code> ise satırın tamamı kadar kaydırır. Üç sütunda 1 2 3, bu değere göre 2 3 4 veya 4 5 6 olur.</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td><code>true</code></td>
+<td>Son öğeden sonra başa döner.</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td><code>false</code></td>
+<td>Önceki ve sonraki öğelerin kenarlarını gösterir.</td>
+</tr>
+<tr>
+<td><code>breakpoint</code></td>
+<td><code>true</code></td>
+<td>Dar ekranlarda sütun sayısını azaltır.</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td><code>true</code></td>
+<td>Dokunmatik cihazlarda parmakla kaydırmayı etkinleştirir.</td>
+</tr>
+<tr>
+<td><code>autoplay</code></td>
+<td><code>false</code></td>
+<td>Slaytları otomatik olarak kaydırır.</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>4</code></td>
+<td>Görünen öğe sayısı.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><code>1000</code></td>
+<td>Geçişin milisaniye cinsinden süresi.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td><code>10</code></td>
+<td>Öğeler arasındaki piksel cinsinden boşluk.</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td><code>&#39;center&#39;</code></td>
+<td>Öğelerin dikey hizası: <code>&#39;top&#39;</code>, <code>&#39;center&#39;</code> veya <code>&#39;bottom&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td>Slaytların nasıl değişeceği. <code>&#39;slide&#39;</code> slaytları kaydırır; diğerleri için <a href="#efektler">Efektler</a> bölümüne bakın.</td>
+</tr>
+<tr>
+<td><code>lightbox</code></td>
+<td><code>false</code></td>
+<td>Fotoğrafları tam boyutta gösterir, <a href="#lightbox">Lightbox</a> bölümüne bakın.</td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>[]</code></td>
+<td>Kendi modülleriniz ve bileşenleriniz. Her biri adlandırılmış bir fonksiyondur.</td>
+</tr>
+</tbody></table>
+</div>
+<p>CSS seçicisi yerine bir DOM öğesi de verebilirsiniz: <code>new Sliderm(element, options)</code>.</p>
+<p>Bir özelliğin ayrıntıları, aynı adı taşıyan ve <code>_</code> ön ekiyle başlayan seçenekle belirlenir. Yazmadığınız alanlar varsayılan değerlerini korur.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Seçenek</th>
+<th>Varsayılan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_arrow</code></td>
+<td><code>{ color: &#39;#ffffff&#39;, bgColor: &#39;#000000&#39;, opacity: 0.5, size: 16, shape: &#39;circle&#39;, bold: 2 }</code></td>
+</tr>
+<tr>
+<td><code>_pagination</code></td>
+<td><code>{ color: &#39;#aaaaaa&#39;, activeColor: &#39;#00a0a0&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_preview</code></td>
+<td><code>{ edge: 40 }</code></td>
+</tr>
+<tr>
+<td><code>_spinner</code></td>
+<td><code>{ color: &#39;#1cbbb4&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_breakpoint</code></td>
+<td><code>{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }</code></td>
+</tr>
+<tr>
+<td><code>_touch</code></td>
+<td><code>{ threshold: 10, duration: 300 }</code></td>
+</tr>
+<tr>
+<td><code>_autoplay</code></td>
+<td><code>{ direction: &#39;right&#39;, duration: 5000 }</code></td>
+</tr>
+<tr>
+<td><code>_effect</code></td>
+<td><code>{ target: &#39;slide&#39;, stagger: 0.4 }</code></td>
+</tr>
+<tr>
+<td><code>_lightbox</code></td>
+<td><code>{ trigger: &#39;image&#39;, caption: true }</code></td>
+</tr>
+<tr>
+<td><code>_labels</code></td>
+<td><code>{ carousel: &#39;Carousel&#39;, slide: &#39;Slide {index} of {total}&#39;, previous: &#39;Previous slide&#39;, next: &#39;Next slide&#39;, pagination: &#39;Pagination&#39;, page: &#39;Go to page {index}&#39; }</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><code>_arrow</code>: <code>size</code> 13 ile 28 arasındadır; <code>shape</code> <code>&#39;circle&#39;</code>, <code>&#39;square&#39;</code> veya <code>&#39;none&#39;</code>; <code>bold</code> ise 1, 2 veya 3 olabilir.</li>
+<li><code>_pagination</code>: noktaların ve geçerli sayfaya ait noktanın kenarlık renkleri. Her CSS rengi kullanılabilir.</li>
+<li><code>_breakpoint</code>: anahtarlar sütun sayıları, değerler ise piksel cinsinden ekran genişlikleridir; sütun sayısı, ekran bu genişliğin altındayken geçerli olur. Kırılma noktaları <code>columns</code> değerini yalnızca azaltır. <code>columns</code> alanını belirlerseniz varsayılan kırılma noktalarının tümünün yerine geçer.</li>
+<li><code>_touch</code>: <code>threshold</code> parmakla kaydırmanın piksel cinsinden en kısa mesafesi, <code>duration</code> ise milisaniye cinsinden en uzun süresidir. Daha kısa bir hareket dokunma sayılır ve bağlantıyı açar. Tarayıcılar da 10 ile 15 piksel arasını dokunma olarak değerlendirir; bu nedenle çok daha düşük bir eşik, bağlantılara dokunmayı zorlaştırır.</li>
+<li><code>_labels</code>: ekran okuyucular için metinler. Siteniz İngilizce değilse bunları çevirin.</li>
+</ul>
+<h2 id="efektler">Efektler</h2>
+<p>Slaytları, varsayılan davranış olan kaydırma (<code>effect: &#39;slide&#39;</code>) yerine 118 efektten biriyle değiştirin. Efektler ayrı bir dosyadadır, böylece kullanmayanların bunları yüklemesi gerekmez.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermEffects from &#39;sliderm/dist/js/sliderm-effects.js&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  columns: 1,
+  effect: &#39;cube&#39;,
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Grup</th>
+<th>Efektler</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3D nesneler</td>
+<td><code>cube</code>, <code>cube-up</code>, <code>cube-inside</code>, <code>flip</code>, <code>flip-up</code>, <code>flip-diagonal</code>, <code>book</code>, <code>calendar</code>, <code>fold</code>, <code>fold-up</code>, <code>blinds</code>, <code>blinds-vertical</code>, <code>mosaic</code>, <code>mosaic-random</code>, <code>mosaic-center</code></td>
+</tr>
+<tr>
+<td>Hareketler</td>
+<td><code>fade</code>, <code>fade-black</code>, <code>fade-white</code>, <code>blur</code>, <code>zoom</code>, <code>zoom-out</code>, <code>push</code>, <code>push-up</code>, <code>parallax</code>, <code>cover</code>, <code>cover-up</code>, <code>uncover</code>, <code>uncover-up</code>, <code>squeeze</code>, <code>spin</code>, <code>newspaper</code>, <code>swing</code>, <code>fall</code>, <code>rise</code>, <code>hinge</code>, <code>carousel</code>, <code>coverflow</code>, <code>shuffle</code>, <code>toss</code>, <code>drop</code>, <code>depart</code>, <code>wheel</code></td>
+</tr>
+<tr>
+<td>Parçalar</td>
+<td><code>shatter</code>, <code>explode</code>, <code>assemble</code>, <code>vortex</code>, <code>crumble</code>, <code>bricks</code>, <code>shred</code>, <code>dominoes</code>, <code>tiles-shrink</code>, <code>tiles-spiral</code>, <code>tiles-snake</code>, <code>checker</code>, <code>diamonds</code>, <code>bubbles</code>, <code>comb</code>, <code>comb-wide</code>, <code>curtain</code>, <code>stairs</code>, <code>strips</code>, <code>louver</code>, <code>quarters</code>, <code>split</code>, <code>split-up</code>, <code>doors</code>, <code>doors-close</code>, <code>hatch</code></td>
+</tr>
+<tr>
+<td>Şekiller</td>
+<td><code>iris</code>, <code>iris-close</code>, <code>star</code>, <code>heart</code>, <code>diamond</code>, <code>hexagon</code>, <code>triangle</code>, <code>flower</code>, <code>gear</code>, <code>corner</code>, <code>eye</code>, <code>barn</code>, <code>wipe</code>, <code>wipe-diagonal</code>, <code>wipe-soft</code>, <code>zigzag</code>, <code>waves</code>, <code>clock</code>, <code>propeller</code>, <code>fan</code>, <code>dots</code>, <code>stripes</code></td>
+</tr>
+<tr>
+<td>Shader efektleri (WebGL)</td>
+<td><code>ripple</code>, <code>burn</code>, <code>liquid</code>, <code>pixelate</code>, <code>glitch</code>, <code>swirl</code>, <code>dust</code>, <code>kaleidoscope</code>, <code>honeycomb</code>, <code>halftone</code>, <code>ink</code>, <code>smoke</code>, <code>melt</code>, <code>wind</code>, <code>channel</code>, <code>beam</code>, <code>hyperspace</code>, <code>glass</code>, <code>neon</code>, <code>frost</code>, <code>globe</code>, <code>curl</code></td>
+</tr>
+<tr>
+<td>3D fotoğraflar (WebGL)</td>
+<td><code>depth</code>, <code>depth-orbit</code>, <code>depth-scan</code>, <code>depth-fog</code>, <code>depth-theater</code>, <code>depth-focus</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>WebGL kullanan efektler için her slaytta bir görsel bulunmalıdır. Diğerleri her türlü içerikle çalışır.</li>
+<li>Efektler <code>preview</code> ile birlikte çalışmaz. Bu durumda slaytlar her zamanki gibi kayar.</li>
+<li>Derinlik efektleri, fotoğrafı fareyi veya telefonun hareketini izleyen bir 3D sahneye dönüştürür. Görsele bir derinlik haritası ekleyin; beyaz yakın, siyah uzaktır: <code>&lt;img src=&quot;photo.jpg&quot; data-depth=&quot;photo-depth.jpg&quot;&gt;</code>. iPhone&#39;lar izin olmadan hareket bilgisini vermez, bu yüzden fotoğraf orada kendiliğinden hareket eder. Birden fazla sütun varken fotoğraflar yalnızca değişirken derinlik kazanır.</li>
+<li>Başka bir siteden gelen görseller için <code>crossorigin</code> özniteliği ve o sitenin izni gerekir. Bir efekt kullanılamıyorsa yerine <code>fade</code> kullanılır.</li>
+<li>Azaltılmış hareketi tercih eden kullanıcılar hiçbir efekt görmez.</li>
+</ul>
+<h3 id="birden-fazla-sütun">Birden fazla sütun</h3>
+<p>Her slayt birbiri ardına, kendi başına değişir. <code>grouping: true</code> ile hepsinin yerine yenileri gelir.</p>
+<pre dir="ltr"><code class="language-js">new Sliderm(&#39;#example&#39;, {
+  columns: 3,
+  grouping: true,
+  effect: &#39;flip&#39;,
+  _effect: { target: &#39;slide&#39;, stagger: 0.4 },
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Varsayılan</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td><code>&#39;slide&#39;</code> her slaytı kendi başına, <code>&#39;row&#39;</code> ise tüm satırı tek bir resim gibi değiştirir.</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td><code>0.4</code></td>
+<td>Son slaytın ilkinden ne kadar sonra başlayacağı, <code>duration</code> değerinin bir oranı olarak: <code>0</code> (hepsi aynı anda) ile <code>0.9</code> arası.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="lightbox">Lightbox</h2>
+<p>Fotoğrafları tam boyutta gösterin. Lightbox, kendi betiği ve CSS dosyası olan bir eklentidir.</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermLightbox from &#39;sliderm/dist/js/sliderm-lightbox.js&#39;;
+import &#39;sliderm/dist/css/sliderm-lightbox.css&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  lightbox: true,
+  _lightbox: { trigger: &#39;button&#39; },
+  extensions: [SlidermLightbox],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Varsayılan</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>trigger</code></td>
+<td><code>&#39;image&#39;</code></td>
+<td>Lightbox&#39;ı neyin açacağı: <code>&#39;image&#39;</code> fotoğrafın herhangi bir yerine tıklama, <code>&#39;button&#39;</code> ise fotoğrafın sağ alt köşesindeki düğmedir.</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td><code>true</code></td>
+<td><code>data-caption</code> metnini veya slayttaki <code>&lt;figcaption&gt;</code> metnini gösterir.</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Her slaytın ilk görselini kullanır. Daha büyük bir dosyayı <code>&lt;img src=&quot;small.jpg&quot; data-full=&quot;large.jpg&quot;&gt;</code> ile belirtin veya görsele o dosyanın bağlantısını verin.</li>
+<li>Fotoğraflar başka sayfalara bağlantı veriyorsa <code>trigger: &#39;button&#39;</code> kullanın. <code>&#39;image&#39;</code> ile tıklama, bağlantı yerine Lightbox&#39;ı açar.</li>
+<li>Ok tuşları, Escape tuşu ve parmakla kaydırma ile kullanılabilir. Kapatıldıktan sonra slider aynı fotoğrafı gösterir.</li>
+<li><code>lightbox.open</code> ve <code>lightbox.close</code> olaylarını tetikler. Düğmelerini <code>_labels: { enlarge: &#39;Enlarge image {index}&#39;, close: &#39;Close&#39; }</code> ile çevirin.</li>
+</ul>
+<h2 id="metotlar">Metotlar</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Metot</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slideTo(page)</code></td>
+<td>Belirtilen sayfaya gider; sayfalar 1&#39;den başlar. <code>&#39;&gt;&#39;</code> sonraki, <code>&#39;&lt;&#39;</code> önceki sayfadır. Var olmayan bir sayfa yok sayılır.</td>
+</tr>
+<tr>
+<td><code>getPosition()</code></td>
+<td>Geçerli sayfanın numarasını döndürür.</td>
+</tr>
+<tr>
+<td><code>on(event, handler)</code></td>
+<td>Bir olay dinleyicisi ekler.</td>
+</tr>
+<tr>
+<td><code>off(event, handler)</code></td>
+<td>Bir olay dinleyicisini, işleyiciyi yazmazsanız tüm dinleyicileri kaldırır.</td>
+</tr>
+<tr>
+<td><code>getOption(name)</code></td>
+<td>Bir seçeneği döndürür, örneğin <code>&#39;columns&#39;</code> veya <code>&#39;arrow.size&#39;</code>. <code>columns</code>, geçerli ekrana uyan sayıdır.</td>
+</tr>
+<tr>
+<td><code>updateOption(name, value)</code></td>
+<td>Bir seçeneği değiştirir. Seçenek slaytların düzeniyle ilgiliyse slaytlar yeniden düzenlenir: <code>columns</code>, <code>grouping</code>, <code>loop</code>, <code>preview</code>, <code>preview.edge</code>, <code>breakpoint</code>, <code>breakpoint.columns</code>, <code>spacing</code> ve <code>align</code>.</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>Sliderm&#39;in eklediği her şeyi kaldırır ve özgün HTML&#39;i geri koyar. Sonrasında metotlar hiçbir şey yapmaz.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Yeniden boyutlandırmadan sonra, kullanıcı slider&#39;ı hareket ettirmediği sürece, önceden ilk sırada olan slayt gösterilmeye devam eder.</p>
+<h2 id="stiller">Stiller</h2>
+<p>Tüm slaytlar aynı genişliktedir ve bu genişlik yalnızca <code>columns</code> değerine bağlıdır. Sliderm, slaytların <code>flex</code>, <code>min-width</code>, <code>max-width</code>, <code>box-sizing</code>, yatay <code>margin</code> ve <code>padding</code> değerlerini belirler; bu nedenle slaytların yerine içlerindeki öğelere stil verin, aradaki boşluk için de <code>spacing</code> seçeneğini kullanın. Slayttan geniş içerik slaytı genişletmez: görseller, videolar ve iframe&#39;ler küçültülür, uzun sözcükler alt satıra bölünür; geniş bir tablo gibi diğer içerikleri ise <code>overflow-x: auto</code> kullanan bir öğenin içine koyun. Böyle bir öğeyi dokunarak kaydırmak öğenin kendisini kaydırır, slider&#39;ı hareket ettirmez.</p>
+<h2 id="olaylar">Olaylar</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Olay</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slide.start</code></td>
+<td>Slider kaymaya başlar.</td>
+</tr>
+<tr>
+<td><code>slide.end</code></td>
+<td>Slider durmuştur. Bir hareket bir sonrakiyle kesilirse yalnızca bir kez tetiklenir.</td>
+</tr>
+<tr>
+<td><code>breakpoint.changed</code></td>
+<td>Sütun sayısı değişmiştir.</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td>Slider yok edilmek üzeredir.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="erişilebilirlik">Erişilebilirlik</h2>
+<ul>
+<li>Oklar ve sayfalama, adları olan düğmelerdir; geçerli sayfa <code>aria-current</code> ile işaretlenir.</li>
+<li>Yalnızca görünür alandaki slaytlar sekme sırasında yer alır ve ekran okuyucular tarafından erişilebilir. Döngüdeki boşlukları dolduran kopyalar bunun dışındadır.</li>
+<li>Slider adını <code>_labels.carousel</code> değerinden alır. Daha iyi bir ad vermek için <code>sliderm</code> öğenize bir <code>aria-label</code> ekleyin.</li>
+<li>Kullanıcı azaltılmış hareketi tercih ediyorsa slaytlar geçişsiz değişir ve kendiliğinden ilerlemez. Otomatik oynatma, slayttaki bir şey odaktayken de bekler.</li>
+<li>Gizli bir slayttaki bir şey odaklanırsa veya <code>#photo-5</code> gibi bir bağlantının hedefiyse slider oraya gider. Kendi kodunuzda <code>scrollIntoView()</code> yerine <code>slideTo()</code> kullanın.</li>
+<li>Odaktaki slayt görünür alandan çıkarsa odak slayt kapsayıcısına geçer; böylece bir sonraki Tab tuşu görünen slaytlardan devam eder.</li>
+</ul>
+<p>Kopyalar, olay dinleyicilerini kopyalamayan <code>cloneNode()</code> ile oluşturulur. Slaytlarınız bunlara ihtiyaç duyuyorsa <code>sliderm</code> öğesine tek bir dinleyici ekleyin. Kullanıcıların bir kopyadaki form alanına yazdıkları gönderilmez; bu nedenle form alanı içeren slaytlarda <code>loop: false</code> ve <code>preview: false</code> kullanın.</p>
+<h2 id="1x-sürümünden-yükseltme">1.x sürümünden yükseltme</h2>
+<p>Çoğu projede yalnızca dosyaları değiştirmek yeterlidir. Değişenler şunlardır:</p>
+<ul>
+<li>Sola kaydırmak sonraki slayta, sağa kaydırmak önceki slayta götürür. Eskiden tam tersiydi.</li>
+<li>Oklar ve sayfalama noktaları artık <code>&lt;div&gt;</code> yerine <code>&lt;button&gt;</code> öğeleridir. Sınıf adları aynıdır, ancak CSS&#39;iniz etiket adlarına dayanıyorsa kontrol edin. Aynı sürümün <code>sliderm.css</code> dosyasını kullanın.</li>
+<li><code>destory()</code> metodunun adı artık <code>destroy()</code>, <code>destory</code> olayının adı da <code>destroy</code> oldu. Eski adlar hâlâ çalışır, ancak artık önerilmez.</li>
+<li>Her slider&#39;ın kendi seçenekleri ve eklentileri vardır. Bunları, ihtiyaç duyan her slider&#39;a ayrı ayrı verin.</li>
+<li>Varsayılan kırılma noktaları artık <code>columns</code> değerini artırmaz. Örneğin <code>columns: 2</code>, 900 piksellik bir ekranda 3 sütuna dönüşüyordu.</li>
+<li><code>slide.end</code>, slider başladığında değil, durduğunda tetiklenir.</li>
+<li><code>getPosition()</code>, döngü başa dönerken yeni sayfayı hemen döndürür; böylece numara hiçbir zaman aralık dışına çıkmaz.</li>
+<li><code>slideTo()</code> var olmayan bir sayfayı yok sayar.</li>
+<li>Slayt sayısı <code>columns</code> değerinden az olan veya tek grubu bulunan bir slider hareket etmez.</li>
+<li>Slaytların kopyalarında <code>id</code> ve <code>name</code> öznitelikleri bulunmaz.</li>
+<li>Konum, <code>transform</code> stilinde piksel yerine yüzde olarak belirlenir.</li>
+<li>Geniş içerik artık slaytı genişletmez. <a href="#stiller">Stiller</a> bölümüne bakın.</li>
+<li>Bir eklenti yerleşik <code>transform</code> modülünün yerine geçiyorsa sayı yerine <code>&#39;calc(-100% + 80px)&#39;</code> gibi bir CSS uzunluğu alır. <code>sliderm.go(&#39;transform&#39;, -100)</code> hâlâ piksel anlamına gelir.</li>
+<li>Bir eklenti yerleşik <code>slide</code> modülünün yerine geçiyorsa üçüncü argümanı <code>&#39;stop&#39;</code> veya <code>&#39;layout&#39;</code> olabilir: oraya geçiş olmadan gidilir. 1.x için yazılmış bir modül artık slaytların nerede olduğunu bilmez: <code>preview</code> ile her iki yanda birer kopya daha bulunur, slayt sayısı <code>columns</code> değerinden azsa hiç kopya olmaz. Hesaplamayı <code>sliderm.getPage()</code> metoduna bırakın: <code>sliderm.go(&#39;transform&#39;, page.axis(page.cell(position)))</code>.</li>
+<li><code>clone</code> gibi slaytların düzenini belirleyen modüller, sütun sayısı değiştiğinde yeniden çağrılır. Sınıf adı <code>sliderm__slide--clone</code> veya <code>sliderm__slide--empty</code> olan öğeler bundan önce kaldırılır.</li>
+<li>Sliderm, TypeScript ile yazılmıştır ve paket tipleri içerir. <code>src</code> içindeki dosyalar artık <code>.ts</code> dosyalarıdır; bu nedenle <code>sliderm/src/...</code> yerine <code>sliderm</code> paketini içe aktarın.</li>
+<li><code>sliderm.js</code>, ES modüllerini destekleyen tarayıcılar için derlenmiştir. Internet Explorer desteklenmez.</li>
+</ul>
+
+  </main>
+</div>
+<footer><div class="wrap">
+  <p>Sliderm, MIT lisansı ile yayımlanmıştır.</p>
+  <nav aria-label="Alt bilgi"><a href="../">Deneme alanı</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script>
+// Mark the section that is being read.
+const links = [...document.querySelectorAll('.toc a')];
+const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+const mark = () => {
+  const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
+  links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+};
+const menu = document.querySelector('.languages');
+document.addEventListener('click', ({ target }) => {
+  menu.open = menu.open && menu.contains(target);
+});
+document.addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>

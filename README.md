@@ -2,6 +2,7 @@
 
 ![Test](https://github.com/terrylinooo/sliderm.js/actions/workflows/testing.yml/badge.svg) [![codecov](https://codecov.io/gh/terrylinooo/sliderm.js/branch/master/graph/badge.svg?token=poJlzJqTlq)](https://codecov.io/gh/terrylinooo/sliderm.js) [![DeepScan grade](https://deepscan.io/api/teams/19398/projects/22800/branches/678024/badge/grade.svg)](https://deepscan.io/dashboard#view=project&tid=19398&pid=22800&bid=678024)
 
+English | [繁體中文](readmes/README.zh-tw.md) | [简体中文](readmes/README.zh-cn.md) | [日本語](readmes/README.ja.md) | [한국어](readmes/README.ko.md) | [Français](readmes/README.fr.md) | [Deutsch](readmes/README.de.md) | [Español](readmes/README.es.md) | [Português](readmes/README.pt.md) | [Italiano](readmes/README.it.md) | [Русский](readmes/README.ru.md) | [Türkçe](readmes/README.tr.md) | [العربية](readmes/README.ar.md) | [Tiếng Việt](readmes/README.vi.md) | [Bahasa Indonesia](readmes/README.id.md)
 
 Sliderm is a slider & carousel JavaScript library. `sliderm.js` is about 25 KB (8 KB gzipped), lightweight but feature-rich.
 
@@ -11,7 +12,7 @@ Sliderm is a slider & carousel JavaScript library. `sliderm.js` is about 25 KB (
 
 ## Demo
 
-Try it yourself on [JSFiddle](https://jsfiddle.net/terrylinooo/neqvwbru/).
+Try the effects and all options in the [playground](https://terrylinooo.github.io/sliderm.js/), which writes the code for you. There is also a demo on [JSFiddle](https://jsfiddle.net/terrylinooo/neqvwbru/).
 
 ## Features
 
@@ -53,7 +54,7 @@ Or include the files of the `dist` directory in your HTML document. `Sliderm` is
 
 ## Examples
 
-The HTML makeup is required for intializing sliderm.
+This HTML structure is required.
 
 #### HTML
 
@@ -102,7 +103,7 @@ sliderm.on('slide.end', () => {
 | `arrow` | `true` | Displays the arrow buttons. |
 | `pagination` | `true` | Displays the pagination dots. |
 | `spinner` | `true` | Displays a spinner while the slider is initializing. |
-| `grouping` | `false` | Slides a whole group of columns at once, instead of a single item. |
+| `grouping` | `false` | How far to slide: `false` is one item at a time, `true` is the whole row. With three columns, 1 2 3 becomes 2 3 4 or 4 5 6. |
 | `loop` | `true` | Starts over after the last item. |
 | `preview` | `false` | Shows the edges of the previous and next items. |
 | `breakpoint` | `true` | Reduces the number of columns on narrow screens. |
@@ -112,6 +113,8 @@ sliderm.on('slide.end', () => {
 | `duration` | `1000` | The duration of the transition, in milliseconds. |
 | `spacing` | `10` | The space between the items, in pixels. |
 | `align` | `'center'` | The vertical alignment of the items: `'top'`, `'center'` or `'bottom'`. |
+| `effect` | `'slide'` | How to change the slides. `'slide'` moves them, see [Effects](#effects) for the others. |
+| `lightbox` | `false` | Shows the photos in full size, see [Lightbox](#lightbox). |
 | `extensions` | `[]` | Your own modules and components. Each one is a named function. |
 
 Instead of a CSS selector, you can also pass a DOM element: `new Sliderm(element, options)`.
@@ -121,17 +124,96 @@ The details of a feature are set by an option of the same name with the prefix `
 | Option | Default |
 |---|---|
 | `_arrow` | `{ color: '#ffffff', bgColor: '#000000', opacity: 0.5, size: 16, shape: 'circle', bold: 2 }` |
+| `_pagination` | `{ color: '#aaaaaa', activeColor: '#00a0a0' }` |
 | `_preview` | `{ edge: 40 }` |
 | `_spinner` | `{ color: '#1cbbb4' }` |
 | `_breakpoint` | `{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }` |
 | `_touch` | `{ threshold: 10, duration: 300 }` |
 | `_autoplay` | `{ direction: 'right', duration: 5000 }` |
+| `_effect` | `{ target: 'slide', stagger: 0.4 }` |
+| `_lightbox` | `{ trigger: 'image', caption: true }` |
 | `_labels` | `{ carousel: 'Carousel', slide: 'Slide {index} of {total}', previous: 'Previous slide', next: 'Next slide', pagination: 'Pagination', page: 'Go to page {index}' }` |
 
 - `_arrow`: `size` is between 13 and 28, `shape` is `'circle'`, `'square'` or `'none'`, and `bold` is 1, 2 or 3.
+- `_pagination`: the border colors of the dots, and of the dot of the current page. Any CSS color works.
 - `_breakpoint`: the keys are the numbers of columns, and the values are the screen widths in pixels below which they apply. They only reduce the number of `columns`. If you set the `columns` field, it replaces all of the default breakpoints.
 - `_touch`: `threshold` is the minimum distance of a swipe in pixels, and `duration` is its maximum duration in milliseconds. A shorter movement is a tap, so it opens a link. Browsers treat 10 to 15 pixels as a tap themselves, so a much lower threshold makes links harder to tap.
 - `_labels`: the texts for screen readers. Translate them if your site is not in English.
+
+## Effects
+
+Change the slides with one of 118 effects instead of moving them, which is the default (`effect: 'slide'`). The effects are in a file of their own, so nobody else has to load them.
+
+```js
+import Sliderm from 'sliderm';
+import SlidermEffects from 'sliderm/dist/js/sliderm-effects.js';
+
+new Sliderm('#example', {
+  columns: 1,
+  effect: 'cube',
+  extensions: [SlidermEffects],
+});
+```
+
+| Group | Effects |
+|---|---|
+| 3D objects | `cube`, `cube-up`, `cube-inside`, `flip`, `flip-up`, `flip-diagonal`, `book`, `calendar`, `fold`, `fold-up`, `blinds`, `blinds-vertical`, `mosaic`, `mosaic-random`, `mosaic-center` |
+| Movements | `fade`, `fade-black`, `fade-white`, `blur`, `zoom`, `zoom-out`, `push`, `push-up`, `parallax`, `cover`, `cover-up`, `uncover`, `uncover-up`, `squeeze`, `spin`, `newspaper`, `swing`, `fall`, `rise`, `hinge`, `carousel`, `coverflow`, `shuffle`, `toss`, `drop`, `depart`, `wheel` |
+| Pieces | `shatter`, `explode`, `assemble`, `vortex`, `crumble`, `bricks`, `shred`, `dominoes`, `tiles-shrink`, `tiles-spiral`, `tiles-snake`, `checker`, `diamonds`, `bubbles`, `comb`, `comb-wide`, `curtain`, `stairs`, `strips`, `louver`, `quarters`, `split`, `split-up`, `doors`, `doors-close`, `hatch` |
+| Shapes | `iris`, `iris-close`, `star`, `heart`, `diamond`, `hexagon`, `triangle`, `flower`, `gear`, `corner`, `eye`, `barn`, `wipe`, `wipe-diagonal`, `wipe-soft`, `zigzag`, `waves`, `clock`, `propeller`, `fan`, `dots`, `stripes` |
+| Shader effects (WebGL) | `ripple`, `burn`, `liquid`, `pixelate`, `glitch`, `swirl`, `dust`, `kaleidoscope`, `honeycomb`, `halftone`, `ink`, `smoke`, `melt`, `wind`, `channel`, `beam`, `hyperspace`, `glass`, `neon`, `frost`, `globe`, `curl` |
+| 3D photos (WebGL) | `depth`, `depth-orbit`, `depth-scan`, `depth-fog`, `depth-theater`, `depth-focus` |
+
+- The effects with WebGL need an image in each slide. The others work with any content.
+- The effects don't work together with `preview`. The slides move as usual then.
+- The effects with depth turn a photo into a 3D scene that follows the mouse or the movement of a phone. Add a depth map to the image, white is near and black is far: `<img src="photo.jpg" data-depth="photo-depth.jpg">`. iPhones don't tell the movement without a permission, so the photo moves by itself there. With several columns, the photos only have depth while they change.
+- Images from another site need the attribute `crossorigin` and the permission of that site. If an effect can't be used, it's replaced by `fade`.
+- Users who prefer reduced motion don't see any effects.
+
+### Several columns
+
+Each slide changes on its own, one after another. With `grouping: true`, they are all replaced by new ones.
+
+```js
+new Sliderm('#example', {
+  columns: 3,
+  grouping: true,
+  effect: 'flip',
+  _effect: { target: 'slide', stagger: 0.4 },
+  extensions: [SlidermEffects],
+});
+```
+
+| Field | Default | Description |
+|---|---|---|
+| `target` | `'slide'` | `'slide'` changes each slide on its own, `'row'` changes the whole row as one picture. |
+| `stagger` | `0.4` | How much later the last slide starts than the first one, as a part of `duration`: `0` (all at once) to `0.9`. |
+
+## Lightbox
+
+Show the photos in full size. It's an extension with a script and a CSS file of its own.
+
+```js
+import Sliderm from 'sliderm';
+import SlidermLightbox from 'sliderm/dist/js/sliderm-lightbox.js';
+import 'sliderm/dist/css/sliderm-lightbox.css';
+
+new Sliderm('#example', {
+  lightbox: true,
+  _lightbox: { trigger: 'button' },
+  extensions: [SlidermLightbox],
+});
+```
+
+| Field | Default | Description |
+|---|---|---|
+| `trigger` | `'image'` | What opens the lightbox: `'image'` is a click anywhere on the photo, `'button'` is a button in its bottom right corner. |
+| `caption` | `true` | Displays the text of `data-caption`, or of the `<figcaption>` in the slide. |
+
+- It uses the first image of each slide. Set a larger file with `<img src="small.jpg" data-full="large.jpg">`, or link the image to it.
+- If the photos are links to other pages, use `trigger: 'button'`. With `'image'`, a click opens the lightbox instead of the link.
+- It can be used with the arrow keys, the Escape key and swipes. The slider shows the same photo after it has been closed.
+- It emits the events `lightbox.open` and `lightbox.close`. Translate its buttons with `_labels: { enlarge: 'Enlarge image {index}', close: 'Close' }`.
 
 ## Methods
 

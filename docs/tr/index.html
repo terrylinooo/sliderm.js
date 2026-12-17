@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm: 118 efektli JavaScript slider ve carousel kütüphanesi</title>
+  <meta name="description" content="Bağımlılığı olmayan slider ve carousel kütüphanesi. 118 efekti ve tüm seçenekleri tarayıcıda deneyin, ardından kodu kopyalayın.">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/tr/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sliderm: JavaScript slider ve carousel kütüphanesi">
+  <meta property="og:description" content="118 efekti ve tüm seçenekleri tarayıcıda deneyin, ardından kodu kopyalayın.">
+  <meta property="og:url" content="https://terrylinooo.github.io/sliderm.js/tr/">
+  <meta property="og:image" content="https://terrylinooo.github.io/sliderm.js/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101917">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../lib/sliderm.css">
+  <link rel="stylesheet" href="../lib/sliderm-lightbox.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Sliderm","description":"A slider and carousel JavaScript library without dependencies.","codeRepository":"https://github.com/terrylinooo/sliderm.js","url":"https://terrylinooo.github.io/sliderm.js/tr/","inLanguage":"tr","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}
+  </script>
+</head>
+<body>
+<a class="skip" href="#playground">Deneme alanına geç</a>
+<div class="hero">
+  <div class="glow" aria-hidden="true"><div style="background-image:url(../assets/img/kitten-glow.jpg)"></div><div style="background-image:url(../assets/img/forest-glow.jpg)"></div><div style="background-image:url(../assets/img/lighthouse-glow.jpg)"></div><div style="background-image:url(../assets/img/lake-glow.jpg)"></div><div style="background-image:url(../assets/img/street-glow.jpg)"></div><div style="background-image:url(../assets/img/waterfall-glow.jpg)"></div></div>
+  <header class="wrap bar">
+    <a class="home" id="mark" dir="ltr" href="./" aria-label="Sliderm, ana sayfa"></a>
+    <a href="reference/">Belgeler</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="Dil: Türkçe">Türkçe</summary>
+      <nav aria-label="Dil"><a href="../" lang="en" hreflang="en">English</a><a href="../zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../tr/" lang="tr" hreflang="tr" aria-current="true">Türkçe</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+  <main class="wrap" id="playground">
+    <div class="title">
+      <h1>Slaytları 118&nbsp;farklı efektle değiştiren JavaScript slider</h1>
+      <div class="command" dir="ltr"><code id="install">npm install sliderm</code><button type="button" class="copy" data-copy="install">Kopyala</button></div>
+    </div>
+    <div class="desk">
+      <div class="stage" id="stage"></div>
+      <form class="panel" id="settings" aria-label="Ayarlar">
+        <fieldset class="row"><legend>Sütunlar</legend><div class="seg"><label><input type="radio" name="columns" value="1"><span>1</span></label><label><input type="radio" name="columns" value="2"><span>2</span></label><label><input type="radio" name="columns" value="3"><span>3</span></label><label><input type="radio" name="columns" value="4"><span>4</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>Kaydırma</legend><div class="seg"><label><input type="radio" name="grouping" value=""><span>Tek tek</span></label><label><input type="radio" name="grouping" value="1"><span>Tüm satır</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>Efekt hedefi</legend><div class="seg"><label><input type="radio" name="target" value="slide"><span>Her slayt</span></label><label><input type="radio" name="target" value="row"><span>Satır</span></label></div></fieldset>
+        <label class="row" data-many>Gecikme<span class="slide"><input type="range" name="stagger" min="0" max="0.9" step="0.1"><output></output></span></label>
+        <label class="row">Süre<span class="slide"><input type="range" name="duration" min="200" max="3000" step="100"><output></output></span></label>
+        <label class="row">Boşluk<span class="slide"><input type="range" name="spacing" min="0" max="40" step="2"><output></output></span></label>
+        <fieldset class="row"><legend>Lightbox</legend><div class="seg"><label><input type="radio" name="lightbox" value=""><span>Kapalı</span></label><label><input type="radio" name="lightbox" value="image"><span>Foto</span></label><label><input type="radio" name="lightbox" value="button"><span>Düğme</span></label></div></fieldset>
+        <div class="row"><span>Noktalar</span><span class="colors"><label><input type="color" name="color">Kenarlık</label><label><input type="color" name="activeColor">Geçerli</label></span></div>
+        <div class="chips"><label><input type="checkbox" name="arrow"><span>Oklar</span></label><label><input type="checkbox" name="pagination"><span>Noktalar</span></label><label><input type="checkbox" name="loop"><span>Döngü</span></label><label><input type="checkbox" name="autoplay"><span>Otomatik oynatma</span></label><label><input type="checkbox" name="breakpoint"><span>Duyarlı</span></label></div>
+        <button type="button" class="get" id="get" aria-expanded="false" aria-controls="code">Kodu göster</button>
+      </form>
+      <section class="film" aria-label="Efektler">
+        <header>
+          <h2 id="name">slide</h2>
+          <div class="tabs" id="tabs"></div>
+          <input type="search" id="search" placeholder="Efekt ara" aria-label="Efekt ara" autocomplete="off">
+          <button type="button" class="tour" id="show" hidden></button>
+        </header>
+        <div class="strip" id="list"></div>
+      </section>
+      <section class="code" id="code" aria-label="Kod" hidden>
+        <form id="format">
+          <div class="seg"><label><input type="radio" name="scope" value="all" checked><span>Tüm seçenekler</span></label><label><input type="radio" name="scope" value="changed"><span>Yalnızca değişikliklerim</span></label></div>
+          <div class="seg"><label><input type="radio" name="source" value="npm" checked><span>npm</span></label><label><input type="radio" name="source" value="cdn"><span>Script etiketi</span></label></div>
+          <button type="button" class="copy" data-copy="output">Kopyala</button>
+        </form>
+        <pre dir="ltr" tabindex="0" role="region" aria-label="Oluşturulan kod"><code id="output"></code></pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<section class="wrap depth">
+  <div>
+    <h2>Düz bir fotoğraf 3D sahneye dönüşür</h2>
+    <p>Görsele, beyazın yakın, siyahın uzak olduğu bir derinlik haritası ekleyin. Slider bu durumda fotoğrafın içinde bir kamera gezdirir. Etrafa bakmak için imleci resmin üzerinde hareket ettirin.</p>
+    <pre dir="ltr"><code>&lt;img src="photo.jpg" data-depth="photo-depth.jpg"&gt;</code></pre>
+  </div>
+  <div class="view"><div id="depth"></div><img src="../assets/img/lighthouse-depth.jpg" alt="Fotoğrafın derinlik haritası" width="800" height="450" loading="lazy"></div>
+</section>
+
+<section class="parts"><div class="wrap">
+  <h2>Yalnızca kullandığınız parçaları yükleyin</h2>
+  <p>Bağımlılık yoktur. Boyutlar, JavaScript ve CSS’in gzip ile sıkıştırılmış toplamıdır.</p>
+  <ul>
+    <li><b>17 <small>KB</small></b><h3>Slider</h3><p>Sütunlar, dokunma, döngü, otomatik oynatma, oklar ve noktalar.</p></li>
+    <li><b>18 <small>KB</small></b><h3>Efektler</h3><p>118 efektin tümü, tek bir fotoğraf veya bir satır fotoğraf için.</p></li>
+    <li><b>4 <small>KB</small></b><h3>Lightbox</h3><p>Fotoğrafı tam boyutta açar; ok tuşları ve parmakla kaydırma ile kullanılır.</p></li>
+  </ul>
+</div></section>
+
+<section class="wrap about" aria-label="Geliştirici hakkında">
+  <p>Sliderm, <a href="https://terryl.in">Terry Lin</a> tarafından MIT lisansıyla geliştirilmektedir. Terry ayrıca <a href="https://terryl.in/tr/blog">3D ve yapay zeka araştırmaları</a> hakkında yazar ve PCDIY’yi geliştirir. PCDIY’deki <a href="https://pcdiy.com">online resim düzenleme araçları</a> ile slaytlarınızın resimlerini sıkıştırabilir, boyutlandırabilir ve dönüştürebilirsiniz.</p>
+</section>
+
+<div class="wrap two">
+  <section>
+    <h2>Klavye ve ekran okuyucular için tasarlandı</h2>
+    <p>Oklar ve noktalar, adları olan gerçek düğmelerdir. Gizli slaytlar sekme sırasına girmez. Sisteminde azaltılmış hareketi seçenler için efektler ve otomatik oynatma çalışmaz.</p>
+    <p><a href="reference/#erişilebilirlik">Erişilebilirlik hakkında bilgi alın</a></p>
+  </section>
+  <section>
+    <h2>TypeScript ile yazıldı</h2>
+    <p>Tipler paketle birlikte gelir, böylece düzenleyiciniz her seçeneği tamamlar. Kendi efektlerinizi veya kontrollerinizi sıradan fonksiyonlar olarak ekleyin.</p>
+    <p><a href="reference/">Belgeleri okuyun</a></p>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <p>Sliderm, MIT lisansı ile yayımlanmıştır.</p>
+  <nav aria-label="Alt bilgi"><a href="reference/">Belgeler</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script type="application/json" id="texts">{"all":"Tümü","objects":"3D nesneler","movements":"Hareketler","pieces":"Parçalar","shapes":"Şekiller","shaders":"Shader efektleri","photos":"3D fotoğraflar","none":"Bu adda bir efekt yok.","playTour":"Turu başlat","stopTour":"Turu durdur","getCode":"Kodu göster","hideCode":"Kodu gizle","copied":"Kopyalandı","pressCopy":"Ctrl+C’ye basın","html":"Bunun için HTML:","px":"px","ms":"ms","photo":{"kitten":["Yavru kedi","Kanepede mavi gözlü bir yavru kedi"],"forest":["Orman","Sonbaharda ormanın içinden geçen bir patika"],"lighthouse":["Deniz feneri","Gün batımında kayalıklar üzerinde bir deniz feneri"],"lake":["Göl","Karlı dağların eteğinde turkuaz bir göl"],"street":["Sokak","Yukarıdan görülen bir şehir sokağı"],"waterfall":["Şelale","Yosunlu kayalar arasında bir şelale"]},"labels":{"carousel":"Carousel","slide":"Slayt {index} / {total}","previous":"Önceki slayt","next":"Sonraki slayt","pagination":"Sayfalama","page":"{index}. sayfaya git","enlarge":"{index}. görseli büyüt","close":"Kapat"}}</script>
+<script src="../lib/sliderm.js"></script>
+<script src="../lib/sliderm-effects.js"></script>
+<script src="../lib/sliderm-lightbox.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

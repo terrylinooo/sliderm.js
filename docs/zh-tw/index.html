@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" dir="ltr" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm：118 種特效的 JavaScript 投影片輪播函式庫</title>
+  <meta name="description" content="不依賴任何套件的投影片輪播函式庫。在瀏覽器中試用 118 種特效和所有選項，再複製程式碼。">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/zh-tw/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sliderm：JavaScript 投影片輪播函式庫">
+  <meta property="og:description" content="在瀏覽器中試用 118 種特效和所有選項，再複製程式碼。">
+  <meta property="og:url" content="https://terrylinooo.github.io/sliderm.js/zh-tw/">
+  <meta property="og:image" content="https://terrylinooo.github.io/sliderm.js/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101917">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../lib/sliderm.css">
+  <link rel="stylesheet" href="../lib/sliderm-lightbox.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Sliderm","description":"A slider and carousel JavaScript library without dependencies.","codeRepository":"https://github.com/terrylinooo/sliderm.js","url":"https://terrylinooo.github.io/sliderm.js/zh-tw/","inLanguage":"zh-Hant-TW","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}
+  </script>
+</head>
+<body>
+<a class="skip" href="#playground">跳到線上試玩</a>
+<div class="hero">
+  <div class="glow" aria-hidden="true"><div style="background-image:url(../assets/img/kitten-glow.jpg)"></div><div style="background-image:url(../assets/img/forest-glow.jpg)"></div><div style="background-image:url(../assets/img/lighthouse-glow.jpg)"></div><div style="background-image:url(../assets/img/lake-glow.jpg)"></div><div style="background-image:url(../assets/img/street-glow.jpg)"></div><div style="background-image:url(../assets/img/waterfall-glow.jpg)"></div></div>
+  <header class="wrap bar">
+    <a class="home" id="mark" dir="ltr" href="./" aria-label="Sliderm 首頁"></a>
+    <a href="reference/">文件</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="語言: 繁體中文">繁體中文</summary>
+      <nav aria-label="語言"><a href="../" lang="en" hreflang="en">English</a><a href="../zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" aria-current="true">繁體中文</a><a href="../zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+  <main class="wrap" id="playground">
+    <div class="title">
+      <h1>JavaScript 輪播，118&nbsp;種投影片切換特效</h1>
+      <div class="command" dir="ltr"><code id="install">npm install sliderm</code><button type="button" class="copy" data-copy="install">複製</button></div>
+    </div>
+    <div class="desk">
+      <div class="stage" id="stage"></div>
+      <form class="panel" id="settings" aria-label="設定">
+        <fieldset class="row"><legend>欄數</legend><div class="seg"><label><input type="radio" name="columns" value="1"><span>1</span></label><label><input type="radio" name="columns" value="2"><span>2</span></label><label><input type="radio" name="columns" value="3"><span>3</span></label><label><input type="radio" name="columns" value="4"><span>4</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>每次移動</legend><div class="seg"><label><input type="radio" name="grouping" value=""><span>一張</span></label><label><input type="radio" name="grouping" value="1"><span>一整列</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>特效對象</legend><div class="seg"><label><input type="radio" name="target" value="slide"><span>每張</span></label><label><input type="radio" name="target" value="row"><span>整列</span></label></div></fieldset>
+        <label class="row" data-many>延遲<span class="slide"><input type="range" name="stagger" min="0" max="0.9" step="0.1"><output></output></span></label>
+        <label class="row">持續時間<span class="slide"><input type="range" name="duration" min="200" max="3000" step="100"><output></output></span></label>
+        <label class="row">間距<span class="slide"><input type="range" name="spacing" min="0" max="40" step="2"><output></output></span></label>
+        <fieldset class="row"><legend>Lightbox</legend><div class="seg"><label><input type="radio" name="lightbox" value=""><span>關閉</span></label><label><input type="radio" name="lightbox" value="image"><span>照片</span></label><label><input type="radio" name="lightbox" value="button"><span>按鈕</span></label></div></fieldset>
+        <div class="row"><span>圓點</span><span class="colors"><label><input type="color" name="color">邊框</label><label><input type="color" name="activeColor">目前</label></span></div>
+        <div class="chips"><label><input type="checkbox" name="arrow"><span>箭頭</span></label><label><input type="checkbox" name="pagination"><span>圓點</span></label><label><input type="checkbox" name="loop"><span>循環</span></label><label><input type="checkbox" name="autoplay"><span>自動播放</span></label><label><input type="checkbox" name="breakpoint"><span>響應式</span></label></div>
+        <button type="button" class="get" id="get" aria-expanded="false" aria-controls="code">取得程式碼</button>
+      </form>
+      <section class="film" aria-label="特效">
+        <header>
+          <h2 id="name">slide</h2>
+          <div class="tabs" id="tabs"></div>
+          <input type="search" id="search" placeholder="搜尋特效" aria-label="搜尋特效" autocomplete="off">
+          <button type="button" class="tour" id="show" hidden></button>
+        </header>
+        <div class="strip" id="list"></div>
+      </section>
+      <section class="code" id="code" aria-label="程式碼" hidden>
+        <form id="format">
+          <div class="seg"><label><input type="radio" name="scope" value="all" checked><span>所有選項</span></label><label><input type="radio" name="scope" value="changed"><span>只列出我的變更</span></label></div>
+          <div class="seg"><label><input type="radio" name="source" value="npm" checked><span>npm</span></label><label><input type="radio" name="source" value="cdn"><span>Script 標籤</span></label></div>
+          <button type="button" class="copy" data-copy="output">複製</button>
+        </form>
+        <pre dir="ltr" tabindex="0" role="region" aria-label="產生的程式碼"><code id="output"></code></pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<section class="wrap depth">
+  <div>
+    <h2>讓平面照片變成 3D 場景</h2>
+    <p>為圖片加上深度圖，白色代表近，黑色代表遠，輪播就會讓鏡頭在照片中穿梭。把游標移到圖片上，就能環顧四周。</p>
+    <pre dir="ltr"><code>&lt;img src="photo.jpg" data-depth="photo-depth.jpg"&gt;</code></pre>
+  </div>
+  <div class="view"><div id="depth"></div><img src="../assets/img/lighthouse-depth.jpg" alt="這張照片的深度圖" width="800" height="450" loading="lazy"></div>
+</section>
+
+<section class="parts"><div class="wrap">
+  <h2>只載入你用到的部分</h2>
+  <p>不依賴任何套件。檔案大小為 JavaScript 與 CSS 合計，經 gzip 壓縮。</p>
+  <ul>
+    <li><b>17 <small>KB</small></b><h3>輪播主體</h3><p>多欄、觸控、循環、自動播放、箭頭和圓點。</p></li>
+    <li><b>18 <small>KB</small></b><h3>特效</h3><p>全部 118 種，可用於單張照片或一整列照片。</p></li>
+    <li><b>4 <small>KB</small></b><h3>Lightbox</h3><p>以完整尺寸開啟照片，支援方向鍵和滑動手勢。</p></li>
+  </ul>
+</div></section>
+
+<section class="wrap about" aria-label="關於作者">
+  <p>Sliderm 由 <a href="https://terryl.in">Terry Lin</a> 開發，採用 MIT 授權條款。Terry 也撰寫 <a href="https://terryl.in/zh-tw/blog">3D 與 AI 研究</a>的文章，並開發了 PCDIY，提供<a href="https://pcdiy.com/zh-tw">線上圖片工具</a>，可以為你的投影片壓縮圖片、調整尺寸和轉換格式。</p>
+</section>
+
+<div class="wrap two">
+  <section>
+    <h2>為鍵盤和螢幕閱讀器而設計</h2>
+    <p>箭頭和圓點都是有名稱的真正按鈕。隱藏的投影片不會納入 Tab 鍵順序。在系統中設定減少動態效果的使用者，不會看到特效，也不會自動播放。</p>
+    <p><a href="reference/#無障礙">閱讀無障礙說明</a></p>
+  </section>
+  <section>
+    <h2>以 TypeScript 撰寫</h2>
+    <p>套件已包含型別，編輯器會自動補全每個選項。只要撰寫一般函式，就能加入自己的特效或控制元件。</p>
+    <p><a href="reference/">閱讀文件</a></p>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <p>Sliderm 以 MIT 授權條款釋出。</p>
+  <nav aria-label="頁尾"><a href="reference/">文件</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script type="application/json" id="texts">{"all":"全部","objects":"3D 物件","movements":"移動","pieces":"碎片","shapes":"形狀","shaders":"著色器特效","photos":"3D 照片","none":"找不到這個名稱的特效。","playTour":"播放導覽","stopTour":"停止導覽","getCode":"取得程式碼","hideCode":"隱藏程式碼","copied":"已複製","pressCopy":"請按 Ctrl+C","html":"對應的 HTML：","px":"px","ms":"ms","photo":{"kitten":["小貓","沙發上的藍眼小貓"],"forest":["森林","穿過秋日森林的小徑"],"lighthouse":["燈塔","夕陽下矗立在岩石上的燈塔"],"lake":["湖泊","雪山下的碧綠湖泊"],"street":["街道","俯瞰城市街道"],"waterfall":["瀑布","長滿青苔的岩石間的瀑布"]},"labels":{"carousel":"輪播","slide":"第 {index} 張投影片，共 {total} 張","previous":"上一張投影片","next":"下一張投影片","pagination":"分頁","page":"前往第 {index} 頁","enlarge":"放大第 {index} 張圖片","close":"關閉"}}</script>
+<script src="../lib/sliderm.js"></script>
+<script src="../lib/sliderm-effects.js"></script>
+<script src="../lib/sliderm-lightbox.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm：118種のエフェクトを備えたJavaScriptスライダー</title>
+  <meta name="description" content="依存ライブラリなしのスライダー／カルーセルライブラリ。118種類のエフェクトと全オプションをブラウザーで試して、コードをコピーできます。">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/ja/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sliderm：スライダー／カルーセル JavaScript ライブラリ">
+  <meta property="og:description" content="118 種類のエフェクトとすべてのオプションをブラウザーで試して、コードをコピーできます。">
+  <meta property="og:url" content="https://terrylinooo.github.io/sliderm.js/ja/">
+  <meta property="og:image" content="https://terrylinooo.github.io/sliderm.js/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101917">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../lib/sliderm.css">
+  <link rel="stylesheet" href="../lib/sliderm-lightbox.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Sliderm","description":"A slider and carousel JavaScript library without dependencies.","codeRepository":"https://github.com/terrylinooo/sliderm.js","url":"https://terrylinooo.github.io/sliderm.js/ja/","inLanguage":"ja","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}
+  </script>
+</head>
+<body>
+<a class="skip" href="#playground">プレイグラウンドへ移動</a>
+<div class="hero">
+  <div class="glow" aria-hidden="true"><div style="background-image:url(../assets/img/kitten-glow.jpg)"></div><div style="background-image:url(../assets/img/forest-glow.jpg)"></div><div style="background-image:url(../assets/img/lighthouse-glow.jpg)"></div><div style="background-image:url(../assets/img/lake-glow.jpg)"></div><div style="background-image:url(../assets/img/street-glow.jpg)"></div><div style="background-image:url(../assets/img/waterfall-glow.jpg)"></div></div>
+  <header class="wrap bar">
+    <a class="home" id="mark" dir="ltr" href="./" aria-label="Sliderm ホーム"></a>
+    <a href="reference/">ドキュメント</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="言語: 日本語">日本語</summary>
+      <nav aria-label="言語"><a href="../" lang="en" hreflang="en">English</a><a href="../zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a><a href="../zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../ja/" lang="ja" hreflang="ja" aria-current="true">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../pt/" lang="pt" hreflang="pt">Português</a><a href="../it/" lang="it" hreflang="it">Italiano</a><a href="../ru/" lang="ru" hreflang="ru">Русский</a><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a><a href="../vi/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../id/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+  <main class="wrap" id="playground">
+    <div class="title">
+      <h1>118&nbsp;種類の切り替えエフェクトを備えた JavaScript スライダー</h1>
+      <div class="command" dir="ltr"><code id="install">npm install sliderm</code><button type="button" class="copy" data-copy="install">コピー</button></div>
+    </div>
+    <div class="desk">
+      <div class="stage" id="stage"></div>
+      <form class="panel" id="settings" aria-label="設定">
+        <fieldset class="row"><legend>カラム数</legend><div class="seg"><label><input type="radio" name="columns" value="1"><span>1</span></label><label><input type="radio" name="columns" value="2"><span>2</span></label><label><input type="radio" name="columns" value="3"><span>3</span></label><label><input type="radio" name="columns" value="4"><span>4</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>移動量</legend><div class="seg"><label><input type="radio" name="grouping" value=""><span>1枚ずつ</span></label><label><input type="radio" name="grouping" value="1"><span>1行ずつ</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>適用単位</legend><div class="seg"><label><input type="radio" name="target" value="slide"><span>1枚ずつ</span></label><label><input type="radio" name="target" value="row"><span>行全体</span></label></div></fieldset>
+        <label class="row" data-many>遅延<span class="slide"><input type="range" name="stagger" min="0" max="0.9" step="0.1"><output></output></span></label>
+        <label class="row">時間<span class="slide"><input type="range" name="duration" min="200" max="3000" step="100"><output></output></span></label>
+        <label class="row">余白<span class="slide"><input type="range" name="spacing" min="0" max="40" step="2"><output></output></span></label>
+        <fieldset class="row"><legend>Lightbox</legend><div class="seg"><label><input type="radio" name="lightbox" value=""><span>なし</span></label><label><input type="radio" name="lightbox" value="image"><span>写真</span></label><label><input type="radio" name="lightbox" value="button"><span>ボタン</span></label></div></fieldset>
+        <div class="row"><span>ドット</span><span class="colors"><label><input type="color" name="color">枠線</label><label><input type="color" name="activeColor">現在</label></span></div>
+        <div class="chips"><label><input type="checkbox" name="arrow"><span>矢印</span></label><label><input type="checkbox" name="pagination"><span>ドット</span></label><label><input type="checkbox" name="loop"><span>ループ</span></label><label><input type="checkbox" name="autoplay"><span>自動再生</span></label><label><input type="checkbox" name="breakpoint"><span>レスポンシブ</span></label></div>
+        <button type="button" class="get" id="get" aria-expanded="false" aria-controls="code">コードを表示</button>
+      </form>
+      <section class="film" aria-label="エフェクト">
+        <header>
+          <h2 id="name">slide</h2>
+          <div class="tabs" id="tabs"></div>
+          <input type="search" id="search" placeholder="エフェクトを検索" aria-label="エフェクトを検索" autocomplete="off">
+          <button type="button" class="tour" id="show" hidden></button>
+        </header>
+        <div class="strip" id="list"></div>
+      </section>
+      <section class="code" id="code" aria-label="コード" hidden>
+        <form id="format">
+          <div class="seg"><label><input type="radio" name="scope" value="all" checked><span>すべてのオプション</span></label><label><input type="radio" name="scope" value="changed"><span>変更した項目のみ</span></label></div>
+          <div class="seg"><label><input type="radio" name="source" value="npm" checked><span>npm</span></label><label><input type="radio" name="source" value="cdn"><span>script タグ</span></label></div>
+          <button type="button" class="copy" data-copy="output">コピー</button>
+        </form>
+        <pre dir="ltr" tabindex="0" role="region" aria-label="生成されたコード"><code id="output"></code></pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<section class="wrap depth">
+  <div>
+    <h2>平面の写真が 3D シーンに</h2>
+    <p>画像に深度マップを追加します。白が手前、黒が奥です。すると、スライダーが写真の中でカメラを動かします。写真の上でポインターを動かすと、周りを見渡せます。</p>
+    <pre dir="ltr"><code>&lt;img src="photo.jpg" data-depth="photo-depth.jpg"&gt;</code></pre>
+  </div>
+  <div class="view"><div id="depth"></div><img src="../assets/img/lighthouse-depth.jpg" alt="写真の深度マップ" width="800" height="450" loading="lazy"></div>
+</section>
+
+<section class="parts"><div class="wrap">
+  <h2>使う機能だけを読み込む</h2>
+  <p>依存ライブラリはありません。サイズは JavaScript と CSS の合計（gzip 圧縮時）です。</p>
+  <ul>
+    <li><b>17 <small>KB</small></b><h3>スライダー本体</h3><p>カラム、タッチ操作、ループ、自動再生、矢印、ドット。</p></li>
+    <li><b>18 <small>KB</small></b><h3>エフェクト</h3><p>118 種類すべて。写真 1 枚にも、1 行に並んだ写真にも使えます。</p></li>
+    <li><b>4 <small>KB</small></b><h3>Lightbox</h3><p>写真をフルサイズで表示します。矢印キーとスワイプに対応しています。</p></li>
+  </ul>
+</div></section>
+
+<section class="wrap about" aria-label="作者について">
+  <p>Sliderm は <a href="https://terryl.in">Terry Lin</a> が開発し、MIT ライセンスで公開しています。Terry は <a href="https://terryl.in/ja/blog">3D と AI の研究</a>についても執筆しています。また、スライド用の画像の圧縮、リサイズ、形式変換ができる<a href="https://pcdiy.com/ja">オンライン画像ツール</a>を備えた PCDIY も開発しています。</p>
+</section>
+
+<div class="wrap two">
+  <section>
+    <h2>キーボードとスクリーンリーダーに対応</h2>
+    <p>矢印とドットは、名前の付いた本物のボタンです。非表示のスライドはタブ順序に含まれません。システムで「動きを減らす」設定を有効にしているユーザーには、エフェクトも自動再生も適用されません。</p>
+    <p><a href="reference/#アクセシビリティ">アクセシビリティについて読む</a></p>
+  </section>
+  <section>
+    <h2>TypeScript で開発</h2>
+    <p>パッケージに型定義が含まれているため、エディターですべてのオプションが補完されます。独自のエフェクトやコントロールは、通常の関数として追加できます。</p>
+    <p><a href="reference/">ドキュメントを読む</a></p>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <p>Sliderm は MIT ライセンスで公開されています。</p>
+  <nav aria-label="フッター"><a href="reference/">ドキュメント</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script type="application/json" id="texts">{"all":"すべて","objects":"3D オブジェクト","movements":"動き","pieces":"分割","shapes":"図形","shaders":"シェーダーエフェクト","photos":"3D 写真","none":"この名前のエフェクトはありません。","playTour":"ツアーを再生","stopTour":"ツアーを停止","getCode":"コードを表示","hideCode":"コードを非表示","copied":"コピーしました","pressCopy":"Ctrl+C を押してください","html":"対応する HTML：","px":"px","ms":"ms","photo":{"kitten":["子猫","ソファの上にいる青い目の子猫"],"forest":["森","秋の森を抜ける小道"],"lighthouse":["灯台","夕暮れの岩場に立つ灯台"],"lake":["湖","雪山のふもとに広がるターコイズブルーの湖"],"street":["街路","上から見た街の通り"],"waterfall":["滝","苔むした岩の間を流れ落ちる滝"]},"labels":{"carousel":"カルーセル","slide":"スライド {index} / {total}","previous":"前のスライド","next":"次のスライド","pagination":"ページネーション","page":"{index} ページへ移動","enlarge":"画像 {index} を拡大","close":"閉じる"}}</script>
+<script src="../lib/sliderm.js"></script>
+<script src="../lib/sliderm-effects.js"></script>
+<script src="../lib/sliderm-lightbox.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

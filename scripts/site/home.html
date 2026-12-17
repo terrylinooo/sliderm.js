@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}" data-root="{{root}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}">
+  {{alternates}}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{shareTitle}}">
+  <meta property="og:description" content="{{shareText}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="https://terrylinooo.github.io/sliderm.js/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101917">
+  <link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="{{root}}assets/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{root}}lib/sliderm.css">
+  <link rel="stylesheet" href="{{root}}lib/sliderm-lightbox.css">
+  <link rel="stylesheet" href="{{root}}assets/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Sliderm","description":"A slider and carousel JavaScript library without dependencies.","codeRepository":"https://github.com/terrylinooo/sliderm.js","url":"{{url}}","inLanguage":"{{lang}}","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Terry Lin","url":"https://terryl.in"}}
+  </script>
+</head>
+<body>
+<a class="skip" href="#playground">{{skip}}</a>
+<div class="hero">
+  <div class="glow" aria-hidden="true"><div style="background-image:url({{root}}assets/img/kitten-glow.jpg)"></div><div style="background-image:url({{root}}assets/img/forest-glow.jpg)"></div><div style="background-image:url({{root}}assets/img/lighthouse-glow.jpg)"></div><div style="background-image:url({{root}}assets/img/lake-glow.jpg)"></div><div style="background-image:url({{root}}assets/img/street-glow.jpg)"></div><div style="background-image:url({{root}}assets/img/waterfall-glow.jpg)"></div></div>
+  <header class="wrap bar">
+    <a class="home" id="mark" dir="ltr" href="./" aria-label="{{home}}"></a>
+    <a href="reference/">{{docs}}</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    {{languages}}
+  </header>
+  <main class="wrap" id="playground">
+    <div class="title">
+      <h1>{{headline}}</h1>
+      <div class="command" dir="ltr"><code id="install">npm install sliderm</code><button type="button" class="copy" data-copy="install">{{copy}}</button></div>
+    </div>
+    <div class="desk">
+      <div class="stage" id="stage"></div>
+      <form class="panel" id="settings" aria-label="{{settings}}">
+        <fieldset class="row"><legend>{{columns}}</legend><div class="seg"><label><input type="radio" name="columns" value="1"><span>1</span></label><label><input type="radio" name="columns" value="2"><span>2</span></label><label><input type="radio" name="columns" value="3"><span>3</span></label><label><input type="radio" name="columns" value="4"><span>4</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>{{slideBy}}</legend><div class="seg"><label><input type="radio" name="grouping" value=""><span>{{one}}</span></label><label><input type="radio" name="grouping" value="1"><span>{{wholeRow}}</span></label></div></fieldset>
+        <fieldset class="row" data-many><legend>{{effectOn}}</legend><div class="seg"><label><input type="radio" name="target" value="slide"><span>{{eachSlide}}</span></label><label><input type="radio" name="target" value="row"><span>{{row}}</span></label></div></fieldset>
+        <label class="row" data-many>{{delay}}<span class="slide"><input type="range" name="stagger" min="0" max="0.9" step="0.1"><output></output></span></label>
+        <label class="row">{{duration}}<span class="slide"><input type="range" name="duration" min="200" max="3000" step="100"><output></output></span></label>
+        <label class="row">{{spacing}}<span class="slide"><input type="range" name="spacing" min="0" max="40" step="2"><output></output></span></label>
+        <fieldset class="row"><legend>{{lightbox}}</legend><div class="seg"><label><input type="radio" name="lightbox" value=""><span>{{off}}</span></label><label><input type="radio" name="lightbox" value="image"><span>{{photo}}</span></label><label><input type="radio" name="lightbox" value="button"><span>{{button}}</span></label></div></fieldset>
+        <div class="row"><span>{{dots}}</span><span class="colors"><label><input type="color" name="color">{{border}}</label><label><input type="color" name="activeColor">{{current}}</label></span></div>
+        <div class="chips"><label><input type="checkbox" name="arrow"><span>{{arrows}}</span></label><label><input type="checkbox" name="pagination"><span>{{dots}}</span></label><label><input type="checkbox" name="loop"><span>{{loop}}</span></label><label><input type="checkbox" name="autoplay"><span>{{autoplay}}</span></label><label><input type="checkbox" name="breakpoint"><span>{{responsive}}</span></label></div>
+        <button type="button" class="get" id="get" aria-expanded="false" aria-controls="code">{{getCode}}</button>
+      </form>
+      <section class="film" aria-label="{{effects}}">
+        <header>
+          <h2 id="name">slide</h2>
+          <div class="tabs" id="tabs"></div>
+          <input type="search" id="search" placeholder="{{find}}" aria-label="{{find}}" autocomplete="off">
+          <button type="button" class="tour" id="show" hidden></button>
+        </header>
+        <div class="strip" id="list"></div>
+      </section>
+      <section class="code" id="code" aria-label="{{code}}" hidden>
+        <form id="format">
+          <div class="seg"><label><input type="radio" name="scope" value="all" checked><span>{{allOptions}}</span></label><label><input type="radio" name="scope" value="changed"><span>{{myChanges}}</span></label></div>
+          <div class="seg"><label><input type="radio" name="source" value="npm" checked><span>npm</span></label><label><input type="radio" name="source" value="cdn"><span>{{scriptTag}}</span></label></div>
+          <button type="button" class="copy" data-copy="output">{{copy}}</button>
+        </form>
+        <pre dir="ltr" tabindex="0" role="region" aria-label="{{generated}}"><code id="output"></code></pre>
+      </section>
+    </div>
+  </main>
+</div>
+
+<section class="wrap depth">
+  <div>
+    <h2>{{depthTitle}}</h2>
+    <p>{{depthText}}</p>
+    <pre dir="ltr"><code>&lt;img src="photo.jpg" data-depth="photo-depth.jpg"&gt;</code></pre>
+  </div>
+  <div class="view"><div id="depth"></div><img src="{{root}}assets/img/lighthouse-depth.jpg" alt="{{depthAlt}}" width="800" height="450" loading="lazy"></div>
+</section>
+
+<section class="parts"><div class="wrap">
+  <h2>{{partsTitle}}</h2>
+  <p>{{partsText}}</p>
+  <ul>
+    <li><b>{{size sliderm.js sliderm.css}} <small>KB</small></b><h3>{{slider}}</h3><p>{{sliderText}}</p></li>
+    <li><b>{{size sliderm-effects.js}} <small>KB</small></b><h3>{{effects}}</h3><p>{{effectsPartText}}</p></li>
+    <li><b>{{size sliderm-lightbox.js sliderm-lightbox.css}} <small>KB</small></b><h3>{{lightbox}}</h3><p>{{lightboxPartText}}</p></li>
+  </ul>
+</div></section>
+
+<section class="wrap about" aria-label="{{aboutLabel}}">
+  <p>{{about}}</p>
+</section>
+
+<div class="wrap two">
+  <section>
+    <h2>{{accessTitle}}</h2>
+    <p>{{accessText}}</p>
+    <p><a href="reference/#{{accessibility}}">{{accessLink}}</a></p>
+  </section>
+  <section>
+    <h2>{{typesTitle}}</h2>
+    <p>{{typesText}}</p>
+    <p><a href="reference/">{{typesLink}}</a></p>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <p>{{license}}</p>
+  <nav aria-label="{{footer}}"><a href="reference/">{{docs}}</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script type="application/json" id="texts">{{texts}}</script>
+<script src="{{root}}lib/sliderm.js"></script>
+<script src="{{root}}lib/sliderm-effects.js"></script>
+<script src="{{root}}lib/sliderm-lightbox.js"></script>
+<script src="{{root}}assets/site.js"></script>
+</body>
+</html>

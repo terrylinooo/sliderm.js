@@ -26,6 +26,12 @@ export interface ArrowOptions {
     /** The bold of the arrow icon. */
     bold: 1 | 2 | 3;
 }
+export interface PaginationOptions {
+    /** The border color of the dots. */
+    color: string;
+    /** The border color of the dot of the current page. */
+    activeColor: string;
+}
 export interface PreviewOptions {
     /** The width of the edge of the previous and next items, in pixels. */
     edge: number;
@@ -51,6 +57,24 @@ export interface AutoplayOptions {
     duration: number;
 }
 /**
+ * How the effects work with several columns.
+ */
+export interface EffectOptions {
+    /** Change each slide on its own, or the whole row as one picture. */
+    target: 'slide' | 'row';
+    /** How much later the last slide starts than the first one, between 0 and 0.9. */
+    stagger: number;
+}
+/**
+ * How the lightbox works.
+ */
+export interface LightboxOptions {
+    /** What opens it: a click anywhere on the photo, or a button in its bottom right corner. */
+    trigger: 'image' | 'button';
+    /** Display the text of `data-caption` or `<figcaption>`. */
+    caption: boolean;
+}
+/**
  * The texts for screen readers. {index} and {total} are replaced with numbers.
  */
 export interface Labels {
@@ -60,6 +84,10 @@ export interface Labels {
     next: string;
     pagination: string;
     page: string;
+    /** Opens the lightbox. Only for that extension, like the next one. */
+    enlarge?: string;
+    /** Closes the lightbox. */
+    close?: string;
 }
 /**
  * All options of a slider, after the default values have been filled in.
@@ -91,14 +119,21 @@ export interface KnownOptions {
     spacing: number;
     /** Align the slide items vertically. */
     align: 'top' | 'center' | 'bottom';
+    /** How to change the slides. `slide` moves them. */
+    effect: string;
+    /** Show the photos in full size. */
+    lightbox: boolean;
     /** Your own modules and view components. */
     extensions: Extension[];
     _arrow: ArrowOptions;
+    _pagination: PaginationOptions;
     _preview: PreviewOptions;
     _spinner: SpinnerOptions;
     _breakpoint: BreakpointOptions;
     _touch: TouchOptions;
     _autoplay: AutoplayOptions;
+    _effect: EffectOptions;
+    _lightbox: LightboxOptions;
     _labels: Labels;
 }
 /**
@@ -120,17 +155,24 @@ export interface SlidermOptions {
     breakpoint?: boolean;
     touch?: boolean;
     autoplay?: boolean;
+    /** How to change the slides: `slide` (default), or the name of an effect. */
+    effect?: string;
+    /** Show the photos in full size. It needs the lightbox extension. */
+    lightbox?: boolean;
     columns?: number;
     duration?: number;
     spacing?: number;
     align?: 'top' | 'center' | 'bottom';
     extensions?: Extension[];
     _arrow?: Partial<ArrowOptions>;
+    _pagination?: Partial<PaginationOptions>;
     _preview?: Partial<PreviewOptions>;
     _spinner?: Partial<SpinnerOptions>;
     _breakpoint?: Partial<BreakpointOptions>;
     _touch?: Partial<TouchOptions>;
     _autoplay?: Partial<AutoplayOptions>;
     _labels?: Partial<Labels>;
+    _effect?: Partial<EffectOptions>;
+    _lightbox?: Partial<LightboxOptions>;
     [name: string]: unknown;
 }

@@ -12,6 +12,7 @@
     "complexity": ["error", 10],
     "implicit-arrow-linebreak": 0,
     "comma-dangle": 0,
+    "indent": 0,
     "function-paren-newline": 0,
     "no-param-reassign": ["error", { "props": false }],
     "no-confusing-arrow": 0,

@@ -58,6 +58,9 @@ export default function pagination(sliderm: Sliderm) {
     });
   };
 
+  const { color, activeColor } = sliderm.getOption('_pagination');
+  node.style.setProperty('--sliderm-pagination-color', color);
+  node.style.setProperty('--sliderm-pagination-active-color', activeColor);
   node.setAttribute('role', 'group');
   node.setAttribute('aria-label', getLabel(sliderm, 'pagination'));
   sliderm.getRoot().append(node);

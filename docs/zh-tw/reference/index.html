@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" dir="ltr">
+<!-- Made from README.md and readmes/ by scripts/site/build.js. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliderm 文件：選項、特效、方法與事件</title>
+  <meta name="description" content="Sliderm 的安裝方式，以及所有選項、特效、方法和事件。">
+  <link rel="canonical" href="https://terrylinooo.github.io/sliderm.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="en" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://terrylinooo.github.io/sliderm.js/zh-tw/reference/">
+  <link rel="alternate" hreflang="zh-Hans-CN" href="https://terrylinooo.github.io/sliderm.js/zh-cn/reference/">
+  <link rel="alternate" hreflang="ja" href="https://terrylinooo.github.io/sliderm.js/ja/reference/">
+  <link rel="alternate" hreflang="ko" href="https://terrylinooo.github.io/sliderm.js/ko/reference/">
+  <link rel="alternate" hreflang="fr" href="https://terrylinooo.github.io/sliderm.js/fr/reference/">
+  <link rel="alternate" hreflang="de" href="https://terrylinooo.github.io/sliderm.js/de/reference/">
+  <link rel="alternate" hreflang="es" href="https://terrylinooo.github.io/sliderm.js/es/reference/">
+  <link rel="alternate" hreflang="pt" href="https://terrylinooo.github.io/sliderm.js/pt/reference/">
+  <link rel="alternate" hreflang="it" href="https://terrylinooo.github.io/sliderm.js/it/reference/">
+  <link rel="alternate" hreflang="ru" href="https://terrylinooo.github.io/sliderm.js/ru/reference/">
+  <link rel="alternate" hreflang="tr" href="https://terrylinooo.github.io/sliderm.js/tr/reference/">
+  <link rel="alternate" hreflang="ar" href="https://terrylinooo.github.io/sliderm.js/ar/reference/">
+  <link rel="alternate" hreflang="vi" href="https://terrylinooo.github.io/sliderm.js/vi/reference/">
+  <link rel="alternate" hreflang="id" href="https://terrylinooo.github.io/sliderm.js/id/reference/">
+  <link rel="alternate" hreflang="x-default" href="https://terrylinooo.github.io/sliderm.js/reference/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">跳到主要內容</a>
+<div class="paper">
+  <header class="wrap bar">
+    <a class="home" href="../" dir="ltr" aria-label="Sliderm 首頁">Slider<span class="on"><i></i>m</span></a>
+    <a href="../#playground">線上試玩</a>
+    <a href="https://github.com/terrylinooo/sliderm.js">GitHub</a>
+    <details class="languages">
+      <summary aria-label="語言: 繁體中文">繁體中文</summary>
+      <nav aria-label="語言"><a href="../../reference/" lang="en" hreflang="en">English</a><a href="../../zh-tw/reference/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" aria-current="true">繁體中文</a><a href="../../zh-cn/reference/" lang="zh-Hans-CN" hreflang="zh-Hans-CN">简体中文</a><a href="../../ja/reference/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/reference/" lang="ko" hreflang="ko">한국어</a><a href="../../fr/reference/" lang="fr" hreflang="fr">Français</a><a href="../../de/reference/" lang="de" hreflang="de">Deutsch</a><a href="../../es/reference/" lang="es" hreflang="es">Español</a><a href="../../pt/reference/" lang="pt" hreflang="pt">Português</a><a href="../../it/reference/" lang="it" hreflang="it">Italiano</a><a href="../../ru/reference/" lang="ru" hreflang="ru">Русский</a><a href="../../tr/reference/" lang="tr" hreflang="tr">Türkçe</a><a href="../../ar/reference/" lang="ar" hreflang="ar">العربية</a><a href="../../vi/reference/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../id/reference/" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
+    </details>
+  </header>
+</div>
+<div class="wrap manual">
+  <nav class="toc" aria-label="本頁內容">
+    <ul>
+      <li><a href="#開始使用">開始使用</a></li>
+      <li><a href="#範例">範例</a></li>
+      <li><a href="#選項">選項</a></li>
+      <li><a href="#特效">特效</a></li>
+      <li><a href="#lightbox">Lightbox</a></li>
+      <li><a href="#方法">方法</a></li>
+      <li><a href="#樣式">樣式</a></li>
+      <li><a href="#事件">事件</a></li>
+      <li><a href="#無障礙">無障礙</a></li>
+      <li><a href="#從-1x-升級">從 1.x 升級</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>文件</h1>
+<p>想直接動手試試？<a href="../">線上試玩頁面</a>會幫你產生程式碼。</p>
+<h2 id="開始使用">開始使用</h2>
+<p>安裝</p>
+<pre dir="ltr"><code>npm install sliderm
+</code></pre>
+<p>匯入</p>
+<pre dir="ltr"><code class="language-javascript">import Sliderm from &#39;sliderm&#39;;
+import &#39;sliderm/dist/css/sliderm.css&#39;;
+</code></pre>
+<p>如果你的專案會編譯 Sass，可以改為匯入 <code>sliderm/src/assets/scss/index.scss</code>，不必匯入 CSS 檔。</p>
+<p>也可以在 HTML 文件中引入 <code>dist</code> 目錄裡的檔案，這時 <code>Sliderm</code> 會是全域變數。</p>
+<pre dir="ltr"><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;./dist/css/sliderm.css&quot; /&gt;
+&lt;script src=&quot;./dist/js/sliderm.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<h2 id="範例">範例</h2>
+<p>必須使用以下的 HTML 結構。</p>
+<h4 id="html">HTML</h4>
+<pre dir="ltr"><code class="language-html">&lt;div class=&quot;sliderm your-class-name&quot;&gt;
+  &lt;div class=&quot;sliderm__slider&quot;&gt;
+    &lt;div class=&quot;sliderm__slides&quot;&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/1.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/2.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/3.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/4.jpg&quot; /&gt;&lt;/div&gt;
+        &lt;div class=&quot;sliderm__slide&quot;&gt;&lt;img src=&quot;./demo/5.jpg&quot; /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h4 id="javascript">JavaScript</h4>
+<pre dir="ltr"><code class="language-javascript">const sliderm = new Sliderm(&#39;.your-class-name&#39;, {
+  arrow: true,
+  pagination: true,
+  grouping: false,
+  loop: true,
+  preview: false,
+  columns: 4,
+  duration: 1000,
+  spacing: 10,
+  align: &#39;center&#39;,
+});
+
+sliderm.on(&#39;slide.start&#39;, () =&gt; {
+  console.log(&#39;Just starting to slide!&#39;);
+});
+
+sliderm.on(&#39;slide.end&#39;, () =&gt; {
+  console.log(&#39;The slider is stopped.&#39;);
+});
+</code></pre>
+<h2 id="選項">選項</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>預設值</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>arrow</code></td>
+<td><code>true</code></td>
+<td>顯示箭頭按鈕。</td>
+</tr>
+<tr>
+<td><code>pagination</code></td>
+<td><code>true</code></td>
+<td>顯示分頁圓點。</td>
+</tr>
+<tr>
+<td><code>spinner</code></td>
+<td><code>true</code></td>
+<td>輪播初始化時顯示載入動畫。</td>
+</tr>
+<tr>
+<td><code>grouping</code></td>
+<td><code>false</code></td>
+<td>每次移動的距離：<code>false</code> 是一次一個項目，<code>true</code> 是一整列。以三欄為例，1 2 3 的下一步是 2 3 4 或 4 5 6。</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td><code>true</code></td>
+<td>播完最後一個項目後，從頭開始。</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td><code>false</code></td>
+<td>顯示上一個和下一個項目的邊緣。</td>
+</tr>
+<tr>
+<td><code>breakpoint</code></td>
+<td><code>true</code></td>
+<td>在較窄的螢幕上減少欄數。</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td><code>true</code></td>
+<td>在觸控裝置上啟用滑動操作。</td>
+</tr>
+<tr>
+<td><code>autoplay</code></td>
+<td><code>false</code></td>
+<td>自動切換投影片。</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>4</code></td>
+<td>可見的項目數量。</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><code>1000</code></td>
+<td>轉場的持續時間，單位為毫秒。</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td><code>10</code></td>
+<td>項目之間的間距，單位為像素。</td>
+</tr>
+<tr>
+<td><code>align</code></td>
+<td><code>&#39;center&#39;</code></td>
+<td>項目的垂直對齊方式：<code>&#39;top&#39;</code>、<code>&#39;center&#39;</code> 或 <code>&#39;bottom&#39;</code>。</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td>投影片的切換方式。<code>&#39;slide&#39;</code> 是移動投影片，其他方式請見<a href="#%E7%89%B9%E6%95%88">特效</a>。</td>
+</tr>
+<tr>
+<td><code>lightbox</code></td>
+<td><code>false</code></td>
+<td>以完整尺寸顯示照片，請見 <a href="#lightbox">Lightbox</a>。</td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>[]</code></td>
+<td>你自己的模組和元件，每一個都是具名函式。</td>
+</tr>
+</tbody></table>
+</div>
+<p>除了 CSS 選擇器，也可以傳入 DOM 元素：<code>new Sliderm(element, options)</code>。</p>
+<p>各項功能的細節，由名稱相同但加上 <code>_</code> 前綴的選項設定。沒有填寫的欄位會沿用預設值。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>預設值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_arrow</code></td>
+<td><code>{ color: &#39;#ffffff&#39;, bgColor: &#39;#000000&#39;, opacity: 0.5, size: 16, shape: &#39;circle&#39;, bold: 2 }</code></td>
+</tr>
+<tr>
+<td><code>_pagination</code></td>
+<td><code>{ color: &#39;#aaaaaa&#39;, activeColor: &#39;#00a0a0&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_preview</code></td>
+<td><code>{ edge: 40 }</code></td>
+</tr>
+<tr>
+<td><code>_spinner</code></td>
+<td><code>{ color: &#39;#1cbbb4&#39; }</code></td>
+</tr>
+<tr>
+<td><code>_breakpoint</code></td>
+<td><code>{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }</code></td>
+</tr>
+<tr>
+<td><code>_touch</code></td>
+<td><code>{ threshold: 10, duration: 300 }</code></td>
+</tr>
+<tr>
+<td><code>_autoplay</code></td>
+<td><code>{ direction: &#39;right&#39;, duration: 5000 }</code></td>
+</tr>
+<tr>
+<td><code>_effect</code></td>
+<td><code>{ target: &#39;slide&#39;, stagger: 0.4 }</code></td>
+</tr>
+<tr>
+<td><code>_lightbox</code></td>
+<td><code>{ trigger: &#39;image&#39;, caption: true }</code></td>
+</tr>
+<tr>
+<td><code>_labels</code></td>
+<td><code>{ carousel: &#39;Carousel&#39;, slide: &#39;Slide {index} of {total}&#39;, previous: &#39;Previous slide&#39;, next: &#39;Next slide&#39;, pagination: &#39;Pagination&#39;, page: &#39;Go to page {index}&#39; }</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li><code>_arrow</code>：<code>size</code> 介於 13 到 28 之間，<code>shape</code> 是 <code>&#39;circle&#39;</code>、<code>&#39;square&#39;</code> 或 <code>&#39;none&#39;</code>，<code>bold</code> 是 1、2 或 3。</li>
+<li><code>_pagination</code>：圓點的邊框顏色，以及目前頁面圓點的邊框顏色。任何 CSS 顏色都可以使用。</li>
+<li><code>_breakpoint</code>：鍵是欄數，值是螢幕寬度（像素），螢幕比這個寬度窄時就會套用該欄數。斷點只會減少 <code>columns</code> 的數量。如果設定了 <code>columns</code> 欄位，就會取代所有預設的斷點。</li>
+<li><code>_touch</code>：<code>threshold</code> 是滑動的最短距離，單位為像素；<code>duration</code> 是滑動的最長時間，單位為毫秒。移動距離更短就算是點按，所以會開啟連結。瀏覽器本身會把 10 到 15 像素以內的移動視為點按，因此門檻設得太低，連結會比較難點。</li>
+<li><code>_labels</code>：提供給螢幕閱讀器的文字。如果你的網站不是英文，請翻譯這些字串。</li>
+</ul>
+<h2 id="特效">特效</h2>
+<p>預設的切換方式是移動投影片（<code>effect: &#39;slide&#39;</code>），你也可以改用 118 種特效之一。特效放在獨立的檔案裡，用不到的人不必載入。</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermEffects from &#39;sliderm/dist/js/sliderm-effects.js&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  columns: 1,
+  effect: &#39;cube&#39;,
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>分類</th>
+<th>特效</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3D 物件</td>
+<td><code>cube</code>, <code>cube-up</code>, <code>cube-inside</code>, <code>flip</code>, <code>flip-up</code>, <code>flip-diagonal</code>, <code>book</code>, <code>calendar</code>, <code>fold</code>, <code>fold-up</code>, <code>blinds</code>, <code>blinds-vertical</code>, <code>mosaic</code>, <code>mosaic-random</code>, <code>mosaic-center</code></td>
+</tr>
+<tr>
+<td>移動</td>
+<td><code>fade</code>, <code>fade-black</code>, <code>fade-white</code>, <code>blur</code>, <code>zoom</code>, <code>zoom-out</code>, <code>push</code>, <code>push-up</code>, <code>parallax</code>, <code>cover</code>, <code>cover-up</code>, <code>uncover</code>, <code>uncover-up</code>, <code>squeeze</code>, <code>spin</code>, <code>newspaper</code>, <code>swing</code>, <code>fall</code>, <code>rise</code>, <code>hinge</code>, <code>carousel</code>, <code>coverflow</code>, <code>shuffle</code>, <code>toss</code>, <code>drop</code>, <code>depart</code>, <code>wheel</code></td>
+</tr>
+<tr>
+<td>碎片</td>
+<td><code>shatter</code>, <code>explode</code>, <code>assemble</code>, <code>vortex</code>, <code>crumble</code>, <code>bricks</code>, <code>shred</code>, <code>dominoes</code>, <code>tiles-shrink</code>, <code>tiles-spiral</code>, <code>tiles-snake</code>, <code>checker</code>, <code>diamonds</code>, <code>bubbles</code>, <code>comb</code>, <code>comb-wide</code>, <code>curtain</code>, <code>stairs</code>, <code>strips</code>, <code>louver</code>, <code>quarters</code>, <code>split</code>, <code>split-up</code>, <code>doors</code>, <code>doors-close</code>, <code>hatch</code></td>
+</tr>
+<tr>
+<td>形狀</td>
+<td><code>iris</code>, <code>iris-close</code>, <code>star</code>, <code>heart</code>, <code>diamond</code>, <code>hexagon</code>, <code>triangle</code>, <code>flower</code>, <code>gear</code>, <code>corner</code>, <code>eye</code>, <code>barn</code>, <code>wipe</code>, <code>wipe-diagonal</code>, <code>wipe-soft</code>, <code>zigzag</code>, <code>waves</code>, <code>clock</code>, <code>propeller</code>, <code>fan</code>, <code>dots</code>, <code>stripes</code></td>
+</tr>
+<tr>
+<td>著色器特效（WebGL）</td>
+<td><code>ripple</code>, <code>burn</code>, <code>liquid</code>, <code>pixelate</code>, <code>glitch</code>, <code>swirl</code>, <code>dust</code>, <code>kaleidoscope</code>, <code>honeycomb</code>, <code>halftone</code>, <code>ink</code>, <code>smoke</code>, <code>melt</code>, <code>wind</code>, <code>channel</code>, <code>beam</code>, <code>hyperspace</code>, <code>glass</code>, <code>neon</code>, <code>frost</code>, <code>globe</code>, <code>curl</code></td>
+</tr>
+<tr>
+<td>3D 照片（WebGL）</td>
+<td><code>depth</code>, <code>depth-orbit</code>, <code>depth-scan</code>, <code>depth-fog</code>, <code>depth-theater</code>, <code>depth-focus</code></td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>使用 WebGL 的特效需要每張投影片都有圖片，其他特效則適用於任何內容。</li>
+<li>特效無法與 <code>preview</code> 同時使用，這時投影片會照一般方式移動。</li>
+<li>深度類特效會把照片變成 3D 場景，隨著滑鼠或手機的移動而變化。請為圖片加上深度圖，白色代表近，黑色代表遠：<code>&lt;img src=&quot;photo.jpg&quot; data-depth=&quot;photo-depth.jpg&quot;&gt;</code>。iPhone 未經授權不會提供動作資料，所以照片在 iPhone 上會自己移動。有多欄時，照片只有在切換過程中才有深度效果。</li>
+<li>來自其他網站的圖片需要加上 <code>crossorigin</code> 屬性，並取得該網站的許可。如果某個特效無法使用，會以 <code>fade</code> 代替。</li>
+<li>偏好減少動態效果的使用者不會看到任何特效。</li>
+</ul>
+<h3 id="多欄">多欄</h3>
+<p>每張投影片各自切換，一張接著一張。設定 <code>grouping: true</code> 時，會全部換成新的投影片。</p>
+<pre dir="ltr"><code class="language-js">new Sliderm(&#39;#example&#39;, {
+  columns: 3,
+  grouping: true,
+  effect: &#39;flip&#39;,
+  _effect: { target: &#39;slide&#39;, stagger: 0.4 },
+  extensions: [SlidermEffects],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>預設值</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target</code></td>
+<td><code>&#39;slide&#39;</code></td>
+<td><code>&#39;slide&#39;</code> 讓每張投影片各自切換，<code>&#39;row&#39;</code> 則把整列當成一張圖片來切換。</td>
+</tr>
+<tr>
+<td><code>stagger</code></td>
+<td><code>0.4</code></td>
+<td>最後一張投影片比第一張晚多久開始，以占 <code>duration</code> 的比例表示：從 <code>0</code>（全部同時）到 <code>0.9</code>。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="lightbox">Lightbox</h2>
+<p>以完整尺寸顯示照片。這是一個擴充功能，有自己的指令碼和 CSS 檔。</p>
+<pre dir="ltr"><code class="language-js">import Sliderm from &#39;sliderm&#39;;
+import SlidermLightbox from &#39;sliderm/dist/js/sliderm-lightbox.js&#39;;
+import &#39;sliderm/dist/css/sliderm-lightbox.css&#39;;
+
+new Sliderm(&#39;#example&#39;, {
+  lightbox: true,
+  _lightbox: { trigger: &#39;button&#39; },
+  extensions: [SlidermLightbox],
+});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>預設值</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>trigger</code></td>
+<td><code>&#39;image&#39;</code></td>
+<td>開啟 Lightbox 的方式：<code>&#39;image&#39;</code> 是點擊照片的任何位置，<code>&#39;button&#39;</code> 是點擊照片右下角的按鈕。</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td><code>true</code></td>
+<td>顯示 <code>data-caption</code> 的文字，或投影片中 <code>&lt;figcaption&gt;</code> 的文字。</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Lightbox 會使用每張投影片的第一張圖片。要指定較大的檔案，可以使用 <code>&lt;img src=&quot;small.jpg&quot; data-full=&quot;large.jpg&quot;&gt;</code>，或讓圖片連結到該檔案。</li>
+<li>如果照片是通往其他頁面的連結，請使用 <code>trigger: &#39;button&#39;</code>。使用 <code>&#39;image&#39;</code> 時，點擊會開啟 Lightbox，而不是連結。</li>
+<li>可以用方向鍵、Escape 鍵和滑動手勢操作。關閉後，輪播會停在同一張照片。</li>
+<li>會觸發 <code>lightbox.open</code> 和 <code>lightbox.close</code> 事件。按鈕文字可以用 <code>_labels: { enlarge: &#39;Enlarge image {index}&#39;, close: &#39;Close&#39; }</code> 翻譯。</li>
+</ul>
+<h2 id="方法">方法</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slideTo(page)</code></td>
+<td>移動到指定頁面，頁碼從 1 開始。<code>&#39;&gt;&#39;</code> 是下一頁，<code>&#39;&lt;&#39;</code> 是上一頁。指定的頁面不存在時會忽略。</td>
+</tr>
+<tr>
+<td><code>getPosition()</code></td>
+<td>回傳目前的頁碼。</td>
+</tr>
+<tr>
+<td><code>on(event, handler)</code></td>
+<td>加入事件監聽器。</td>
+</tr>
+<tr>
+<td><code>off(event, handler)</code></td>
+<td>移除一個事件監聽器；如果省略處理函式，則移除該事件的所有監聽器。</td>
+</tr>
+<tr>
+<td><code>getOption(name)</code></td>
+<td>回傳選項的值，例如 <code>&#39;columns&#39;</code> 或 <code>&#39;arrow.size&#39;</code>。<code>columns</code> 是符合目前螢幕的欄數。</td>
+</tr>
+<tr>
+<td><code>updateOption(name, value)</code></td>
+<td>變更選項。如果是與版面配置有關的選項，投影片會重新排列：<code>columns</code>、<code>grouping</code>、<code>loop</code>、<code>preview</code>、<code>preview.edge</code>、<code>breakpoint</code>、<code>breakpoint.columns</code>、<code>spacing</code> 和 <code>align</code>。</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>移除 Sliderm 加入的所有內容，並還原原本的 HTML。之後再呼叫這些方法不會有任何作用。</td>
+</tr>
+</tbody></table>
+</div>
+<p>調整視窗大小後，只要使用者沒有移動輪播，原本排在第一張的投影片仍會顯示在畫面上。</p>
+<h2 id="樣式">樣式</h2>
+<p>每張投影片的寬度都相同，而且只取決於 <code>columns</code>。Sliderm 會設定投影片的 <code>flex</code>、<code>min-width</code>、<code>max-width</code>、<code>box-sizing</code>、水平方向的 <code>margin</code> 以及 <code>padding</code>，所以請改為設定投影片內部元素的樣式，並用 <code>spacing</code> 選項調整間距。比投影片寬的內容不會把投影片撐開：圖片、影片和 iframe 會縮小，過長的單字會換行；至於其他內容，例如很寬的表格，請放進設有 <code>overflow-x: auto</code> 的元素裡。觸控這類元素時會捲動該元素，不會移動輪播。</p>
+<h2 id="事件">事件</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>slide.start</code></td>
+<td>輪播開始移動。</td>
+</tr>
+<tr>
+<td><code>slide.end</code></td>
+<td>輪播已經停止。如果移動途中被下一次移動打斷，只會觸發一次。</td>
+</tr>
+<tr>
+<td><code>breakpoint.changed</code></td>
+<td>欄數已經改變。</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td>輪播即將銷毀。</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="無障礙">無障礙</h2>
+<ul>
+<li>箭頭和分頁都是有名稱的按鈕，目前頁面會以 <code>aria-current</code> 標示。</li>
+<li>只有可見範圍內的投影片會納入 Tab 鍵順序，並提供給螢幕閱讀器。用來填補循環空隙的複本則不會。</li>
+<li>輪播的名稱來自 <code>_labels.carousel</code>。在你的 <code>sliderm</code> 元素上設定 <code>aria-label</code>，就能取一個更貼切的名稱。</li>
+<li>如果使用者偏好減少動態效果，投影片移動時不會有轉場，也不會自動移動。投影片中有元素取得焦點時，自動播放也會暫停等待。</li>
+<li>如果隱藏的投影片中有元素取得焦點，或是成為 <code>#photo-5</code> 這類連結的目標，輪播就會移動到那裡。在你自己的程式碼中，請使用 <code>slideTo()</code>，不要使用 <code>scrollIntoView()</code>。</li>
+<li>如果擁有焦點的投影片被移出畫面，焦點會移到投影片容器，這樣下一次按 Tab 鍵時就會從可見的投影片繼續。</li>
+</ul>
+<p>複本是用 <code>cloneNode()</code> 建立的，不會複製事件監聽器。如果你的投影片需要監聽器，請在 <code>sliderm</code> 元素上加入一個。使用者在複本的表單欄位中輸入的內容不會送出，所以含有表單欄位的投影片請使用 <code>loop: false</code> 和 <code>preview: false</code>。</p>
+<h2 id="從-1x-升級">從 1.x 升級</h2>
+<p>大多數專案只需要替換檔案。以下是有變動的地方：</p>
+<ul>
+<li>向左滑動會到下一張投影片，向右滑動會到上一張。以前的方向相反。</li>
+<li>箭頭和分頁圓點從 <code>&lt;div&gt;</code> 改為 <code>&lt;button&gt;</code> 元素。類別名稱不變，但如果你的 CSS 依賴標籤名稱，請檢查一下。請使用相同版本的 <code>sliderm.css</code>。</li>
+<li><code>destory()</code> 現在改名為 <code>destroy()</code>，<code>destory</code> 事件改名為 <code>destroy</code>。舊名稱仍然可用，但已棄用。</li>
+<li>每個輪播都有自己的選項和擴充功能。請分別傳給每個需要的輪播。</li>
+<li>預設的斷點不會再增加 <code>columns</code> 的數量。舉例來說，以前 <code>columns: 2</code> 在 900 像素寬的螢幕上會變成 3 欄。</li>
+<li><code>slide.end</code> 會在輪播停止時觸發，而不是在開始時。</li>
+<li>循環回到開頭時，<code>getPosition()</code> 會立即回傳新的頁碼，所以數字不會超出範圍。</li>
+<li><code>slideTo()</code> 會忽略不存在的頁面。</li>
+<li>投影片數量少於 <code>columns</code>，或只有一組投影片的輪播不會移動。</li>
+<li>投影片的複本沒有 <code>id</code> 和 <code>name</code> 屬性。</li>
+<li>位置在 <code>transform</code> 樣式中以百分比設定，而不是像素。</li>
+<li>過寬的內容不會再把投影片撐開。請見<a href="#%E6%A8%A3%E5%BC%8F">樣式</a>。</li>
+<li>如果擴充功能取代了內建的 <code>transform</code> 模組，收到的會是 <code>&#39;calc(-100% + 80px)&#39;</code> 這類 CSS 長度，而不是數字。<code>sliderm.go(&#39;transform&#39;, -100)</code> 的單位仍然是像素。</li>
+<li>如果擴充功能取代了內建的 <code>slide</code> 模組，第三個參數可能是 <code>&#39;stop&#39;</code> 或 <code>&#39;layout&#39;</code>，代表直接到該位置，不要轉場。為 1.x 撰寫的模組已經無法得知投影片的位置：使用 <code>preview</code> 時，兩側會各多一份複本；投影片數量少於 <code>columns</code> 時，則不會有複本。請交給 <code>sliderm.getPage()</code> 計算：<code>sliderm.go(&#39;transform&#39;, page.axis(page.cell(position)))</code>。</li>
+<li>欄數改變時，會再次呼叫負責排列投影片的模組，例如 <code>clone</code>。在那之前，會先移除類別名稱為 <code>sliderm__slide--clone</code> 或 <code>sliderm__slide--empty</code> 的元素。</li>
+<li>Sliderm 以 TypeScript 撰寫，套件已包含型別。<code>src</code> 裡的檔案現在是 <code>.ts</code> 檔，所以請匯入 <code>sliderm</code>，不要匯入 <code>sliderm/src/...</code>。</li>
+<li><code>sliderm.js</code> 是為支援 ES 模組的瀏覽器建置的，不支援 Internet Explorer。</li>
+</ul>
+
+  </main>
+</div>
+<footer><div class="wrap">
+  <p>Sliderm 以 MIT 授權條款釋出。</p>
+  <nav aria-label="頁尾"><a href="../">線上試玩</a><a href="https://github.com/terrylinooo/sliderm.js">GitHub</a></nav>
+</div></footer>
+<script>
+// Mark the section that is being read.
+const links = [...document.querySelectorAll('.toc a')];
+const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+const mark = () => {
+  const index = Math.max(sections.filter((node) => node.getBoundingClientRect().top < 120).length - 1, 0);
+  links.forEach((link, i) => (i === index ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
+};
+const menu = document.querySelector('.languages');
+document.addEventListener('click', ({ target }) => {
+  menu.open = menu.open && menu.contains(target);
+});
+document.addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>
