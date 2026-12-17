@@ -1,5 +1,6 @@
-import { setDom, findDom } from '../utilities/dom';
+import { setDom } from '../utilities/dom';
 import { cssPaginations, cssPaginationItem } from '../core/selector';
+import { getLabel } from '../core/modules/accessibility';
 
 /**
  * The view-component of Sliderm.
@@ -9,9 +10,7 @@ import { cssPaginations, cssPaginationItem } from '../core/selector';
  * @return {Object}
  */
 export default function pagination(sliderm) {
-  let max;
-  let node;
-  let event;
+  const node = setDom('div', cssPaginations);
 
   /**
    * The event handler for clicking the pagination button.
@@ -19,77 +18,50 @@ export default function pagination(sliderm) {
    * @param {Object} e PointerEvent
    */
   const click = (e) => {
-    if (cssPaginationItem === e.target.className) {
-      const index = Array.prototype.indexOf.call(node.childNodes, e.target);
-      const paginationNumber = index + 1;
-      sliderm.slideTo(paginationNumber);
+    const index = Array.from(node.children).indexOf(e.target);
+    if (index !== -1) {
+      sliderm.slideTo(index + 1);
     }
+  };
+
+  /**
+   * Add or remove buttons, because the number of pages depends on the number of columns.
+   */
+  const render = () => {
+    const max = sliderm.getPage().maximum();
+    while (node.children.length > max) {
+      node.lastChild.remove();
+    }
+    while (node.children.length < max) {
+      const dot = setDom('button', cssPaginationItem);
+      dot.type = 'button';
+      node.append(dot);
+    }
+    Array.from(node.children).forEach((dot, i) => {
+      dot.setAttribute('aria-label', getLabel(sliderm, 'page', { index: i + 1, total: max }));
+    });
   };
 
   /**
    * The event handler for marking up the active pagination button.
    */
   const mark = () => {
-    const position = sliderm.getPosition();
-    const dots = findDom(sliderm.getRoot(), `.${cssPaginations}`).children;
-    Array.from(dots).forEach((dot, index) => {
-      const paginationNumber = index + 1;
-      dot.removeAttribute('data-active');
-      if (paginationNumber === position) {
+    render();
+    Array.from(node.children).forEach((dot, index) => {
+      if (index + 1 === sliderm.getPosition()) {
         dot.setAttribute('data-active', true);
+        dot.setAttribute('aria-current', true);
+      } else {
+        dot.removeAttribute('data-active');
+        dot.removeAttribute('aria-current');
       }
     });
   };
 
-  /**
-   * Inject the pagination to the DOM.
-   */
-  const render = () => {
-    const container = setDom('div', cssPaginations);
-    max = sliderm.getPage().maximum();
-    for (let i = 0; i < max; i += 1) {
-      const dot = setDom('div', cssPaginationItem);
-      if (i === 0) {
-        dot.setAttribute('data-active', true);
-      }
-      container.append(dot);
-    }
-    node = container;
-    event = sliderm.adaptEvent(node);
-    sliderm.getRoot().append(node);
-  };
-
-  /**
-   * Remove all events and the DOM we injected.
-   */
-  const destory = () => {
-    event.off('click', click);
-    sliderm.off('slide.end', mark);
-    node.remove();
-  };
-
-  /**
-   * Listen up the events.
-   */
-  const listen = () => {
-    event.on('click', click);
-    sliderm.on('slide.end', mark);
-  };
-
-  /**
-   * Initialize.
-   */
-  const init = () => {
-    render();
-    listen();
-  };
-
-  sliderm.on('destory', destory);
-
-  sliderm.on('breakpoint.changed', () => {
-    destory();
-    init();
-  });
-
-  init();
+  node.setAttribute('role', 'group');
+  node.setAttribute('aria-label', getLabel(sliderm, 'pagination'));
+  sliderm.getRoot().append(node);
+  sliderm.adaptEvent(node).on('click', click);
+  sliderm.on('position.changed', mark);
+  sliderm.onCleanup('pagination', () => node.remove());
 }

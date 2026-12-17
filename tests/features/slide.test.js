@@ -60,7 +60,7 @@ describe('Unit testing for module slide...', () => {
     sliderm.slideTo('>');
 
     position = sliderm.getPosition();
-    expect(position).toBe(9);
+    expect(position).toBe(1);
 
     queue(() => {
       position = sliderm.getPosition();
@@ -100,7 +100,7 @@ describe('Unit testing for module slide...', () => {
     sliderm.slideTo('<');
 
     position = sliderm.getPosition();
-    expect(position).toBe(0);
+    expect(position).toBe(8);
 
     queue(() => {
       position = sliderm.getPosition();
@@ -144,7 +144,7 @@ describe('Unit testing for module slide...', () => {
     sliderm.slideTo('>');
 
     position = sliderm.getPosition();
-    expect(position).toBe(3);
+    expect(position).toBe(1);
 
     queue(() => {
       position = sliderm.getPosition();
@@ -184,7 +184,7 @@ describe('Unit testing for module slide...', () => {
     sliderm.slideTo('<');
 
     position = sliderm.getPosition();
-    expect(position).toBe(0);
+    expect(position).toBe(2);
 
     queue(() => {
       position = sliderm.getPosition();

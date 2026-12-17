@@ -1,69 +1,119 @@
-import { queue } from '../../utilities/await';
+import { queue, stop } from '../../utilities/await';
+import { prefersReducedMotion } from '../../utilities/dom';
+
+/**
+ * The running movements. `page` is the page number the slider is moving to. It's out of range
+ * when that is a cloned page.
+ */
+const movements = new WeakMap();
+
+/**
+ * Read the current horizontal position, even in the middle of a transition. It also makes
+ * the browser apply the styles set before.
+ *
+ * @param {Element} slider The DOM element of the slider container.
+ * @return {Number} In pixels, or NaN if it has no layout.
+ */
+const readAxis = (slider) => {
+  const matrix = window.getComputedStyle(slider).transform.split(',');
+  return parseFloat(matrix[4]);
+};
+
+/**
+ * Display a cell without a transition.
+ */
+const jump = (sliderm, slider, cell) => {
+  sliderm.go('transition', 'stop');
+  sliderm.go('transform', sliderm.getPage().axis(cell));
+  return readAxis(slider);
+};
+
+/**
+ * Stop the running movement. If the slider is on its way to a cloned page, continue from the same
+ * place among the original items, so that it never runs out of items.
+ *
+ * @return {Boolean} Whether there was a running movement.
+ */
+const interrupt = (sliderm, slider) => {
+  const { page: target, timer } = movements.get(sliderm) || {};
+  const page = sliderm.getPage();
+  const position = sliderm.getPosition();
+
+  stop(timer);
+  movements.delete(sliderm);
+
+  if (target === undefined || target === position) {
+    return target !== undefined;
+  }
+  // Compare where it is now with a known cell. It can't be the target, because setting the same
+  // value again doesn't stop the transition.
+  const known = page.cell(position);
+  const progress = readAxis(slider) / jump(sliderm, slider, known);
+  const cell = Number.isFinite(progress) ? progress * known : page.cell(target);
+  const shifted = cell + known - page.cell(target);
+  const minimum = Math.max(page.offset() - Math.ceil(sliderm.getOption('columns')), 0);
+  const maximum = page.offset() + sliderm.getItemCount();
+  jump(sliderm, slider, Math.min(Math.max(shifted, minimum), maximum));
+  return true;
+};
 
 /**
  * Position the slide items horizontally.
  *
  * @param {Object} sliderm The Sliderm object.
  * @param {Element} slider The DOM element of the slider container.
- * @param {...any} args The arguments
+ * @param {...any} args The arguments: the page, and how to go there. "stop" is without
+ * a transition. "layout" is the same, but for a new arrangement of the slides, which is
+ * not a movement of its own.
  */
 export default function slide(sliderm, slider, ...args) {
   const [direction, command] = args;
-  const isGrouping = sliderm.getOption('grouping');
-  const isPreview = sliderm.getOption('preview');
-  const duration = sliderm.getOption('duration');
-  const columns = sliderm.getOption('columns');
-  const isLoop = sliderm.getOption('loop');
-  const width = sliderm.getItems()[0].offsetWidth;
   const page = sliderm.getPage();
-  const isClone = isLoop || isPreview;
-  const maxPosition = page.maximum();
-  let calculatedPosition = page.calculate(direction, false);
-  const isReposition = calculatedPosition < 1 || calculatedPosition > maxPosition;
-  let distance = 1;
-  let axis = 0;
+  const target = page.calculate(direction, false);
 
-  if (!isLoop && isReposition) {
+  if (!page.isReachable(target)) {
     return;
   }
 
-  if (isGrouping) {
-    distance = 0 - (isClone ? 0 : -1) - calculatedPosition;
-    axis = width * distance * columns;
-  } else {
-    distance = 1 - (isClone ? columns : 0) - calculatedPosition;
-    axis = width * distance;
+  // Event: slide.start
+  if (command !== 'layout') {
+    sliderm.emit('slide.start');
+  }
+  if (sliderm.destroyed) {
+    return;
   }
 
-  // Event: slide.start
-  sliderm.emit('slide.start');
+  const isInstant = command !== undefined || prefersReducedMotion();
+  const duration = isInstant ? 0 : Number(sliderm.getOption('duration'));
+  const position = page.normalize(target);
+  const isInterrupted = interrupt(sliderm, slider);
+
+  if (!(duration > 0)) {
+    jump(sliderm, slider, page.cell(position));
+    sliderm.updatePosition(position);
+
+    // Event: slide.end
+    if (command !== 'layout' || isInterrupted) {
+      sliderm.emit('slide.end');
+    }
+    return;
+  }
 
   // Start sliding.
-  sliderm.go('transition', command);
-  sliderm.go('transform', axis);
-  sliderm.updatePosition(calculatedPosition);
+  sliderm.go('transition');
+  sliderm.go('transform', page.axis(page.cell(target)));
 
-  if (isReposition) {
-    queue(() => {
-      calculatedPosition = page.calculate(direction, isReposition);
+  const timer = queue(() => {
+    movements.delete(sliderm);
+    if (target !== position) {
+      jump(sliderm, slider, page.cell(position));
+    }
 
-      if (isGrouping) {
-        distance = 0 - calculatedPosition;
-        axis = width * distance * columns;
-      } else {
-        distance = 1 - columns - calculatedPosition;
-        axis = width * distance;
-      }
-
-      sliderm.go('transition', 'stop');
-      sliderm.go('transform', axis);
-      sliderm.updatePosition(calculatedPosition);
-
-      // Event: slide.end
-      sliderm.emit('slide.end');
-    }, duration + 10);
-  } else {
     // Event: slide.end
     sliderm.emit('slide.end');
-  }
+  }, duration + 10);
+
+  movements.set(sliderm, { page: target, timer });
+  sliderm.onCleanup('slide', () => stop(timer));
+  sliderm.updatePosition(position);
 }

@@ -50,4 +50,18 @@ describe('Unit testing for component pagination...', () => {
     expect(position).toBe(3);
     expect(sliderm.go).toHaveBeenCalled();
   });
+
+  test('The buttons are kept while sliding, because one of them could have the focus.', () => {
+    sliderm = new Sliderm('.sliderm');
+    const before = Array.from(document.querySelector(`.${cssPaginations}`).children);
+    sliderm.slideTo(3);
+    expect(Array.from(document.querySelector(`.${cssPaginations}`).children)).toEqual(before);
+    expect(before.every((node) => node.isConnected)).toBe(true);
+  });
+
+  test('A click between the buttons does nothing.', () => {
+    sliderm = new Sliderm('.sliderm');
+    document.querySelector(`.${cssPaginations}`).click();
+    expect(sliderm.getPosition()).toBe(1);
+  });
 });

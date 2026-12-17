@@ -37,7 +37,7 @@ describe('Unit testing for module columns...', () => {
 
     const item = document.querySelector(`.${cssSliderItem}`);
     const flex = item.style.getPropertyValue('flex');
-    expect(flex).toBe('0 0 33.33%');
+    expect(flex).toMatch(/^0 0 33\.33333\d*%$/);
   });
 
   test('Set the option columns to 4 and check the width.', () => {

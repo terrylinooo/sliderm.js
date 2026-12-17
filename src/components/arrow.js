@@ -1,6 +1,7 @@
 import { setDom } from '../utilities/dom';
 import { size, bold, shape, color, bgColor, opacity } from './arrow/options';
 import { cssButtonNext, cssButtonPrev } from '../core/selector';
+import { getLabel } from '../core/modules/accessibility';
 
 /**
  * The view-component of Sliderm.
@@ -17,8 +18,8 @@ export default function arrow(sliderm) {
     const properties = { size, bold, shape, color, bgColor, opacity };
     const names = Object.keys(properties);
 
-    const prevButton = setDom('div', cssButtonPrev);
-    const nextButton = setDom('div', cssButtonNext);
+    const prevButton = setDom('button', cssButtonPrev);
+    const nextButton = setDom('button', cssButtonNext);
     const prevEvent = sliderm.adaptEvent(prevButton);
     const nextEvent = sliderm.adaptEvent(nextButton);
     let prevIcon = null;
@@ -48,6 +49,12 @@ export default function arrow(sliderm) {
       }
     }
 
+    prevButton.type = 'button';
+    nextButton.type = 'button';
+    prevButton.setAttribute('aria-label', getLabel(sliderm, 'previous'));
+    nextButton.setAttribute('aria-label', getLabel(sliderm, 'next'));
+    prevIcon.setAttribute('aria-hidden', 'true');
+    nextIcon.setAttribute('aria-hidden', 'true');
     prevButton.append(prevIcon);
     nextButton.append(nextIcon);
     sliderm.getRoot().append(prevButton);
@@ -61,7 +68,14 @@ export default function arrow(sliderm) {
       sliderm.slideTo('>');
     });
 
-    sliderm.on('destory', () => {
+    // Tell when there is nothing more to slide. The button keeps the focus that way.
+    sliderm.on('position.changed', () => {
+      const page = sliderm.getPage();
+      prevButton.setAttribute('aria-disabled', !page.isReachable(page.calculate('<')));
+      nextButton.setAttribute('aria-disabled', !page.isReachable(page.calculate('>')));
+    });
+
+    sliderm.onCleanup('arrow', () => {
       prevButton.remove();
       nextButton.remove();
     });

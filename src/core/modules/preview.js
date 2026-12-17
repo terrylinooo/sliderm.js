@@ -6,12 +6,8 @@
  */
 export default function preview(sliderm, slider) {
   if (!sliderm.getOption('preview')) {
+    sliderm.patch.restoreStyle(slider, 'padding');
     return;
   }
-  const edge = sliderm.getOption('preview.edge');
-  slider.style.setProperty('padding', `0 ${edge}px`);
-
-  sliderm.on('destory', () => {
-    slider.style.removeProperty('padding');
-  });
+  sliderm.patch.setStyle(slider, 'padding', `0 ${sliderm.getOption('preview.edge')}px`);
 }

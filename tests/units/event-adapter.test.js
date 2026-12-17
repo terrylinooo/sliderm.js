@@ -34,8 +34,27 @@ describe('Unit testing for the class EventAdapter...', () => {
 
     event.destory();
 
-    expect(() => {
-      event.emit('initialized');
-    }).toThrow(TypeError);
+    console.log = jest.fn();
+    event.emit('initialized');
+    expect(console.log).not.toHaveBeenCalled();
+  });
+
+  test('Several handlers of the same event are all removed.', () => {
+    const first = jest.fn();
+    const second = jest.fn();
+    event.on('click', first);
+    event.on('click', second);
+    event.emit('click');
+    event.off('click', first);
+    event.emit('click');
+    event.off('unknown');
+    expect(first).toHaveBeenCalledTimes(1);
+    expect(second).toHaveBeenCalledTimes(2);
+
+    event.destroy();
+    event.on('click', first);
+    document.querySelector(`.${cssSliderWrapper}`).click();
+    expect(first).toHaveBeenCalledTimes(1);
+    expect(second).toHaveBeenCalledTimes(2);
   });
 });

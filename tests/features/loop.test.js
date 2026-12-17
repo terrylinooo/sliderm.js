@@ -66,4 +66,27 @@ describe('Unit testing for module loop...', () => {
     const items2 = document.querySelector(`.${cssSliderContainer}`).children;
     expect(items2.length).toBe(5);
   });
+
+  test('The empty items have no content.', () => {
+    sliderm = new Sliderm('.sliderm', { columns: 4, grouping: true });
+    const empty = document.querySelectorAll(`.${cssEmptyItem}`);
+    expect(empty.length).toBe(6);
+    empty.forEach((item) => expect(item.innerHTML).toBe(''));
+  });
+
+  test('One slide, or one group, does not loop.', () => {
+    document.body.innerHTML = html(1);
+    sliderm = new Sliderm('.sliderm', { columns: 1 });
+    expect(document.querySelectorAll(`.${cssCloneItem}`).length).toBe(0);
+    document.body.innerHTML = html(4);
+    sliderm = new Sliderm('.sliderm', { columns: 4, grouping: true });
+    expect(document.querySelectorAll(`.${cssCloneItem}`).length).toBe(0);
+    sliderm = new Sliderm('.sliderm', { columns: 4 });
+    expect(document.querySelectorAll(`.${cssCloneItem}`).length).toBe(8);
+  });
+
+  test('A part of a column needs a whole clone.', () => {
+    sliderm = new Sliderm('.sliderm', { columns: 2.5 });
+    expect(document.querySelectorAll(`.${cssCloneItem}`).length).toBe(6);
+  });
 });

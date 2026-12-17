@@ -3,10 +3,10 @@
 ![Test](https://github.com/terrylinooo/sliderm.js/actions/workflows/testing.yml/badge.svg) [![codecov](https://codecov.io/gh/terrylinooo/sliderm.js/branch/master/graph/badge.svg?token=poJlzJqTlq)](https://codecov.io/gh/terrylinooo/sliderm.js) [![DeepScan grade](https://deepscan.io/api/teams/19398/projects/22800/branches/678024/badge/grade.svg)](https://deepscan.io/dashboard#view=project&tid=19398&pid=22800&bid=678024)
 
 
-Sliderm is a slider & carousel JavaScript library. The packed size of `sliderm.js` is less than 19 KB, lightweight but feature-rich.
+Sliderm is a slider & carousel JavaScript library. `sliderm.js` is about 25 KB (8 KB gzipped), lightweight but feature-rich.
 
 - Dependency-free.
-- Code quality check passed and fully tested with 100% coverage rate.
+- Code quality check passed, with tests that cover 100% of the lines, statements and functions.
 - Flexible, easy to extend by writing your own extensions.
 
 ## Demo
@@ -23,6 +23,7 @@ Try it yourself on [JSFiddle](https://jsfiddle.net/terrylinooo/neqvwbru/).
     - Preview the edge of the previous and next slide items.
 - Autoplay.
 - Infinite loop.
+- Usable with a keyboard and a screen reader.
 - Slide grouping items or single one.
 - and more... check out the [options](#options) for more details.
 
@@ -113,7 +114,9 @@ sliderm.on('slide.end', () => {
 | `align` | `'center'` | The vertical alignment of the items: `'top'`, `'center'` or `'bottom'`. |
 | `extensions` | `[]` | Your own modules and components. Each one is a named function. |
 
-The details of a feature are set by an option of the same name with the prefix `_`. Such an object replaces the default one, so specify all of its fields.
+Instead of a CSS selector, you can also pass a DOM element: `new Sliderm(element, options)`.
+
+The details of a feature are set by an option of the same name with the prefix `_`. The fields you leave out keep their default values.
 
 | Option | Default |
 |---|---|
@@ -123,9 +126,71 @@ The details of a feature are set by an option of the same name with the prefix `
 | `_breakpoint` | `{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }` |
 | `_touch` | `{ threshold: 10, duration: 300 }` |
 | `_autoplay` | `{ direction: 'right', duration: 5000 }` |
+| `_labels` | `{ carousel: 'Carousel', slide: 'Slide {index} of {total}', previous: 'Previous slide', next: 'Next slide', pagination: 'Pagination', page: 'Go to page {index}' }` |
 
 - `_arrow`: `size` is between 13 and 28, `shape` is `'circle'`, `'square'` or `'none'`, and `bold` is 1, 2 or 3.
-- `_breakpoint`: the keys are the numbers of columns, and the values are the screen widths in pixels below which they apply.
+- `_breakpoint`: the keys are the numbers of columns, and the values are the screen widths in pixels below which they apply. They only reduce the number of `columns`. If you set the `columns` field, it replaces all of the default breakpoints.
+- `_touch`: `threshold` is the minimum distance of a swipe in pixels, and `duration` is its maximum duration in milliseconds. A shorter movement is a tap, so it opens a link. Browsers treat 10 to 15 pixels as a tap themselves, so a much lower threshold makes links harder to tap.
+- `_labels`: the texts for screen readers. Translate them if your site is not in English.
+
+## Methods
+
+| Method | Description |
+|---|---|
+| `slideTo(page)` | Slides to a page, starting from 1. `'>'` is the next one and `'<'` is the previous one. A page that doesn't exist is ignored. |
+| `getPosition()` | Returns the number of the current page. |
+| `on(event, handler)` | Adds an event listener. |
+| `off(event, handler)` | Removes an event listener, or all of them if you leave out the handler. |
+| `getOption(name)` | Returns an option, for example `'columns'` or `'arrow.size'`. `columns` is the number that fits the current screen. |
+| `updateOption(name, value)` | Changes an option. The slides are rearranged if it's about their layout: `columns`, `grouping`, `loop`, `preview`, `preview.edge`, `breakpoint`, `breakpoint.columns`, `spacing` and `align`. |
+| `destroy()` | Removes everything Sliderm has added and puts the original HTML back. The methods do nothing afterwards. |
+
+After a resize, the slider still displays the slide that was the first one before, as long as the user doesn't move it.
+
+## Styles
+
+Every slide has the same width, which depends only on `columns`. Sliderm sets `flex`, `min-width`, `max-width`, `box-sizing`, the horizontal `margin` and the `padding` of the slides, so style the elements inside of them instead, and use the option `spacing` for the space in between. Content that is wider than a slide doesn't stretch it: images, videos and iframes are scaled down, long words are wrapped, and for anything else, such as a wide table, put it in an element with `overflow-x: auto`. Touching such an element scrolls it, and doesn't move the slider.
+
+## Events
+
+| Event | Description |
+|---|---|
+| `slide.start` | The slider starts to slide. |
+| `slide.end` | The slider has stopped. It's emitted only once if a movement is interrupted by the next one. |
+| `breakpoint.changed` | The number of columns has changed. |
+| `destroy` | The slider is about to be destroyed. |
+
+## Accessibility
+
+- The arrows and the pagination are buttons with names, and the current page is marked with `aria-current`.
+- Only the slides in the visible area are in the tab order and available to screen readers. The copies that fill the gaps of a loop are not.
+- The slider is named by `_labels.carousel`. Set an `aria-label` on your `sliderm` element to give it a better name.
+- The slides move without a transition, and not by themselves, if the user prefers reduced motion. Autoplay also waits while something in a slide has the focus.
+- If something in a hidden slide gets the focus, or if it's the target of a link such as `#photo-5`, the slider moves there. From your own code, use `slideTo()` instead of `scrollIntoView()`.
+- If the slide with the focus is moved away, the slide container gets the focus, so that the next Tab key continues in the visible slides.
+
+The copies are made with `cloneNode()`, which doesn't copy event listeners. If your slides need them, add one listener to the `sliderm` element. What users type into a form field of a copy isn't submitted, so use `loop: false` and `preview: false` for slides with form fields.
+
+## Upgrading from 1.x
+
+Most projects only need to replace the files. These things have changed:
+
+- Swiping left goes to the next slide, and swiping right to the previous one. It was the other way around.
+- The arrows and the pagination dots are `<button>` elements instead of `<div>`. Their class names are the same, but check your CSS if it relies on the tag names. Use the `sliderm.css` of the same version.
+- `destory()` is now called `destroy()`, and the event `destory` is called `destroy`. The old names still work, but they are deprecated.
+- Each slider has its own options and extensions. Pass them to every slider that needs them.
+- The default breakpoints don't increase the number of `columns` anymore. For example, `columns: 2` became 3 columns on a 900-pixel screen.
+- `slide.end` is emitted when the slider has stopped, not when it starts.
+- `getPosition()` returns the new page right away while a loop starts over, so the number is never out of range.
+- `slideTo()` ignores a page that doesn't exist.
+- A slider with fewer slides than `columns`, or with only one group, doesn't move.
+- The copies of the slides have no `id` and `name` attributes.
+- The position is set as a percentage in the `transform` style, instead of pixels.
+- Wide content doesn't stretch a slide anymore. See [Styles](#styles).
+- If an extension replaces the built-in module `transform`, it gets a CSS length such as `'calc(-100% + 80px)'` instead of a number. `sliderm.go('transform', -100)` still means pixels.
+- If an extension replaces the built-in module `slide`, its third argument can be `'stop'` or `'layout'`: go there without a transition. A module written for 1.x doesn't know where the slides are anymore: with `preview` there is one more copy on each side, and there are no copies if there are fewer slides than `columns`. Let `sliderm.getPage()` calculate it: `sliderm.go('transform', page.axis(page.cell(position)))`.
+- The modules for the arrangement of the slides, such as `clone`, are called again when the number of columns changes. Elements with the class name `sliderm__slide--clone` or `sliderm__slide--empty` are removed before that.
+- `sliderm.js` is built for browsers that support ES modules. Internet Explorer is not supported.
 
 ## About
 

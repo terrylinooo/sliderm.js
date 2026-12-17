@@ -27,12 +27,8 @@ export default class EventDispatcher {
    * @param {Function} handler Named function used to indicate the memory reference to remove it.
    */
   off(name, handler) {
-    if (handler !== undefined) {
-      this.events[name].forEach((item, index) => {
-        if (item === handler) {
-          this.events[name].splice(index, 1);
-        }
-      });
+    if (handler !== undefined && this.events[name] !== undefined) {
+      this.events[name] = this.events[name].filter((item) => item !== handler);
       return;
     }
     delete this.events[name];
@@ -45,18 +41,26 @@ export default class EventDispatcher {
    * @param {...any} args The agruments.
    */
   emit(name, ...args) {
-    if (this.events[name] === undefined || !Array.isArray(this.events[name])) {
-      return;
-    }
-    this.events[name].forEach((closure) => {
-      closure(...args);
+    const { events } = this;
+    (events[name] || []).forEach((closure) => {
+      // One of them could have destroyed everything.
+      if (this.events === events) {
+        closure(...args);
+      }
     });
   }
 
   /**
-   * As you see, destory everything.
+   * As you see, destroy everything.
+   */
+  destroy() {
+    this.events = {};
+  }
+
+  /**
+   * @deprecated Use destroy() instead.
    */
   destory() {
-    delete this.events;
+    this.destroy();
   }
 }

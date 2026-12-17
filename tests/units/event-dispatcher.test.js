@@ -30,8 +30,19 @@ describe('Unit testing for the class EventDispatcher...', () => {
 
     event.destory();
 
-    expect(() => {
-      event.emit('initialized');
-    }).toThrow(TypeError);
+    console.log = jest.fn();
+    event.emit('initialized');
+    expect(console.log).not.toHaveBeenCalled();
+  });
+
+  test('A listener can be removed while the event is emitted.', () => {
+    const last = jest.fn();
+    const first = () => event.off('slide', first);
+    event.on('slide', first);
+    event.on('slide', last);
+    event.emit('slide');
+    event.emit('slide');
+    expect(last).toHaveBeenCalledTimes(2);
+    expect(() => event.off('unknown', first)).not.toThrow();
   });
 });

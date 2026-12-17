@@ -68,4 +68,35 @@ describe('Unit testing for Slidem main class...', () => {
 
     expect(console.log.mock.calls[0][0]).toBe('demoModule is executed.');
   });
+
+  test('The state while the extensions are mounted, and of an invalid slider.', () => {
+    const states = [];
+    const state = (instance) => [
+      instance.getItemCount(),
+      instance.getItems().length,
+      instance.getGroupCount(),
+      instance.getPosition(),
+      instance.updateCurrentItems(),
+      instance.initialized,
+      instance.destroyed,
+    ];
+    const component = (instance) => states.push(state(instance));
+    Object.defineProperty(component, 'name', { value: 'myComponent' });
+    sliderm = new Sliderm('.sliderm', { myComponent: true, extensions: [component] });
+    expect(states).toEqual([[8, 8, 2, 1, true, false, false]]);
+
+    console.error = jest.fn();
+    expect(state(new Sliderm('.hello'))).toEqual([0, 0, 0, 1, false, false, true]);
+  });
+
+  test('Only the options about the layout rearrange the slides.', () => {
+    sliderm = new Sliderm('.sliderm', { breakpoint: false });
+    jest.spyOn(sliderm, 'go');
+    sliderm.updateOption('arrow.size', 20);
+    sliderm.updateOption('duration', 20);
+    expect(sliderm.go).not.toHaveBeenCalled();
+    sliderm.updateOption('columns', '3');
+    expect(sliderm.go).toHaveBeenCalled();
+    expect(sliderm.getOption('columns')).toBe(3);
+  });
 });

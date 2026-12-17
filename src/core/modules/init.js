@@ -1,5 +1,5 @@
 import { cssWrapper } from '../selector';
-import { queue } from '../../utilities/await';
+import { queue, stop } from '../../utilities/await';
 
 /**
  * Do things in the initializing statge.
@@ -7,16 +7,29 @@ import { queue } from '../../utilities/await';
  * @param {Object} sliderm The Sliderm object.
  */
 export default function init(sliderm) {
-  const duration = sliderm.getOption('duration');
   const root = sliderm.getRoot();
+  const added = [`${cssWrapper}--initialize`, `${cssWrapper}--initialized`, `${cssWrapper}--rtl`];
+  let timerId = null;
+
+  if (!root.classList.contains(cssWrapper)) {
+    added.push(cssWrapper);
+  }
   root.classList.add(cssWrapper);
   root.classList.remove(`${cssWrapper}--initialized`);
   root.classList.add(`${cssWrapper}--initialize`);
 
   sliderm.on('initialized', () => {
-    queue(() => {
+    timerId = queue(() => {
       root.classList.remove(`${cssWrapper}--initialize`);
       root.classList.add(`${cssWrapper}--initialized`);
-    }, duration + 50);
+    }, Number(sliderm.getOption('duration')) + 50);
+  });
+
+  sliderm.onCleanup('init', () => {
+    stop(timerId);
+    root.classList.remove(...added);
+    if (root.classList.length === 0) {
+      root.removeAttribute('class');
+    }
   });
 }

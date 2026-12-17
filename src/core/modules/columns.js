@@ -8,11 +8,14 @@
  */
 export default function columns(sliderm, slider, ...args) {
   const [item] = args;
-  const per = sliderm.getOption('columns');
-  const itemWidth = parseFloat(((1 / per) * 100).toFixed(2));
-  item.style.setProperty('flex', `0 0 ${itemWidth}%`);
+  const { patch } = sliderm;
 
-  sliderm.on('destory', () => {
-    item.style.removeProperty('flex');
-  });
+  // The position of the slider is calculated from this width, so neither the content
+  // nor another style sheet may change it.
+  patch.setStyle(item, 'min-width', '0');
+  patch.setStyle(item, 'max-width', 'none');
+  patch.setStyle(item, 'box-sizing', 'border-box');
+  patch.setStyle(item, 'margin-left', '0');
+  patch.setStyle(item, 'margin-right', '0');
+  patch.setStyle(item, 'flex', `0 0 ${sliderm.getPage().cellWidth()}%`);
 }

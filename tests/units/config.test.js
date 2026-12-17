@@ -51,5 +51,13 @@ describe('Unit testing for the configuration...', () => {
       direction: 'right',
       duration: 5000,
     });
+    expect(config._labels).toMatchObject({
+      carousel: 'Carousel',
+      slide: 'Slide {index} of {total}',
+      previous: 'Previous slide',
+      next: 'Next slide',
+      pagination: 'Pagination',
+      page: 'Go to page {index}',
+    });
   });
 });

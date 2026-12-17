@@ -37,4 +37,11 @@ describe('Unit testing for the console utility...', () => {
     const domExist = findDom(wrapper, `.${cssSliderContainer}`);
     expect(domExist).toBeInstanceOf(HTMLDivElement);
   });
+
+  test('Check the function - getDom, with an element', () => {
+    const wrapper = document.querySelector(`.${cssSliderWrapper}`);
+    expect(getDom(wrapper)).toBe(wrapper);
+    expect(getDom(null)).toBe(null);
+    expect(getDom({})).toBe(null);
+  });
 });

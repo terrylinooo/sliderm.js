@@ -1,6 +1,6 @@
 {
   "name": "sliderm",
-  "version": "1.1.1",
+  "version": "2.0.0",
   "description": "The most light-weight dependency-free slider and carousel JavaScript library.",
   "main": "dist/js/sliderm.js",
   "module": "src/sliderm.js",
@@ -12,6 +12,7 @@
     "build": "webpack --mode production",
     "watch": "webpack --watch --mode development",
     "test": "jest --verbose false",
+    "test:browser": "node tests/browser/run.js",
     "coverage": "npm test -- --coverage"
   },
   "jest": {

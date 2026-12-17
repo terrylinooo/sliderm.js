@@ -14,14 +14,12 @@ export default function touchEventFactory(type, direction, distance) {
   const touches = [];
   let touch = null;
 
-  if (type === 'touchstart' || type === 'touchmove') {
+  if (type === 'touchstart') {
     touch = new Touch(300);
-  } else if (type === 'touchend') {
-    if (direction === 'right') {
-      touch = new Touch(300 - distance);
-    } else {
-      touch = new Touch(300 + distance);
-    }
+  } else if (direction === 'right') {
+    touch = new Touch(300 + distance);
+  } else {
+    touch = new Touch(300 - distance);
   }
 
   touches.push(touch);

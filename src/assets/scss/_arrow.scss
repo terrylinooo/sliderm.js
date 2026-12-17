@@ -10,10 +10,15 @@
       overflow: hidden;
       width: 32px;
       height: 32px;
+      margin: 0;
+      padding: 0;
+      border: 0;
       background-color: #000;
       color: #fff;
+      font: inherit;
       opacity: 0.5;
       cursor: pointer;
+      appearance: none;
 
       span {
         opacity: 1;
@@ -49,6 +54,24 @@
       span {
         margin-right: -3px;
       }
+    }
+  }
+
+  // The next slide is on the left side in right-to-left languages.
+  &--rtl &__button {
+    &--previous,
+    &--next {
+      transform: scaleX(-1);
+    }
+
+    &--previous {
+      right: -16px;
+      left: auto;
+    }
+
+    &--next {
+      right: auto;
+      left: -16px;
     }
   }
 }

@@ -1,6 +1,7 @@
 import pagination from '../components/paginiation';
 import spinner from '../components/spinner';
 import arrow from '../components/arrow';
+import accessibility from './modules/accessibility';
 import transition from './modules/transition';
 import breakpoint from './modules/breakpoint';
 import transform from './modules/transform';
@@ -11,6 +12,7 @@ import preview from './modules/preview';
 import spacing from './modules/spacing';
 import clone from './modules/clone';
 import align from './modules/align';
+import reveal from './modules/reveal';
 import touch from './modules/touch';
 import slide from './modules/slide';
 import loop from './modules/loop';
@@ -21,6 +23,7 @@ import init from './modules/init';
  * because minifiers rename those.
  */
 export const modules = {
+  accessibility,
   breakpoint,
   transition,
   transform,
@@ -29,6 +32,7 @@ export const modules = {
   columns,
   preview,
   spacing,
+  reveal,
   align,
   touch,
   clone,

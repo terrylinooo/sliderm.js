@@ -243,4 +243,54 @@ export default {
      */
     duration: 5000,
   },
+
+  /**
+   * The texts for screen readers. Translate them if your site is not in English.
+   * The placeholders {index} and {total} are replaced with numbers.
+   *
+   * @type {Object}
+   */
+  _labels: {
+    /**
+     * The name of the slider, unless your HTML already has an aria-label or aria-labelledby.
+     *
+     * @type {String}
+     */
+    carousel: 'Carousel',
+
+    /**
+     * The name of a slide, unless your HTML already has one.
+     *
+     * @type {String}
+     */
+    slide: 'Slide {index} of {total}',
+
+    /**
+     * The previous button.
+     *
+     * @type {String}
+     */
+    previous: 'Previous slide',
+
+    /**
+     * The next button.
+     *
+     * @type {String}
+     */
+    next: 'Next slide',
+
+    /**
+     * The group of the pagination dots.
+     *
+     * @type {String}
+     */
+    pagination: 'Pagination',
+
+    /**
+     * A pagination dot.
+     *
+     * @type {String}
+     */
+    page: 'Go to page {index}',
+  },
 };

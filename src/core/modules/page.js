@@ -1,5 +1,10 @@
+import { noItem } from '../selector';
+
 /**
- * Calculate the current page number and the maximum page number.
+ * Calculate the page numbers, and where the pages are in the slider container.
+ *
+ * A cell is the room for one item. The cells are counted from the first child of the slider
+ * container, which is a cloned item if the slider has them.
  */
 export default class Page {
   /**
@@ -15,38 +20,21 @@ export default class Page {
    * Calculate what the pagination number will be.
    *
    * @param {...any} args The arguments.
-   * @return {Number} The result pagination number.
+   * @return {Number} The result pagination number. NaN if the first argument is invalid.
    */
   calculate(...args) {
     const [direction, isReposition] = args;
-    const columns = this.sliderm.getOption('columns');
     const isGrouping = this.sliderm.getOption('grouping');
-    const itemCount = this.sliderm.getItemCount();
-    const groupCount = this.sliderm.getGroupCount();
+    const unitCount = isGrouping ? this.sliderm.getGroupCount() : this.sliderm.getItemCount();
     const position = this.sliderm.getPosition();
-    const unitCount = isGrouping ? groupCount : itemCount;
-    let current = position;
-    let result = 0;
 
-    if (isGrouping) {
-      const originalGroup = Math.ceil((position * columns) / columns);
-      current = originalGroup;
+    if (direction === '>') {
+      return position + 1 > unitCount && isReposition ? 1 : position + 1;
     }
-
-    if (typeof direction === 'number') {
-      result = direction;
-    } else if (direction === '>') {
-      result = current + 1;
-      if (result > unitCount && isReposition) {
-        result = 1;
-      }
-    } else if (direction === '<') {
-      result = current - 1;
-      if (result <= 0 && isReposition) {
-        result = unitCount;
-      }
+    if (direction === '<') {
+      return position - 1 <= 0 && isReposition ? unitCount : position - 1;
     }
-    return result;
+    return parseFloat(direction);
   }
 
   /**
@@ -55,20 +43,179 @@ export default class Page {
    * @return {Number}
    */
   maximum() {
-    const isLoop = this.sliderm.getOption('loop');
-    const isPreview = this.sliderm.getOption('preview');
-    const isGrouping = this.sliderm.getOption('grouping');
-    const columns = this.sliderm.getOption('columns');
-    const isClone = isLoop || isPreview;
+    const itemCount = this.sliderm.getItemCount();
 
-    if (isGrouping) {
+    if (this.isStatic()) {
+      return Math.min(itemCount, 1);
+    }
+
+    if (this.sliderm.getOption('grouping')) {
       return this.sliderm.getGroupCount();
     }
 
-    if (isClone) {
-      return this.sliderm.getItemCount();
+    if (this.hasClones()) {
+      return itemCount;
     }
 
-    return this.sliderm.getItemCount() - columns + 1;
+    return Math.ceil(itemCount - this.sliderm.getOption('columns')) + 1;
+  }
+
+  /**
+   * Check if there are too few items to slide.
+   *
+   * @return {Boolean}
+   */
+  isStatic() {
+    const itemCount = this.sliderm.getItemCount();
+    return (
+      itemCount <= 1 ||
+      itemCount < this.sliderm.getOption('columns') ||
+      (Boolean(this.sliderm.getOption('grouping')) && this.sliderm.getGroupCount() <= 1)
+    );
+  }
+
+  /**
+   * Check if the slider starts over after the last page.
+   *
+   * @return {Boolean}
+   */
+  isLoop() {
+    return Boolean(this.sliderm.getOption('loop')) && !this.isStatic();
+  }
+
+  /**
+   * Check if the items are cloned to both sides.
+   *
+   * @return {Boolean}
+   */
+  hasClones() {
+    const isClone = this.sliderm.getOption('loop') || this.sliderm.getOption('preview');
+    return Boolean(isClone) && !this.isStatic();
+  }
+
+  /**
+   * Check if the slider can go to a page. With the option loop, that includes the cloned pages
+   * right before the first one and right after the last one.
+   *
+   * @param {Number} position The page number.
+   * @return {Boolean}
+   */
+  isReachable(position) {
+    const extra = this.isLoop() ? 1 : 0;
+    return (
+      Number.isInteger(position) && position >= 1 - extra && position <= this.maximum() + extra
+    );
+  }
+
+  /**
+   * Get the original page of a cloned one.
+   *
+   * @param {Number} position A reachable page number.
+   * @return {Number}
+   */
+  normalize(position) {
+    const maximum = this.maximum();
+    return ((position - 1 + maximum) % maximum) + 1;
+  }
+
+  /**
+   * The number of the cloned items on each side.
+   *
+   * @return {Number}
+   */
+  cloneCount() {
+    if (!this.hasClones()) {
+      return 0;
+    }
+    // One more for the edge that is visible while a cloned page is displayed.
+    const edge = this.sliderm.getOption('preview') ? 1 : 0;
+    return Math.ceil(this.sliderm.getOption('columns')) + edge;
+  }
+
+  /**
+   * The number of items to move per page.
+   *
+   * @return {Number}
+   */
+  unit() {
+    return this.sliderm.getOption('grouping') ? this.sliderm.getOption('columns') : 1;
+  }
+
+  /**
+   * The index of the first item of the current page.
+   *
+   * @return {Number}
+   */
+  first() {
+    return (this.sliderm.getPosition() - 1) * this.unit();
+  }
+
+  /**
+   * Check if an item is in the visible area on the current page.
+   *
+   * @param {Number} index The index of the item.
+   * @return {Boolean}
+   */
+  isVisible(index) {
+    return index >= this.first() && index < this.first() + this.sliderm.getOption('columns');
+  }
+
+  /**
+   * The page to display an item. If possible, it's the first one on that page.
+   *
+   * @param {Number} index The index of the item.
+   * @return {Number}
+   */
+  pageOf(index) {
+    const position = Math.floor(index / this.unit()) + 1;
+    return Math.max(Math.min(position, this.maximum()), 1);
+  }
+
+  /**
+   * The cell of the first item, which is the number of cloned items before it.
+   *
+   * @return {Number}
+   */
+  offset() {
+    const cells = Array.from(this.sliderm.slider.children).filter((node) => !node.matches(noItem));
+    return Math.max(cells.indexOf(this.sliderm.getItems()[0]), 0);
+  }
+
+  /**
+   * The first cell of a page.
+   *
+   * @param {Number} position The page number.
+   * @return {Number}
+   */
+  cell(position) {
+    return this.offset() + (position - 1) * this.unit();
+  }
+
+  /**
+   * The width of a cell.
+   *
+   * @return {Number} In percent of the content width of the slider container.
+   */
+  cellWidth() {
+    return 100 / this.sliderm.getOption('columns');
+  }
+
+  /**
+   * How far the slider container has to be moved to display a cell.
+   *
+   * The result is relative to the width of the container, so it is still right after
+   * the container has been resized. The percentage of a transform includes the padding
+   * and the border.
+   *
+   * @param {Number} cell The cell number, can be a fraction.
+   * @return {String}
+   */
+  axis(cell) {
+    const style = window.getComputedStyle(this.sliderm.slider);
+    const padding = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
+      .map((name) => parseFloat(style[name]) || 0)
+      .reduce((sum, width) => sum + width, 0);
+    const percent = cell * this.cellWidth() * (style.direction === 'rtl' ? 1 : -1);
+    return `calc(${percent.toFixed(4)}% + ${((-percent / 100) * padding).toFixed(4)}px)`;
   }
 }

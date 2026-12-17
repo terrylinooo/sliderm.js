@@ -1,4 +1,3 @@
-/* eslint-disable class-methods-use-this */
 /**
  * Mock TouchEvent
  */
@@ -6,9 +5,12 @@ export default class TouchEvent {
   constructor(type, options) {
     this.type = type;
     this.changedTouches = options.changedTouches;
+    this.touches = options.touches || options.changedTouches;
+    this.cancelable = true;
+    this.defaultPrevented = false;
   }
 
   preventDefault() {
-    return false;
+    this.defaultPrevented = true;
   }
 }

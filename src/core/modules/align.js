@@ -1,3 +1,5 @@
+import { cssWrapper } from '../selector';
+
 /**
  * Align the slide items vartically.
  *
@@ -7,13 +9,25 @@
 export default function align(sliderm, slider) {
   const option = sliderm.getOption('align');
 
-  if (option === 'center') {
-    slider.style.setProperty('align-items', 'center');
-  } else if (option === 'bottom') {
-    slider.style.setProperty('align-items', 'flex-end');
+  if (window.getComputedStyle(slider).direction === 'rtl') {
+    sliderm.getRoot().classList.add(`${cssWrapper}--rtl`);
   }
 
-  sliderm.on('destory', () => {
-    slider.style.removeProperty('align-items');
-  });
+  // Horizontally, the items have to be next to each other from the start. If there are too few
+  // of them to slide, it's up to the style sheet.
+  if (sliderm.getPage().isStatic()) {
+    sliderm.patch.restoreStyle(slider, 'justify-content');
+    sliderm.patch.restoreStyle(slider, 'column-gap');
+  } else {
+    sliderm.patch.setStyle(slider, 'justify-content', 'flex-start');
+    sliderm.patch.setStyle(slider, 'column-gap', '0');
+  }
+
+  if (option === 'center') {
+    sliderm.patch.setStyle(slider, 'align-items', 'center');
+  } else if (option === 'bottom') {
+    sliderm.patch.setStyle(slider, 'align-items', 'flex-end');
+  } else {
+    sliderm.patch.restoreStyle(slider, 'align-items');
+  }
 }

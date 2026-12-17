@@ -12,6 +12,7 @@ export default class EventAdapter {
   constructor(target) {
     this.target = target;
     this.events = {};
+    this.destroyed = false;
   }
 
   /**
@@ -19,20 +20,30 @@ export default class EventAdapter {
    *
    * @param {String} event
    * @param {Function} handler
+   * @param {Object} options The options of addEventListener.
    */
-  on(event, handler) {
-    this.events[event] = handler;
-    this.target.addEventListener(event, this.events[event]);
+  on(event, handler, options = undefined) {
+    if (this.destroyed) {
+      return;
+    }
+    this.events[event] = [...(this.events[event] || []), handler];
+    this.target.addEventListener(event, handler, options);
   }
 
   /**
    * Remove an event from a HTML element.
    *
    * @param {String} event
-   * @param {Function} handler
+   * @param {Function} handler Every handler of the event is removed if it is omitted.
    */
-  off(event) {
-    this.target.removeEventListener(event, this.events[event]);
+  off(event, handler = undefined) {
+    const handlers = this.events[event] || [];
+    const isRemoved = (item) => handler === undefined || item === handler;
+    handlers.filter(isRemoved).forEach((item) => this.target.removeEventListener(event, item));
+    this.events[event] = handlers.filter((item) => !isRemoved(item));
+    if (this.events[event].length === 0) {
+      delete this.events[event];
+    }
   }
 
   /**
@@ -41,20 +52,24 @@ export default class EventAdapter {
    * @param {String} event
    */
   emit(event) {
-    if (typeof this.events[event] !== 'undefined') {
+    if (this.events[event] !== undefined) {
       this.target.dispatchEvent(new Event(event));
     }
   }
 
   /**
-   * As you see, destory everything.
+   * As you see, destroy everything.
+   */
+  destroy() {
+    Object.keys(this.events).forEach((event) => this.off(event));
+    this.destroyed = true;
+  }
+
+  /**
+   * @deprecated Use destroy() instead.
    */
   destory() {
-    const events = Object.keys(this.events);
-    for (let i = 0; i < events.length; i += 1) {
-      this.off(events[i]);
-    }
-    delete this.events;
+    this.destroy();
   }
 
   /**
@@ -64,8 +79,6 @@ export default class EventAdapter {
    * @param {Object} dispatchEvent
    */
   mock(event, dispatchEvent) {
-    if (typeof this.events[event] !== 'undefined') {
-      this.events[event](dispatchEvent);
-    }
+    (this.events[event] || []).forEach((handler) => handler(dispatchEvent));
   }
 }

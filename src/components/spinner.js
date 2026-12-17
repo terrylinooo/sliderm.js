@@ -18,9 +18,7 @@ export default function spinner(sliderm) {
     node.style.setProperty('color', color);
     sliderm.getRoot().append(node);
 
-    sliderm.on('destory', () => {
-      node.remove();
-    });
+    sliderm.onCleanup('spinner', () => node.remove());
   };
 
   init();

@@ -34,7 +34,7 @@ describe('Unit testing for module breakpoint...', () => {
 
     const item = document.querySelector(`.${cssSliderItem}`);
     const flex = item.style.getPropertyValue('flex');
-    expect(flex).toBe('0 0 33.33%');
+    expect(flex).toMatch(/^0 0 33\.33333\d*%$/);
     sliderm.destory();
   });
 
@@ -65,5 +65,17 @@ describe('Unit testing for module breakpoint...', () => {
     const flex = item.style.getPropertyValue('flex');
     expect(flex).toBe('0 0 25%');
     sliderm.destory();
+  });
+
+  test('A breakpoint applies below its width, and the original columns are in the DOM.', () => {
+    const columns = [960, 959].map((width) => {
+      window.innerWidth = width;
+      sliderm = new Sliderm('.sliderm', { columns: 4 });
+      const result = sliderm.getOption('columns');
+      expect(sliderm.slider.getAttribute('data-columns')).toBe('4');
+      sliderm.destroy();
+      return result;
+    });
+    expect(columns).toEqual([4, 3]);
   });
 });

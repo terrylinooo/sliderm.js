@@ -1,7 +1,32 @@
 import { cssCloneItem } from '../selector';
+import { focusable } from './accessibility';
 
 /**
- * Clone the slide items to the left and right sides.
+ * Clone a slide item.
+ *
+ * @param {Element} item The slide item.
+ * @return {Element}
+ */
+const createClone = (item) => {
+  const node = item.cloneNode(true);
+  const descendants = [node, ...node.querySelectorAll('*')];
+  node.classList.add(cssCloneItem);
+
+  // It's only a picture of the item for the eyes and the mouse. It must not take over
+  // the ids, be submitted with a form, or uncheck the original radio buttons.
+  node.setAttribute('aria-hidden', 'true');
+  descendants.forEach((element) => {
+    element.removeAttribute('id');
+    element.removeAttribute('name');
+    if (element.matches(focusable)) {
+      element.setAttribute('tabindex', '-1');
+    }
+  });
+  return node;
+};
+
+/**
+ * Clone the slide items to the left and right sides. It's called for each item in order.
  *
  * @param {Object} sliderm The Sliderm instance.
  * @param {Element} slider The DOM element of the slider container.
@@ -9,45 +34,19 @@ import { cssCloneItem } from '../selector';
  */
 export default function clone(sliderm, slider, ...args) {
   const [item, index] = args;
-  const columns = sliderm.getOption('columns');
-  const preview = sliderm.getOption('preview');
-  const loop = sliderm.getOption('loop');
-
-  // It's necessary to create cloned items if the options
-  // loop and preview are disabled.
-  if (!preview && !loop) {
-    return;
-  }
-
-  const itemCount = sliderm.getItemCount();
   const items = sliderm.getItems();
-  const sideCount = columns;
-  const clonedNode = item.cloneNode(true);
-  let insertedClonedNode = null;
-  let isInserted = false;
+  const count = sliderm.getPage().cloneCount();
 
-  clonedNode.classList.add(cssCloneItem);
-
-  if (index < sideCount) {
-    slider.appendChild(clonedNode);
-    isInserted = true;
+  if (index < count) {
+    slider.appendChild(createClone(item));
   }
-
-  if (index >= itemCount - sideCount) {
-    if (isInserted) {
-      insertedClonedNode = item.cloneNode(true);
-      insertedClonedNode.classList.add(cssCloneItem);
-      // Insert before the first slide item.
-      slider.insertBefore(insertedClonedNode, items[0]);
-    } else {
-      slider.insertBefore(clonedNode, items[0]);
-    }
+  if (index >= items.length - count) {
+    // Insert before the first slide item.
+    slider.insertBefore(createClone(item), items[0]);
   }
-
-  sliderm.on('destory', () => {
-    clonedNode.remove();
-    if (insertedClonedNode) {
-      insertedClonedNode.remove();
-    }
-  });
+  // As many items as columns, but with the edge of another one: start over on both sides.
+  if (index === items.length - 1 && count > items.length) {
+    slider.appendChild(createClone(items[0]));
+    slider.insertBefore(createClone(item), slider.firstChild);
+  }
 }

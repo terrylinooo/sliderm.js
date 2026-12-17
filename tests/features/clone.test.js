@@ -50,4 +50,25 @@ describe('Unit testing for module clone...', () => {
     const items2 = document.querySelector(`.${cssSliderContainer}`).children;
     expect(items2.length).toBe(5);
   });
+
+  test('An extension can replace the module, which is called for each item.', () => {
+    const calls = [];
+    const extension = (instance, slider, ...args) => calls.push(args);
+    Object.defineProperty(extension, 'name', { value: 'clone' });
+    sliderm = new Sliderm('.sliderm', { extensions: [extension] });
+    expect(calls).toEqual(sliderm.getItems().map((item, index) => [item, index]));
+    // There is nothing before the first item.
+    const transform = document
+      .querySelector(`.${cssSliderContainer}`)
+      .style.getPropertyValue('transform');
+    expect(transform).toMatch(/calc\(-?0\.0000% /);
+  });
+
+  test('Elements that are not displayed are not slides.', () => {
+    const slider = document.querySelector(`.${cssSliderContainer}`);
+    slider.insertAdjacentHTML('afterbegin', '<template></template><style></style>');
+    sliderm = new Sliderm('.sliderm', { columns: 4 });
+    expect(sliderm.getItemCount()).toBe(5);
+    expect(slider.style.transform).toContain('-100.0000%');
+  });
 });

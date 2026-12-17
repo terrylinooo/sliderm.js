@@ -1,11 +1,13 @@
 import { repeat, stop } from '../../utilities/await';
+import { prefersReducedMotion, getFocused } from '../../utilities/dom';
 
 /**
  * Autoplay the carousel.
  *
  * @param {Object} sliderm The Sliderm object.
+ * @param {Element} slider The DOM element of the slider container.
  */
-export default function autoplay(sliderm) {
+export default function autoplay(sliderm, slider) {
   if (!sliderm.getOption('autoplay')) {
     return;
   }
@@ -15,10 +17,12 @@ export default function autoplay(sliderm) {
   const arrow = direction === 'left' ? '<' : '>';
 
   const timerId = repeat(() => {
-    sliderm.slideTo(arrow);
+    // Don't move a slide away while it has the keyboard focus.
+    const focused = getFocused(slider);
+    if (!prefersReducedMotion() && (focused === slider || !slider.contains(focused))) {
+      sliderm.slideTo(arrow);
+    }
   }, duration);
 
-  sliderm.on('destory', () => {
-    stop(timerId);
-  });
+  sliderm.onCleanup('autoplay', () => stop(timerId));
 }

@@ -35,8 +35,8 @@ describe('Unit testing for component arrow...', () => {
 
     nextButton = document.querySelector(`.${cssButtonNext}`);
     prevButton = document.querySelector(`.${cssButtonPrev}`);
-    expect(nextButton).toBeInstanceOf(HTMLDivElement);
-    expect(prevButton).toBeInstanceOf(HTMLDivElement);
+    expect(nextButton).toBeInstanceOf(HTMLButtonElement);
+    expect(prevButton).toBeInstanceOf(HTMLButtonElement);
   });
 
   test('Click the next arrow button and check the position number.', () => {
@@ -97,5 +97,20 @@ describe('Unit testing for component arrow...', () => {
     expect(bgColor).toBe('rgb(34, 34, 34)');
     expect(opacity).toBe('0.6');
     expect(size).toBe('18px');
+  });
+
+  test('Both of the buttons look the same, and their icons are hidden from screen readers.', () => {
+    sliderm = new Sliderm('.sliderm', { _arrow: { size: 20, shape: 'square', bold: 3 } });
+    [
+      [cssButtonPrev, 'left'],
+      [cssButtonNext, 'right'],
+    ].forEach(([name, direction]) => {
+      const button = document.querySelector(`.${name}`);
+      expect(button.className).toBe(`${name} sliderm__button--square`);
+      expect(button.style.fontSize).toBe('20px');
+      expect(button.innerHTML).toBe(
+        `<span class="sliderm__icon-${direction}--bold" aria-hidden="true"></span>`,
+      );
+    });
   });
 });

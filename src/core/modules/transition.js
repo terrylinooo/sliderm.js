@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from '../../utilities/dom';
+
 /**
  * The control of transition effect for each slide item.
  *
@@ -7,14 +9,9 @@
  */
 export default function transition(sliderm, slider, ...args) {
   const [action] = args;
-  const duration = sliderm.getOption('duration');
-  if (action === 'stop') {
-    slider.style.removeProperty('transition-duration');
-    return;
-  }
-  slider.style.setProperty('transition-duration', `${duration}ms`);
-
-  sliderm.on('destory', () => {
-    slider.style.removeProperty('transition-duration');
-  });
+  const isStop = action === 'stop' || prefersReducedMotion();
+  const duration = isStop ? 0 : sliderm.getOption('duration');
+  // Nothing else, because the padding has to be known right away to calculate the position.
+  sliderm.patch.setStyle(slider, 'transition-property', 'transform');
+  sliderm.patch.setStyle(slider, 'transition-duration', `${duration}ms`);
 }
