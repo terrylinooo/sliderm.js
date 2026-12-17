@@ -103,6 +103,7 @@ export default class Space {
             left: `${image.offsetLeft}px`,
             top: `${image.offsetTop}px`,
             borderRadius: window.getComputedStyle(image).borderRadius,
+            clipPath: 'none',
         });
         image.after(canvas);
         this.started = performance.now();

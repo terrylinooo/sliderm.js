@@ -2,6 +2,15 @@ import type Sliderm from '../sliderm';
 import type { Direction, Extension } from '../types';
 import { noItem } from '../core/selector';
 import { prefersReducedMotion } from '../utilities/dom';
+import {
+  findPairs,
+  getFrame,
+  isRound,
+  surroundCorners,
+  toPath,
+  toRadius,
+  type Frame,
+} from './corners';
 import { elements, names, pictures as drawings, spaces } from './catalog';
 import { fade } from './moves';
 import Painter from './painter';
@@ -26,6 +35,10 @@ const shaders = { ...drawings, ...spaces };
 interface Column {
   area: Area;
   slides: Record<Side, Slide[]>;
+  /** The pictures of the slides. */
+  frames: Record<Side, (Frame | null)[]>;
+  /** The area with the corners that the pictures have there. */
+  outline: Frame;
 }
 
 /**
@@ -72,6 +85,11 @@ class Player {
 
   private layer: HTMLElement | null = null;
 
+  /**
+   * What is visible of the drawn pictures.
+   */
+  private masks: Frame[] = [];
+
   private frame = 0;
 
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -112,8 +130,10 @@ class Player {
 
   /**
    * Draw the pictures of some slides. They don't have to be in the visible area anymore.
+   *
+   * @param frames Where they are, to draw them with round corners.
    */
-  private collect(slides: Slide[], area: Area) {
+  private collect(slides: Slide[], area: Area, frames: (Frame | null)[]) {
     if (!slides.length) {
       return {};
     }
@@ -122,8 +142,16 @@ class Player {
     const [x, y] = [left + area.x - place.x, top + area.y - place.y];
     const rect = new DOMRect(x, y, area.width, area.height);
     const items = slides.map((slide) => slide.item);
+    const outlines = frames.map((frame) =>
+      frame && isRound(frame)
+        ? toPath({
+            ...frame,
+            area: { ...frame.area, x: frame.area.x - area.x, y: frame.area.y - area.y },
+          })
+        : '',
+    );
     return {
-      image: drawImage(items, rect) || undefined,
+      image: drawImage(items, rect, outlines) || undefined,
       depth: spaces[this.name] ? drawDepth(items, rect) : undefined,
     };
   }
@@ -131,17 +159,29 @@ class Player {
   /**
    * Draw an effect with WebGL.
    */
-  private paint(stage: Stage, slides: Record<Side, Slide[]>): Render | null {
+  private paint(stage: Stage, { slides, frames, outline }: Column): Render | null {
     const { name, space } = this;
+    // Photos at the same places have their corners cut off after the effect is drawn. Effects
+    // move the pixels, so the corners wouldn't stay where they are otherwise.
+    const pairs = findPairs(frames.from, frames.to);
     const painter = this.painter as Painter;
-    const { image: imageA, depth: depthA } = this.collect(slides.from, stage.area);
-    const { image: imageB, depth: depthB } = this.collect(slides.to, stage.area);
+    const { image: imageA, depth: depthA } = this.collect(
+      slides.from,
+      stage.area,
+      pairs ? [] : frames.from,
+    );
+    const { image: imageB, depth: depthB } = this.collect(
+      slides.to,
+      stage.area,
+      pairs ? [] : frames.to,
+    );
     const pictures = { imageA, imageB, depthA, depthB };
     const draw = imageA && imageB && painter.prepare(shaders[name], pictures, stage.area);
     if (!draw) {
       return null;
     }
     Object.assign(painter.canvas.style, { left: '0', top: '0', borderRadius: '0' });
+    this.masks.push(...(pairs || [outline]));
     this.layer?.prepend(painter.canvas);
     const [textFrom, textTo] = [stage.piece('from'), stage.piece('to')];
     [textFrom, textTo].forEach(hideImages);
@@ -185,9 +225,12 @@ class Player {
     if (painter) {
       painter.clear(view.clientWidth, view.clientHeight);
     }
-    const renders = columns.map(({ area, slides }) => {
-      const stage = new Stage(area, slides, isForward !== isRtl ? 1 : -1);
-      const create = elements[this.name] || (() => this.paint(stage, slides));
+    this.masks = [];
+    const renders = columns.map((column) => {
+      const { area, slides, outline } = column;
+      const sign = isForward !== isRtl ? 1 : -1;
+      const stage = new Stage(area, slides, sign, toRadius(outline.corners));
+      const create = elements[this.name] || (() => this.paint(stage, column));
       const render = (create(stage) || fade(stage)) as Render;
       layer.append(stage.node);
       if (columns.length === 1) {
@@ -202,6 +245,11 @@ class Player {
         });
       };
     });
+    if (painter) {
+      painter.canvas.style.clipPath = this.masks.some(isRound)
+        ? `path("${this.masks.map(toPath).join('')}")`
+        : 'none';
+    }
     // The columns start one after another, in the direction of reading.
     const delay = Math.min(Math.max(Number(sliderm.getOption('_effect').stagger) || 0, 0), 0.9);
     const last = Math.max(renders.length - 1, 1);
@@ -226,19 +274,23 @@ class Player {
    */
   private split(view: HTMLElement, from: Slide[], to: Slide[]): Column[] {
     const { sliderm } = this;
-    const isRow =
-      sliderm.getOption('columns') === 1 ||
-      sliderm.getOption('_effect').target === 'row' ||
+    const getColumn = (slides: Record<Side, Slide[]>, area: Area): Column => {
+      const frames = { from: slides.from.map(getFrame), to: slides.to.map(getFrame) };
+      const corners = surroundCorners(area, [frames.from, frames.to]);
+      return { area, slides, frames, outline: { area, corners } };
+    };
+    if (!Number.isInteger(sliderm.getPage().unit())) {
       // The columns of a group aren't at the same place on each page then.
-      !Number.isInteger(sliderm.getPage().unit());
-    if (isRow) {
       const area = { x: 0, y: 0, width: view.clientWidth, height: view.clientHeight };
-      return [{ area, slides: { from, to } }];
+      return [getColumn({ from, to }, area)];
+    }
+    if (sliderm.getOption('columns') === 1 || sliderm.getOption('_effect').target === 'row') {
+      return [getColumn({ from, to }, surround([...from, ...to]))];
     }
     // The last page can have fewer slides.
     return Array.from({ length: Math.max(from.length, to.length) }, (_, index) => {
       const slides = { from: from.slice(index, index + 1), to: to.slice(index, index + 1) };
-      return { area: surround([...slides.from, ...slides.to]), slides };
+      return getColumn(slides, surround([...slides.from, ...slides.to]));
     });
   }
 

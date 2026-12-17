@@ -82,8 +82,14 @@ export default class Stage {
    * @param area Where the stage is in the visible area of the slider.
    * @param slides The previous and the next slides in that area.
    * @param sign 1 if the next slide comes from the right side, -1 if it comes from the left one.
+   * @param radius The round corners that the pictures have there.
    */
-  constructor(public area: Area, slides: Record<Side, Slide[]>, public sign: 1 | -1) {
+  constructor(
+    public area: Area,
+    slides: Record<Side, Slide[]>,
+    public sign: 1 | -1,
+    radius: string,
+  ) {
     this.width = area.width;
     this.height = area.height;
     this.node = create({
@@ -92,6 +98,7 @@ export default class Stage {
       width: `${this.width}px`,
       height: `${this.height}px`,
       overflow: 'hidden',
+      borderRadius: radius,
       perspective: `${Math.round(this.width * 1.5)}px`,
     });
     this.pictures = { from: this.arrange(slides.from), to: this.arrange(slides.to) };

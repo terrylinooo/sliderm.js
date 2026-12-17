@@ -326,6 +326,59 @@ describe('Testing the effects...', () => {
     expect(sliderm.getPosition()).toBe(3);
   });
 
+  describe('Pictures with round corners', () => {
+    const round = photo.replace('cover', 'cover; border-top-left-radius: 20px');
+    const corner = 'M20 0H400';
+    let paths: string[] = [];
+
+    beforeEach(() => {
+      paths = [];
+      window.Path2D = function Path2D(path: string) {
+        paths.push(path);
+      } as never;
+    });
+
+    test.each(['zoom', 'burn'])('They stay round with %s.', (effect) => {
+      create({ effect, spacing: 0 }, round);
+      sliderm.slideTo('>');
+      const node = Array.from(stage().children).find((child) => child.matches('div'));
+      expect((node as HTMLElement).style.borderRadius).toMatch(/^20px 0px 0px 0px/);
+      const canvas = stage().querySelector('canvas');
+      expect(canvas ? canvas.style.clipPath : corner).toContain(corner);
+      expect(paths.length).toBe(0);
+    });
+
+    test('Each one in a row stays round.', () => {
+      create(
+        { effect: 'burn', spacing: 0, columns: 2, grouping: true, _effect: { target: 'row' } },
+        round,
+      );
+      sliderm.slideTo('>');
+      expect(paths.length).toBe(0);
+      const { clipPath } = stage().querySelector('canvas').style;
+      expect(clipPath.split(corner).length).toBe(3);
+    });
+
+    test('They are drawn if a picture is replaced by something else.', () => {
+      create({ effect: 'burn', columns: 2, grouping: true, _effect: { target: 'row' } }, round);
+      const sizes = [400, 300];
+      document.querySelectorAll('img').forEach((image, index) => {
+        const width = sizes[Math.floor(index / 2) % 2];
+        const rect = { left: 0, top: 0, width, height: 200 } as DOMRect;
+        Object.assign(image, { getBoundingClientRect: () => rect });
+      });
+      sliderm.slideTo('>');
+      expect(paths.length).toBe(4);
+      expect(paths[0]).toMatch(/^M/);
+    });
+
+    test('Nothing is cut off from other pictures.', () => {
+      create({ effect: 'burn' }, photo);
+      sliderm.slideTo('>');
+      expect(stage().querySelector('canvas').style.clipPath).toBe('none');
+    });
+  });
+
   test('It ends in a hidden tab, too.', () => {
     create({ effect: 'cube' });
     jest.spyOn(window, 'requestAnimationFrame').mockReturnValue(1);
@@ -360,7 +413,8 @@ describe('Testing the effects...', () => {
     document.body.innerHTML = '<div><p></p></div>';
     const item = document.querySelector('p');
     const area = { x: 0, y: 0, width: 400, height: 200 };
-    const { columns, rows, cells } = split(new Stage(area, { from: [{ item, area }], to: [] }, 1));
+    const slides = { from: [{ item, area }], to: [] };
+    const { columns, rows, cells } = split(new Stage(area, slides, 1, '0'));
     [spiral, snake, linear, diagonal, outward].forEach((order) => {
       cells.forEach((cell) => {
         const value = order(cell, columns, rows, -1);

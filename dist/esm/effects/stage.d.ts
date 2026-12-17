@@ -41,8 +41,9 @@ export default class Stage {
      * @param area Where the stage is in the visible area of the slider.
      * @param slides The previous and the next slides in that area.
      * @param sign 1 if the next slide comes from the right side, -1 if it comes from the left one.
+     * @param radius The round corners that the pictures have there.
      */
-    constructor(area: Area, slides: Record<Side, Slide[]>, sign: 1 | -1);
+    constructor(area: Area, slides: Record<Side, Slide[]>, sign: 1 | -1, radius: string);
     /**
      * Put copies of the slides to where they are.
      */

@@ -314,6 +314,32 @@ const tests = {
     /* eslint-enable no-await-in-loop */
   },
 
+  'Effects with round corners': async () => {
+    const picture = `data:image/svg+xml,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>',
+    )}`;
+    const content = () =>
+      `<img src="${picture}" style="display:block;width:100%;border-radius:10% / 20px">`;
+    const run = async (effect) => {
+      const { page, slider, close } = await open(400, { columns: 1, effect }, { content });
+      slider.slideTo('>');
+      const layer = page.document.querySelector('[inert]');
+      const radius = page.getComputedStyle(layer.querySelector(':scope > div')).borderRadius;
+      const canvas = layer.querySelector('canvas');
+      const { width } = page.document.querySelector('.sliderm__slide img').getBoundingClientRect();
+      check(`The stage of ${effect} is round`, radius, `${width / 10}px / 20px`);
+      check(
+        `The canvas of ${effect} is round`,
+        canvas ? page.getComputedStyle(canvas).clipPath.startsWith('path(') : null,
+        effect === 'zoom' ? null : true,
+      );
+      close();
+    };
+    await run('zoom');
+    await run('burn');
+    await run('depth');
+  },
+
   'Effects with three columns': async () => {
     const picture = `data:image/svg+xml,${encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>',

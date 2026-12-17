@@ -33,8 +33,9 @@ export const loadDepth = (image) => {
  * @param image What to draw.
  * @param like The image on the page.
  * @param area The area of the canvas in the window.
+ * @param outline Cuts off what is outside of this SVG path. By default, that's the rectangle.
  */
-const paint = (context, image, like, area) => {
+const paint = (context, image, like, area, outline) => {
     const rect = like.getBoundingClientRect();
     const [x, y] = [rect.left - area.left, rect.top - area.top];
     const fit = window.getComputedStyle(like).objectFit;
@@ -48,6 +49,9 @@ const paint = (context, image, like, area) => {
     context.beginPath();
     context.rect(x, y, rect.width, rect.height);
     context.clip();
+    if (outline) {
+        context.clip(new Path2D(outline));
+    }
     context.drawImage(image, x + (rect.width - width) / 2, y + (rect.height - height) / 2, width, height);
     context.restore();
 };
@@ -63,15 +67,16 @@ const createCanvas = (area) => {
 /**
  * Draw the pictures of some slides.
  *
+ * @param outlines The SVG paths of the pictures, if they have round corners.
  * @return Null if a slide has no picture, or it hasn't been loaded.
  */
-export const drawImage = (items, area) => {
+export const drawImage = (items, area, outlines = []) => {
     const images = items.map(findImage);
     if (!images.length || images.some((image) => !image || !isReady(image))) {
         return null;
     }
     const { canvas, context } = createCanvas(area);
-    images.forEach((image) => paint(context, image, image, area));
+    images.forEach((image, index) => paint(context, image, image, area, outlines[index]));
     return canvas;
 };
 /**
