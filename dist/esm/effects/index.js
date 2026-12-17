@@ -1,34 +1,11 @@
 import { prefersReducedMotion } from '../utilities/dom';
-import { fade, iris, shatter, zoom } from './flat';
+import { elements, names, pictures as drawings, spaces } from './catalog';
+import { fade } from './moves';
 import Painter from './painter';
 import { drawDepth, drawImage, findImage } from './picture';
-import { burn, dive, ripple } from './shaders';
-import { blinds, book, cube, flip, fold, mosaic } from './solid';
 import Space from './space';
 import Stage, { ease } from './stage';
-/**
- * The effects made of HTML elements. They work with any content.
- */
-const elements = {
-    cube,
-    flip,
-    book,
-    fold,
-    blinds,
-    mosaic,
-    shatter,
-    iris,
-    zoom,
-    fade, // prettier-ignore
-};
-/**
- * The effects drawn with WebGL. They only work with images.
- */
-const shaders = { ripple, burn, depth: dive };
-/**
- * The names of all effects.
- */
-export const names = [...Object.keys(elements), ...Object.keys(shaders)];
+const shaders = { ...drawings, ...spaces };
 /**
  * Plays the effects of a slider.
  */
@@ -44,7 +21,7 @@ class Player {
         if (shaders[name]) {
             this.painter = new Painter();
         }
-        if (name === 'depth' && !prefersReducedMotion()) {
+        if (spaces[name] && !prefersReducedMotion()) {
             this.space = new Space(sliderm, this.painter);
         }
     }
@@ -62,10 +39,8 @@ class Player {
      * Draw an effect with WebGL.
      */
     paint(stage) {
-        const { painter, name } = this;
-        if (!painter) {
-            return null;
-        }
+        const { name } = this;
+        const painter = this.painter;
         const { imageA, depthA, imageB, depthB } = this.pictures;
         const isReady = imageA &&
             imageB &&
@@ -86,7 +61,7 @@ class Player {
         });
         const tilt = this.space ? this.space.tilt : [0, 0];
         return (progress) => {
-            painter.draw({ t: name === 'depth' ? ease(progress) : progress, side: stage.sign, tilt });
+            painter.draw({ t: spaces[name] ? ease(progress) : progress, side: stage.sign, tilt });
             textFrom.style.opacity = String(Math.max(1 - progress * 2.5, 0));
             textTo.style.opacity = String(Math.max(progress * 2.5 - 1.5, 0));
         };
@@ -101,7 +76,7 @@ class Player {
         const { left, top } = view.getBoundingClientRect();
         const area = new DOMRect(left + view.clientLeft, top + view.clientTop, view.clientWidth, view.clientHeight);
         const image = drawImage(item, area) || undefined;
-        const depth = this.name === 'depth' ? drawDepth(item, area) : undefined;
+        const depth = spaces[this.name] ? drawDepth(item, area) : undefined;
         const isFrom = side === 'from';
         this.pictures = {
             ...this.pictures,
@@ -154,8 +129,8 @@ class Player {
             // Event: slide.end
             this.sliderm.emit('slide.end');
         };
-        const next = (now) => {
-            const progress = Math.max(now - start, 0) / duration;
+        const next = () => {
+            const progress = (performance.now() - start) / duration;
             if (progress >= 1) {
                 finish();
                 return;
@@ -178,6 +153,9 @@ class Player {
             this.stage = null;
             this.sliderm.patch.restoreStyle(this.sliderm.slider, 'opacity');
         }
+    }
+    pause() {
+        this.space?.stop();
     }
     /**
      * What to do between the movements.
@@ -202,7 +180,7 @@ function effect(sliderm) {
         return;
     }
     const { modules } = sliderm;
-    const { slide } = modules;
+    const { clone, slide } = modules;
     const player = new Player(sliderm, name);
     const slideWithEffect = (self, slider, direction, command) => {
         const page = sliderm.getPage();
@@ -225,8 +203,14 @@ function effect(sliderm) {
         }
     };
     modules.slide = slideWithEffect;
+    // The pictures we have added must not be cloned. They are back after the slides are arranged.
+    modules.clone = (...args) => {
+        player.pause();
+        clone(...args);
+    };
     sliderm.onCleanup('effect', () => player.destroy());
 }
 // Extensions are called by their names, which minifiers change.
 Object.defineProperty(effect, 'name', { value: 'effect' });
-export default effect;
+export { names };
+export default Object.assign(effect, { names });

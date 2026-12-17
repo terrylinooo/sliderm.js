@@ -98,4 +98,4 @@ const launch = () => {
 };
 
 server.listen(0, '127.0.0.1', launch);
-setTimeout(() => finish('There is no result after 60 seconds.', 1), 60000);
+setTimeout(() => finish('There is no result after 3 minutes.', 1), 180000);

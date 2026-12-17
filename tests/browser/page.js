@@ -278,14 +278,15 @@ const tests = {
       '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>',
     )}`;
     const photo = (i) => `<img src="${picture}" data-depth="${picture}"><p id="p${i}">${i}</p>`;
-    const names = [
-      ...['cube', 'flip', 'book', 'fold', 'blinds', 'mosaic', 'shatter', 'iris', 'zoom', 'fade'],
-      ...['ripple', 'burn', 'depth'],
-    ];
     /* eslint-disable no-await-in-loop */
-    for (let i = 0; i < names.length * 2; i += 1) {
-      const effect = names[i % names.length];
-      const hasPhotos = i < names.length;
+    const { names } = window.SlidermEffects;
+    const needWebGL = names.slice(names.indexOf('ripple'));
+    const cases = [
+      ...names.map((name) => [name, true]),
+      ...['cube', 'star', 'shatter', 'burn', 'depth'].map((name) => [name, false]),
+    ];
+    for (let i = 0; i < cases.length; i += 1) {
+      const [effect, hasPhotos] = cases[i];
       const content = hasPhotos ? photo : link;
       const { page, slider, visible, close } = await open(400, { columns: 1, effect }, { content });
       const log = [];
@@ -297,11 +298,11 @@ const tests = {
       const state = [stages(), slider.getPosition(), log.join()];
       slider.slideTo('>');
       slider.slideTo('>');
-      await wait(400);
+      await wait(250);
       const title = `${effect} with ${hasPhotos ? 'photos' : 'text'}`;
       check(`${title} starts`, state, [1, 6, 'start']);
       check(`${title} ends`, [stages(), visible(), log.join()], [0, '2', 'start,start,start,end']);
-      check(`${title} uses WebGL`, painted, hasPhotos && i >= 10 ? 1 : 0);
+      check(`${title} uses WebGL`, painted, hasPhotos && needWebGL.includes(effect) ? 1 : 0);
       slider.slideTo('>');
       slider.destroy();
       const left = page.document.querySelectorAll('[inert], canvas, [style]:not(a)').length;

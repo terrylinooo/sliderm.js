@@ -103,12 +103,12 @@ export default class Space {
     this.frame = requestAnimationFrame(this.next);
   }
 
-  private next = (now: number) => {
+  private next = () => {
     this.frame = requestAnimationFrame(this.next);
     if (!this.isVisible) {
       return;
     }
-    const time = (now - this.started) / 1000;
+    const time = (performance.now() - this.started) / 1000;
     const [x, y] = this.target || [Math.sin(time * 0.9) * 0.32, Math.sin(time * 0.6) * 0.16];
     this.tilt = [
       this.tilt[0] + (x * -0.1 - this.tilt[0]) * 0.07,
