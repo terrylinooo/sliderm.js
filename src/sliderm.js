@@ -134,7 +134,7 @@ export default class Sliderm {
    * Arrange the slides. It's called again when the number of columns has changed.
    */
   #layout() {
-    const columns = this.#columns === null ? this.columns : this.#columns;
+    const columns = this.#columns ?? this.columns;
 
     // Let the modules update the current items.
     this.initialized = false;

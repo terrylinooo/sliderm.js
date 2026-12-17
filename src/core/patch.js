@@ -5,7 +5,7 @@ const declarations = ({ style }) => {
   const list = Array.from(style).map(
     (name) => `${name}:${style.getPropertyValue(name)}${style.getPropertyPriority(name)}`,
   );
-  return list.sort().join(';');
+  return list.sort((a, b) => a.localeCompare(b)).join(';');
 };
 
 /**

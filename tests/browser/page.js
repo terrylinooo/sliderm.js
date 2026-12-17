@@ -47,8 +47,8 @@ const open = async (width, options, setup = {}) => {
     const box = page.document.querySelector('.sliderm__slider');
     const { left, right } = box.getBoundingClientRect();
     const style = page.getComputedStyle(slider.slider);
-    const start = left + parseFloat(style.paddingLeft);
-    const end = right - parseFloat(style.paddingRight);
+    const start = left + Number.parseFloat(style.paddingLeft);
+    const end = right - Number.parseFloat(style.paddingRight);
     const shown = Array.from(page.document.querySelectorAll('.sliderm__slide'))
       .map((node) => [node.dataset.n, node.getBoundingClientRect()])
       .filter(([, rect]) => rect.left > start - 1 && rect.right < end + 1);
@@ -282,7 +282,7 @@ const tests = {
   },
 };
 
-(async () => {
+const run = async () => {
   const names = Object.keys(tests);
   for (let i = 0; i < names.length; i += 1) {
     results.push(`# ${names[i]}`);
@@ -298,6 +298,8 @@ const tests = {
   const report = results.join('\n');
   document.querySelector('#result').textContent = report;
   if (window.location.protocol === 'http:') {
-    fetch('/result', { method: 'POST', body: report });
+    fetch('/result', { method: 'POST', body: report }).catch(() => {});
   }
-})();
+};
+
+run().catch(() => {});

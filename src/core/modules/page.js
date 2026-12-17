@@ -34,7 +34,7 @@ export default class Page {
     if (direction === '<') {
       return position - 1 <= 0 && isReposition ? unitCount : position - 1;
     }
-    return parseFloat(direction);
+    return Number.parseFloat(direction);
   }
 
   /**
@@ -213,7 +213,7 @@ export default class Page {
   axis(cell) {
     const style = window.getComputedStyle(this.sliderm.slider);
     const padding = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
-      .map((name) => parseFloat(style[name]) || 0)
+      .map((name) => Number.parseFloat(style[name]) || 0)
       .reduce((sum, width) => sum + width, 0);
     const percent = cell * this.cellWidth() * (style.direction === 'rtl' ? 1 : -1);
     return `calc(${percent.toFixed(4)}% + ${((-percent / 100) * padding).toFixed(4)}px)`;

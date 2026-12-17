@@ -14,6 +14,13 @@ const path = require('path');
 
 const root = path.join(__dirname, '../..');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+// Nothing else is served.
+const files = [
+  'tests/browser/index.html',
+  'tests/browser/page.js',
+  'dist/js/sliderm.js',
+  'dist/css/sliderm.css',
+];
 const commands = [
   process.env.CHROME,
   'google-chrome',
@@ -56,12 +63,14 @@ const server = http.createServer((request, response) => {
     });
     return;
   }
-  const file = path.join(root, new URL(request.url, 'http://localhost').pathname);
-  fs.readFile(file, (err, content) => {
-    response.statusCode = err ? 404 : 200;
-    response.setHeader('content-type', types[path.extname(file)] || 'text/plain');
-    response.end(content);
-  });
+  const file = files.find((name) => request.url === `/${name}`);
+  if (!file) {
+    response.statusCode = 404;
+    response.end();
+    return;
+  }
+  response.setHeader('content-type', types[path.extname(file)]);
+  response.end(fs.readFileSync(path.join(root, file)));
 });
 
 const launch = () => {

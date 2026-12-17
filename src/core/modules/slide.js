@@ -16,7 +16,7 @@ const movements = new WeakMap();
  */
 const readAxis = (slider) => {
   const matrix = window.getComputedStyle(slider).transform.split(',');
-  return parseFloat(matrix[4]);
+  return Number.parseFloat(matrix[4]);
 };
 
 /**
