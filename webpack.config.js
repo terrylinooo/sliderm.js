@@ -22,6 +22,10 @@ module.exports = (env, argv) => ({
   },
   entry: {
     sliderm,
+    'sliderm-effects': {
+      import: './src/effects/index.ts',
+      library: { name: 'SlidermEffects', type: 'umd', export: 'default' },
+    },
   },
   output: {
     filename: `${distDir}/js/[name].js`,

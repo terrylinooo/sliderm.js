@@ -32,13 +32,15 @@ const open = async (width, options, setup = {}) => {
     <link rel="stylesheet" href="../../dist/css/sliderm.css"><style>body{margin:0}${css}</style>
     <${tag}><div class="sliderm"><div class="sliderm__slider">
     <div class="sliderm__slides">${slides}</div></div></div></${tag}>
-    <script src="../../dist/js/sliderm.js"></script></html>`;
+    <script src="../../dist/js/sliderm.js"></script>
+    <script src="../../dist/js/sliderm-effects.js"></script></html>`;
   document.body.append(frame);
   await new Promise((resolve) => {
     frame.onload = resolve;
   });
   const page = frame.contentWindow;
-  const slider = new page.Sliderm('.sliderm', { duration: 100, ...options });
+  const extensions = [page.SlidermEffects];
+  const slider = new page.Sliderm('.sliderm', { duration: 100, extensions, ...options });
 
   /**
    * The slides that are completely visible, and whether the first one is at the very start.
@@ -269,6 +271,47 @@ const tests = {
     }
     await wait(500);
     check('Never blank', [blanks, slider.getPosition(), visible()], [0, 3, '34']);
+  },
+
+  Effects: async () => {
+    const picture = `data:image/svg+xml,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>',
+    )}`;
+    const photo = (i) => `<img src="${picture}" data-depth="${picture}"><p id="p${i}">${i}</p>`;
+    const names = [
+      ...['cube', 'flip', 'book', 'fold', 'blinds', 'mosaic', 'shatter', 'iris', 'zoom', 'fade'],
+      ...['ripple', 'burn', 'depth'],
+    ];
+    /* eslint-disable no-await-in-loop */
+    for (let i = 0; i < names.length * 2; i += 1) {
+      const effect = names[i % names.length];
+      const hasPhotos = i < names.length;
+      const content = hasPhotos ? photo : link;
+      const { page, slider, visible, close } = await open(400, { columns: 1, effect }, { content });
+      const log = [];
+      slider.on('slide.start', () => log.push('start'));
+      slider.on('slide.end', () => log.push('end'));
+      const stages = () => page.document.querySelectorAll('[inert]').length;
+      slider.slideTo('<');
+      const painted = page.document.querySelectorAll('[inert] canvas').length;
+      const state = [stages(), slider.getPosition(), log.join()];
+      slider.slideTo('>');
+      slider.slideTo('>');
+      await wait(400);
+      const title = `${effect} with ${hasPhotos ? 'photos' : 'text'}`;
+      check(`${title} starts`, state, [1, 6, 'start']);
+      check(`${title} ends`, [stages(), visible(), log.join()], [0, '2', 'start,start,start,end']);
+      check(`${title} uses WebGL`, painted, hasPhotos && i >= 10 ? 1 : 0);
+      slider.slideTo('>');
+      slider.destroy();
+      const left = page.document.querySelectorAll('[inert], canvas, [style]:not(a)').length;
+      check(`${title} leaves nothing`, left, 0);
+      close();
+    }
+    /* eslint-enable no-await-in-loop */
+    const { page, slider } = await open(900, { columns: 2, effect: 'cube' });
+    slider.slideTo('>');
+    check('No effect with two columns', page.document.querySelectorAll('[inert]').length, 0);
   },
 
   Destroying: async () => {

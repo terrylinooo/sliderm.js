@@ -133,6 +133,8 @@ export interface SlidermOptions {
   breakpoint?: boolean;
   touch?: boolean;
   autoplay?: boolean;
+  /** How to change the slides, for the extension in `sliderm/effects`. */
+  effect?: string;
   columns?: number;
   duration?: number;
   spacing?: number;

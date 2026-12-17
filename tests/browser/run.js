@@ -19,6 +19,7 @@ const files = [
   'tests/browser/index.html',
   'tests/browser/page.js',
   'dist/js/sliderm.js',
+  'dist/js/sliderm-effects.js',
   'dist/css/sliderm.css',
 ];
 const commands = [
@@ -84,6 +85,7 @@ const launch = () => {
       '--headless=new',
       '--no-first-run',
       '--touch-events=enabled',
+      '--enable-unsafe-swiftshader',
       '--window-size=1300,900',
       `--user-data-dir=${profile}`,
       ...(process.env.CHROME_FLAGS || '').split(' ').filter(Boolean),

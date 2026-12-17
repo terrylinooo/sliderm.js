@@ -133,6 +133,31 @@ The details of a feature are set by an option of the same name with the prefix `
 - `_touch`: `threshold` is the minimum distance of a swipe in pixels, and `duration` is its maximum duration in milliseconds. A shorter movement is a tap, so it opens a link. Browsers treat 10 to 15 pixels as a tap themselves, so a much lower threshold makes links harder to tap.
 - `_labels`: the texts for screen readers. Translate them if your site is not in English.
 
+## Effects
+
+Change the slides with an effect instead of moving them. The effects are in a file of their own, so nobody else has to load them.
+
+```js
+import Sliderm from 'sliderm';
+import SlidermEffects from 'sliderm/dist/js/sliderm-effects.js';
+
+new Sliderm('#example', {
+  columns: 1,
+  effect: 'cube',
+  extensions: [SlidermEffects],
+});
+```
+
+| Effects | Content |
+|---|---|
+| `cube`, `flip`, `book`, `fold`, `blinds`, `mosaic`, `shatter`, `iris`, `zoom`, `fade` | Anything |
+| `ripple`, `burn`, `depth` | An image. They need WebGL. |
+
+- The effects work with one column and without `preview`. Otherwise the slides move as usual.
+- `depth` turns a photo into a 3D scene that follows the mouse or the movement of a phone. Add a depth map to the image, white is near and black is far: `<img src="photo.jpg" data-depth="photo-depth.jpg">`. iPhones don't tell the movement without a permission, so the photo moves by itself there.
+- Images from another site need the attribute `crossorigin` and the permission of that site. If an effect can't be used, it's replaced by `fade`.
+- Users who prefer reduced motion don't see any effects.
+
 ## Methods
 
 | Method | Description |
