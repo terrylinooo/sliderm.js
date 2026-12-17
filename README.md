@@ -190,6 +190,7 @@ Most projects only need to replace the files. These things have changed:
 - If an extension replaces the built-in module `transform`, it gets a CSS length such as `'calc(-100% + 80px)'` instead of a number. `sliderm.go('transform', -100)` still means pixels.
 - If an extension replaces the built-in module `slide`, its third argument can be `'stop'` or `'layout'`: go there without a transition. A module written for 1.x doesn't know where the slides are anymore: with `preview` there is one more copy on each side, and there are no copies if there are fewer slides than `columns`. Let `sliderm.getPage()` calculate it: `sliderm.go('transform', page.axis(page.cell(position)))`.
 - The modules for the arrangement of the slides, such as `clone`, are called again when the number of columns changes. Elements with the class name `sliderm__slide--clone` or `sliderm__slide--empty` are removed before that.
+- Sliderm is written in TypeScript, and the package includes the types. The files in `src` are `.ts` files now, so import `sliderm` instead of `sliderm/src/...`.
 - `sliderm.js` is built for browsers that support ES modules. Internet Explorer is not supported.
 
 ## About

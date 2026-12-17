@@ -3,21 +3,25 @@
   "version": "2.0.0",
   "description": "The most light-weight dependency-free slider and carousel JavaScript library.",
   "main": "dist/js/sliderm.js",
-  "module": "src/sliderm.js",
+  "module": "dist/esm/sliderm.js",
   "files": [
     "dist",
     "src"
   ],
   "scripts": {
-    "build": "webpack --mode production",
+    "build": "webpack --mode production && tsc -p tsconfig.build.json",
     "watch": "webpack --watch --mode development",
+    "lint": "eslint --ext .js,.ts src tests webpack.config.js",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
     "test": "jest --verbose false",
     "test:browser": "node tests/browser/run.js",
     "coverage": "npm test -- --coverage"
   },
   "jest": {
     "testEnvironment": "jsdom",
-    "collectCoverageFrom": ["./src/**"]
+    "collectCoverageFrom": [
+      "./src/**"
+    ]
   },
   "repository": {
     "type": "git",
@@ -40,6 +44,11 @@
   "devDependencies": {
     "@babel/core": "^7.19.1",
     "@babel/preset-env": "^7.19.1",
+    "@babel/preset-typescript": "^7.29.17",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^20.19.43",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
     "babel-jest": "^29.2.0",
     "babel-loader": "^8.2.5",
     "css-loader": "^6.7.1",
@@ -47,7 +56,7 @@
     "eslint": "^8.24.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-plugin-import": "^2.26.0",
-    "eslint-plugin-jest": "^27.1.2",
+    "eslint-plugin-jest": "^28.14.0",
     "eslint-plugin-jsx-a11y": "^6.6.1",
     "eslint-plugin-prettier": "^4.2.1",
     "eslint-plugin-react": "^7.31.8",
@@ -63,8 +72,10 @@
     "stylelint-config-standard-scss": "^5.0.0",
     "stylelint-order": "^5.0.0",
     "terser-webpack-plugin": "^5.3.6",
+    "typescript": "5.5",
     "url-loader": "^4.1.1",
     "webpack": "^5.74.0",
     "webpack-cli": "^4.10.0"
-  }
+  },
+  "types": "dist/esm/sliderm.d.ts"
 }
