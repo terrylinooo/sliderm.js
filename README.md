@@ -102,7 +102,7 @@ sliderm.on('slide.end', () => {
 | `arrow` | `true` | Displays the arrow buttons. |
 | `pagination` | `true` | Displays the pagination dots. |
 | `spinner` | `true` | Displays a spinner while the slider is initializing. |
-| `grouping` | `false` | Slides a whole group of columns at once, instead of a single item. |
+| `grouping` | `false` | How far to slide: `false` is one item at a time, `true` is the whole row. With three columns, 1 2 3 becomes 2 3 4 or 4 5 6. |
 | `loop` | `true` | Starts over after the last item. |
 | `preview` | `false` | Shows the edges of the previous and next items. |
 | `breakpoint` | `true` | Reduces the number of columns on narrow screens. |
