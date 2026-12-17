@@ -137,7 +137,8 @@
     const fit = () => stage.style.setProperty('--n', slider.getOption('columns'));
     fit();
     slider.on('breakpoint.changed', fit);
-    slider.slideTo(page);
+    // Without an effect, or the first photo would be visible for a moment.
+    slider.go('slide', page, 'stop');
     // The photos are here already, so there is nothing to wait for.
     const root = slider.getRoot();
     root.classList.remove('sliderm--initialize');
@@ -465,7 +466,7 @@ ${[1, 2, 3]
     _labels: texts.labels,
     extensions: [SlidermEffects],
   });
-  depth.slideTo(3);
+  depth.go('slide', 3, 'stop');
   if (canMove && !isLinked) {
     setTimeout(() => setTour(true), 900);
   }
