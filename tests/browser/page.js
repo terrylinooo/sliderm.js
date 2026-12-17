@@ -310,9 +310,46 @@ const tests = {
       close();
     }
     /* eslint-enable no-await-in-loop */
-    const { page, slider } = await open(900, { columns: 2, effect: 'cube' });
-    slider.slideTo('>');
-    check('No effect with two columns', page.document.querySelectorAll('[inert]').length, 0);
+  },
+
+  'Effects with three columns': async () => {
+    const picture = `data:image/svg+xml,${encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>',
+    )}`;
+    const content = (i) => `<img src="${picture}"><p>${i}</p>`;
+    const places = (nodes) =>
+      Array.from(nodes).map((node) => {
+        const { left, top, width } = node.getBoundingClientRect();
+        return [left, top, width].map(Math.round).join();
+      });
+    const cases = ['fade', 'burn', 'depth'].flatMap((effect) => [
+      [effect, 'slide', ''],
+      [effect, 'slide', 'dir="rtl"'],
+      [effect, 'row', ''],
+    ]);
+    const run = async ([effect, target, attr]) => {
+      const options = { columns: 3, breakpoint: false, spacing: 20, grouping: true, effect };
+      const { page, slider, visible, close } = await open(
+        900,
+        { ...options, _effect: { target } },
+        { content, attr, css: 'img{display:block;width:100%}' },
+      );
+      const find = (selector) => page.document.querySelectorAll(selector);
+      const title = `${effect} for each ${target} ${attr}`;
+      const shown = places(find('.sliderm__slides img')).filter((place) => {
+        const left = Number.parseFloat(place);
+        return left >= 0 && left < 900;
+      });
+      slider.slideTo('>');
+      const copies = places(find('[inert] img'));
+      check(`${title} has its areas`, find('[inert] > div').length, target === 'row' ? 1 : 3);
+      check(`${title} uses WebGL`, find('[inert] canvas').length, effect === 'fade' ? 0 : 1);
+      check(`${title} is where the slides are`, [...new Set(copies)].sort(), shown.sort());
+      await wait(250);
+      check(`${title} ends`, [find('[inert]').length, visible()], [0, '456']);
+      close();
+    };
+    await cases.reduce((previous, item) => previous.then(() => run(item)), Promise.resolve());
   },
 
   Destroying: async () => {

@@ -22,55 +22,69 @@ const copySlide = (item) => {
     });
     return node;
 };
+/**
+ * Create the layer that contains the stages.
+ */
+export const createLayer = (view) => {
+    const layer = create({
+        width: `${view.clientWidth}px`,
+        height: `${view.clientHeight}px`,
+        overflow: 'hidden',
+        pointerEvents: 'none',
+    });
+    layer.setAttribute('aria-hidden', 'true');
+    layer.inert = true;
+    return layer;
+};
+/**
+ * Get where an element is in the visible area of the slider.
+ */
+export const locate = (item, view) => {
+    const { left, top } = view.getBoundingClientRect();
+    const { left: x, top: y, width, height } = item.getBoundingClientRect();
+    return { x: x - left - view.clientLeft, y: y - top - view.clientTop, width, height };
+};
 export default class Stage {
     /**
      * Constructor.
      *
-     * @param view The visible area of the slider.
-     * @param items The previous and the next slide.
-     * @param sign The direction.
+     * @param area Where the stage is in the visible area of the slider.
+     * @param slides The previous and the next slides in that area.
+     * @param sign 1 if the next slide comes from the right side, -1 if it comes from the left one.
      */
-    constructor(view, items, sign) {
-        /**
-         * Where the slides are, relative to the stage.
-         */
-        this.rects = {};
-        this.pictures = {};
-        this.width = view.clientWidth;
-        this.height = view.clientHeight;
-        this.items = items;
+    constructor(area, slides, sign) {
+        this.area = area;
         this.sign = sign;
+        this.width = area.width;
+        this.height = area.height;
         this.node = create({
+            left: `${area.x}px`,
+            top: `${area.y}px`,
             width: `${this.width}px`,
             height: `${this.height}px`,
             overflow: 'hidden',
-            pointerEvents: 'none',
             perspective: `${Math.round(this.width * 1.5)}px`,
         });
-        this.node.setAttribute('aria-hidden', 'true');
-        this.node.inert = true;
+        this.pictures = { from: this.arrange(slides.from), to: this.arrange(slides.to) };
     }
     /**
-     * Take a picture of a slide. It has to be in the visible area.
+     * Put copies of the slides to where they are.
      */
-    capture(side, view) {
-        const item = this.items[side];
-        const { left, top } = view.getBoundingClientRect();
-        const rect = item.getBoundingClientRect();
-        const [x, y] = [rect.left - left - view.clientLeft, rect.top - top - view.clientTop];
+    arrange(slides) {
         const picture = create({ width: `${this.width}px`, height: `${this.height}px` });
-        const copy = copySlide(item);
-        Object.assign(copy.style, {
-            position: 'absolute',
-            left: `${x}px`,
-            top: `${y}px`,
-            width: `${rect.width}px`,
-            height: `${rect.height}px`,
-            margin: '0',
+        slides.forEach(({ item, area }) => {
+            const copy = copySlide(item);
+            Object.assign(copy.style, {
+                position: 'absolute',
+                left: `${area.x - this.area.x}px`,
+                top: `${area.y - this.area.y}px`,
+                width: `${area.width}px`,
+                height: `${area.height}px`,
+                margin: '0',
+            });
+            picture.append(copy);
         });
-        picture.append(copy);
-        this.pictures[side] = picture;
-        this.rects[side] = new DOMRect(x, y, rect.width, rect.height);
+        return picture;
     }
     /**
      * Cut a rectangle out of a slide, by default all of it.

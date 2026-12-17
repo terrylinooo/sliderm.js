@@ -6,6 +6,7 @@ void main() {
   gl_Position = vec4(position * 2.0 - 1.0, 0.0, 1.0);
 }`;
 const names = ['imageA', 'imageB', 'depthA', 'depthB'];
+const getRatio = () => Math.min(window.devicePixelRatio || 1, 2);
 /**
  * Draw on the whole canvas.
  */
@@ -25,7 +26,6 @@ export default class Painter {
     constructor() {
         this.canvas = document.createElement('canvas');
         this.programs = new Map();
-        this.program = null;
         this.textures = [];
         this.gl = this.canvas.getContext('webgl');
         Object.assign(this.canvas.style, { position: 'absolute', pointerEvents: 'none' });
@@ -46,74 +46,87 @@ export default class Painter {
         return program;
     }
     /**
-     * Get ready to draw.
+     * Start with an empty canvas.
      *
-     * @param fragment The shader.
-     * @param textures The pictures it uses.
      * @param width In CSS pixels.
      * @param height In CSS pixels.
-     * @return Whether it's possible. Not if a picture is from another site that doesn't allow it.
      */
-    prepare(fragment, textures, width, height) {
+    clear(width, height) {
+        const { canvas, gl } = this;
+        this.textures.forEach((texture) => gl?.deleteTexture(texture));
+        this.textures = [];
+        canvas.width = Math.round(width * getRatio());
+        canvas.height = Math.round(height * getRatio());
+        Object.assign(canvas.style, { width: `${width}px`, height: `${height}px` });
+    }
+    /**
+     * Get ready to draw in a part of the canvas.
+     *
+     * @param fragment The shader.
+     * @param pictures The pictures it uses.
+     * @param area The part in CSS pixels.
+     * @return A function that draws. Null if it isn't possible, for example if a picture is from
+     * another site that doesn't allow it.
+     */
+    prepare(fragment, pictures, area) {
         const { gl, canvas } = this;
         if (!gl || gl.isContextLost()) {
-            return false;
+            return null;
         }
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(width * ratio);
-        canvas.height = Math.round(height * ratio);
-        Object.assign(canvas.style, { width: `${width}px`, height: `${height}px` });
-        gl.viewport(0, 0, canvas.width, canvas.height);
         const program = this.programs.get(fragment) || this.compile(gl, fragment);
         if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-            return false;
+            return null;
         }
-        this.program = program;
-        gl.useProgram(program);
-        setCorners(gl, program);
-        gl.uniform1f(gl.getUniformLocation(program, 'aspect'), width / height);
+        const textures = [];
         try {
-            names.forEach((name, unit) => this.load(gl, program, name, unit, textures[name]));
+            names.forEach((name) => textures.push(this.load(gl, pictures[name])));
         }
         catch (err) {
-            return false;
+            return null;
         }
-        return true;
+        const [left, right, top, bottom] = [
+            area.x,
+            area.x + area.width,
+            area.y,
+            area.y + area.height,
+        ].map((value) => Math.round(value * getRatio()));
+        return (values) => {
+            gl.useProgram(program);
+            setCorners(gl, program);
+            // WebGL counts from the bottom.
+            gl.viewport(left, canvas.height - bottom, right - left, bottom - top);
+            textures.forEach((texture, unit) => {
+                gl.activeTexture(gl.TEXTURE0 + unit);
+                gl.bindTexture(gl.TEXTURE_2D, texture);
+                gl.uniform1i(gl.getUniformLocation(program, names[unit]), unit);
+            });
+            const numbers = { ...values, aspect: area.width / area.height };
+            Object.keys(numbers).forEach((name) => {
+                const value = numbers[name];
+                const location = gl.getUniformLocation(program, name);
+                if (Array.isArray(value)) {
+                    gl.uniform2f(location, ...value);
+                }
+                else {
+                    gl.uniform1f(location, value);
+                }
+            });
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        };
     }
-    load(gl, program, name, unit, picture) {
+    load(gl, picture) {
         if (!picture) {
-            return;
+            return null;
         }
-        this.textures[unit] = this.textures[unit] || gl.createTexture();
-        gl.activeTexture(gl.TEXTURE0 + unit);
-        gl.bindTexture(gl.TEXTURE_2D, this.textures[unit]);
+        const texture = gl.createTexture();
+        this.textures.push(texture);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
         [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((wrap) => gl.texParameteri(gl.TEXTURE_2D, wrap, gl.CLAMP_TO_EDGE));
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.uniform1i(gl.getUniformLocation(program, name), unit);
-    }
-    /**
-     * Draw with the prepared shader.
-     *
-     * @param values The numbers it uses.
-     */
-    draw(values) {
-        const { gl, program } = this;
-        if (!gl || !program) {
-            return;
-        }
-        Object.keys(values).forEach((name) => {
-            const value = values[name];
-            const location = gl.getUniformLocation(program, name);
-            if (Array.isArray(value)) {
-                gl.uniform2f(location, ...value);
-            }
-            else {
-                gl.uniform1f(location, value);
-            }
-        });
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        return texture;
     }
     destroy() {
         this.canvas.remove();

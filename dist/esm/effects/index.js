@@ -1,11 +1,43 @@
+import { noItem } from '../core/selector';
 import { prefersReducedMotion } from '../utilities/dom';
 import { elements, names, pictures as drawings, spaces } from './catalog';
 import { fade } from './moves';
 import Painter from './painter';
 import { drawDepth, drawImage, findImage } from './picture';
-import Space from './space';
-import Stage, { ease } from './stage';
+import Space, { inset } from './space';
+import Stage, { createLayer, ease, locate, stagger, } from './stage';
 const shaders = { ...drawings, ...spaces };
+const defaults = { target: 'slide', stagger: 0.4 };
+/**
+ * The area around all slides, without the spacing between them.
+ */
+const surround = (slides) => {
+    const boxes = slides.map(({ item, area }) => {
+        const style = window.getComputedStyle(item);
+        const [left, right] = [style.paddingLeft, style.paddingRight].map((value) => Number.parseFloat(value) || 0);
+        return { ...area, x: area.x + left, width: area.width - left - right };
+    });
+    const x = Math.min(...boxes.map((box) => box.x));
+    const y = Math.min(...boxes.map((box) => box.y));
+    return {
+        x,
+        y,
+        width: Math.max(...boxes.map((box) => box.x + box.width)) - x,
+        height: Math.max(...boxes.map((box) => box.y + box.height)) - y,
+    };
+};
+/**
+ * Hide the images of a piece. What is left, such as the captions, is above the drawn pictures.
+ */
+const hideImages = (piece) => {
+    Array.from(piece.firstElementChild.children).forEach((slide) => {
+        const image = findImage(slide);
+        for (let node = image; node !== piece; node = node.parentElement) {
+            node.style.background = 'none';
+        }
+        image.style.visibility = 'hidden';
+    });
+};
 /**
  * Plays the effects of a slider.
  */
@@ -15,8 +47,7 @@ class Player {
         this.name = name;
         this.painter = null;
         this.space = null;
-        this.stage = null;
-        this.pictures = {};
+        this.layer = null;
         this.frame = 0;
         if (shaders[name]) {
             this.painter = new Painter();
@@ -30,95 +61,147 @@ class Player {
      */
     isUsable() {
         const { sliderm } = this;
-        return (sliderm.getOption('columns') === 1 &&
-            !sliderm.getOption('preview') &&
+        return (!sliderm.getOption('preview') &&
             Number(sliderm.getOption('duration')) > 0 &&
             !prefersReducedMotion());
     }
     /**
+     * Get the slides in the visible area, which can be cloned ones.
+     */
+    look(view) {
+        const { sliderm } = this;
+        const page = sliderm.getPage();
+        const start = page.cell(sliderm.getPosition());
+        return Array.from(sliderm.slider.children)
+            .filter((node) => !node.matches(noItem))
+            .slice(Math.floor(start), Math.ceil(start + sliderm.getOption('columns')))
+            .map((item) => ({ item, area: locate(item, view) }));
+    }
+    /**
+     * Draw the pictures of some slides. They don't have to be in the visible area anymore.
+     */
+    collect(slides, area) {
+        if (!slides.length) {
+            return {};
+        }
+        const [{ item, area: place }] = slides;
+        const { left, top } = item.getBoundingClientRect();
+        const [x, y] = [left + area.x - place.x, top + area.y - place.y];
+        const rect = new DOMRect(x, y, area.width, area.height);
+        const items = slides.map((slide) => slide.item);
+        return {
+            image: drawImage(items, rect) || undefined,
+            depth: spaces[this.name] ? drawDepth(items, rect) : undefined,
+        };
+    }
+    /**
      * Draw an effect with WebGL.
      */
-    paint(stage) {
-        const { name } = this;
+    paint(stage, slides) {
+        const { name, space } = this;
         const painter = this.painter;
-        const { imageA, depthA, imageB, depthB } = this.pictures;
-        const isReady = imageA &&
-            imageB &&
-            painter.prepare(shaders[name], { imageA, imageB, depthA, depthB }, stage.width, stage.height);
-        if (!isReady) {
+        const { image: imageA, depth: depthA } = this.collect(slides.from, stage.area);
+        const { image: imageB, depth: depthB } = this.collect(slides.to, stage.area);
+        const pictures = { imageA, imageB, depthA, depthB };
+        const draw = imageA && imageB && painter.prepare(shaders[name], pictures, stage.area);
+        if (!draw) {
             return null;
         }
         Object.assign(painter.canvas.style, { left: '0', top: '0', borderRadius: '0' });
-        stage.node.append(painter.canvas);
-        // The rest of the slides, such as the captions, is above the pictures.
+        this.layer?.prepend(painter.canvas);
         const [textFrom, textTo] = [stage.piece('from'), stage.piece('to')];
-        [textFrom, textTo].forEach((text) => {
-            const image = findImage(text);
-            for (let node = image; node !== text; node = node.parentElement) {
-                node.style.background = 'none';
-            }
-            image.style.visibility = 'hidden';
-        });
-        const tilt = this.space ? this.space.tilt : [0, 0];
+        [textFrom, textTo].forEach(hideImages);
+        // Only a single photo has depth between the movements.
+        const isSingle = this.sliderm.getOption('columns') === 1;
+        const tilt = space && isSingle ? space.tilt : [0, 0];
         return (progress) => {
-            painter.draw({ t: spaces[name] ? ease(progress) : progress, side: stage.sign, tilt });
+            draw({
+                t: spaces[name] ? ease(progress) : progress,
+                side: stage.sign,
+                tilt,
+                // The photos aren't cut off before and after the effect, unless they have depth then.
+                inset: isSingle ? inset : inset * Math.sin(Math.PI * progress),
+            });
             textFrom.style.opacity = String(Math.max(1 - progress * 2.5, 0));
             textTo.style.opacity = String(Math.max(progress * 2.5 - 1.5, 0));
         };
     }
     /**
-     * Draw the pictures of a slide while it's in the visible area.
-     */
-    collect(side, item, view) {
-        if (!this.painter) {
-            return;
-        }
-        const { left, top } = view.getBoundingClientRect();
-        const area = new DOMRect(left + view.clientLeft, top + view.clientTop, view.clientWidth, view.clientHeight);
-        const image = drawImage(item, area) || undefined;
-        const depth = spaces[this.name] ? drawDepth(item, area) : undefined;
-        const isFrom = side === 'from';
-        this.pictures = {
-            ...this.pictures,
-            [isFrom ? 'imageA' : 'imageB']: image,
-            [isFrom ? 'depthA' : 'depthB']: depth,
-        };
-    }
-    /**
      * Go to a page with the effect.
      *
-     * @param position The page.
      * @param isForward Whether it's the direction of reading.
      * @param jump Goes to the page without an effect.
      */
-    play(position, isForward, jump) {
-        const { sliderm } = this;
+    play(isForward, jump) {
+        const { sliderm, painter } = this;
         const view = sliderm.slider.parentElement;
-        const page = sliderm.getPage();
-        const items = sliderm.getItems();
         const isRtl = window.getComputedStyle(sliderm.slider).direction === 'rtl';
-        const slides = { from: items[page.first()], to: items[(position - 1) * page.unit()] };
         this.space?.stop();
-        const stage = new Stage(view, slides, isForward !== isRtl ? 1 : -1);
-        stage.capture('from', view);
-        this.collect('from', slides.from, view);
+        const from = this.look(view);
         jump();
         if (sliderm.destroyed) {
             return;
         }
-        stage.capture('to', view);
-        this.collect('to', slides.to, view);
-        const create = elements[this.name] || (() => this.paint(stage));
-        const render = (create(stage) || fade(stage));
-        this.pictures = {};
-        this.stage = stage;
+        const columns = this.split(view, from, this.look(view));
+        const layer = createLayer(view);
+        this.layer = layer;
+        if (painter) {
+            painter.clear(view.clientWidth, view.clientHeight);
+        }
+        const renders = columns.map(({ area, slides }) => {
+            const stage = new Stage(area, slides, isForward !== isRtl ? 1 : -1);
+            const create = elements[this.name] || (() => this.paint(stage, slides));
+            const render = (create(stage) || fade(stage));
+            layer.append(stage.node);
+            if (columns.length === 1) {
+                return render;
+            }
+            // Show the slides as they are while other columns are changing.
+            const waiting = [stage.piece('from'), stage.piece('to')];
+            return (progress) => {
+                render(progress);
+                [progress <= 0, progress >= 1].forEach((isWaiting, index) => {
+                    waiting[index].style.visibility = isWaiting ? 'visible' : 'hidden';
+                });
+            };
+        });
+        // The columns start one after another, in the direction of reading.
+        const delay = Math.min(Math.max(Number(this.getOptions().stagger) || 0, 0), 0.9);
+        const last = Math.max(renders.length - 1, 1);
+        const render = (progress) => renders.forEach((renderColumn, index) => {
+            const order = (isForward ? index : renders.length - 1 - index) / last;
+            renderColumn(renders.length > 1 ? stagger(progress, order, 1 - delay) : progress);
+        });
         if (window.getComputedStyle(view).position === 'static') {
             sliderm.patch.setStyle(view, 'position', 'relative');
         }
         sliderm.patch.setStyle(sliderm.slider, 'opacity', '0');
         render(0);
-        view.append(stage.node);
+        view.append(layer);
         this.run(render);
+    }
+    getOptions() {
+        return { ...defaults, ...this.sliderm.getOption('_effect') };
+    }
+    /**
+     * Decide which slides are replaced by which ones, and where. It's one area for each column, or
+     * a single one for the whole row.
+     */
+    split(view, from, to) {
+        const { sliderm } = this;
+        const isRow = sliderm.getOption('columns') === 1 ||
+            this.getOptions().target === 'row' ||
+            // The columns of a group aren't at the same place on each page then.
+            !Number.isInteger(sliderm.getPage().unit());
+        if (isRow) {
+            const area = { x: 0, y: 0, width: view.clientWidth, height: view.clientHeight };
+            return [{ area, slides: { from, to } }];
+        }
+        // The last page can have fewer slides.
+        return Array.from({ length: Math.max(from.length, to.length) }, (_, index) => {
+            const slides = { from: from.slice(index, index + 1), to: to.slice(index, index + 1) };
+            return { area: surround([...slides.from, ...slides.to]), slides };
+        });
     }
     run(render) {
         const duration = Number(this.sliderm.getOption('duration'));
@@ -148,9 +231,9 @@ class Player {
     stop() {
         cancelAnimationFrame(this.frame);
         clearTimeout(this.timer);
-        if (this.stage) {
-            this.stage.node.remove();
-            this.stage = null;
+        if (this.layer) {
+            this.layer.remove();
+            this.layer = null;
             this.sliderm.patch.restoreStyle(this.sliderm.slider, 'opacity');
         }
     }
@@ -199,7 +282,7 @@ function effect(sliderm) {
         // Event: slide.start
         sliderm.emit('slide.start');
         if (!sliderm.destroyed) {
-            player.play(position, target > current, () => slide(self, slider, position, 'layout'));
+            player.play(target > current, () => slide(self, slider, position, 'layout'));
         }
     };
     modules.slide = slideWithEffect;

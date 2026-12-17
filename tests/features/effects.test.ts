@@ -123,7 +123,7 @@ describe('Testing the effects...', () => {
     const expectFade = () => {
       sliderm.slideTo('>');
       expect(stage().querySelector('canvas')).toBe(null);
-      expect(stage().children.length).toBe(2);
+      expect(stage().lastElementChild.children.length).toBe(2);
       sliderm.destroy();
     };
     create({ effect: 'burn' });
@@ -147,12 +147,10 @@ describe('Testing the effects...', () => {
     expectFade();
   });
 
-  test('Nothing is drawn after the painter has been destroyed, or without a shader.', () => {
+  test('Nothing is drawn after the painter has been destroyed.', () => {
     const painter = new Painter();
-    painter.draw({ t: 1 });
     painter.destroy();
-    painter.draw({ t: 1 });
-    expect(draws).not.toContain('drawArrays');
+    expect(painter.prepare('', {}, { x: 0, y: 0, width: 1, height: 1 })).toBe(null);
   });
 
   test('A photo with depth follows the mouse and the phone, and is redrawn.', () => {
@@ -183,6 +181,7 @@ describe('Testing the effects...', () => {
 
     sliderm.updateOption('columns', 2);
     sliderm.slideTo('>');
+    jest.advanceTimersByTime(duration * 2);
     expect(document.querySelector('canvas')).toBe(null);
   });
 
@@ -236,7 +235,6 @@ describe('Testing the effects...', () => {
       expect(sliderm.getPosition()).toBe(2);
       sliderm.destroy();
     };
-    isUsual({ effect: 'cube', columns: 2 });
     isUsual({ effect: 'cube', preview: true });
     isUsual({ effect: 'cube', duration: 0 });
     isUsual({ effect: 'unknown' });
@@ -244,6 +242,66 @@ describe('Testing the effects...', () => {
     window.matchMedia = jest.fn(() => ({ matches: true } as MediaQueryList));
     isUsual({ effect: 'cube' });
     isUsual({ effect: 'depth' });
+  });
+
+  describe('With several columns', () => {
+    const columns = () => Array.from(stage().children).filter((node) => node.tagName === 'DIV');
+    const texts = () =>
+      columns().map((node) => Array.from(node.children).map((piece) => piece.textContent.trim()));
+
+    test('Each slide changes on its own, one after another.', () => {
+      create({ effect: 'fade', columns: 2, _effect: { stagger: 0.5 } }, '<b>#</b>');
+      const progress = () =>
+        columns().map((node) => Number((node.children[1] as HTMLElement).style.opacity) || 0);
+      sliderm.slideTo('>');
+      expect(columns().length).toBe(2);
+      expect(texts().map((pair) => pair.map((text) => text.slice(-1)))).toEqual([
+        ['0', '1', '0', '1'],
+        ['1', '2', '1', '2'],
+      ]);
+      const waiting = () =>
+        columns().map((node) => (node.children[2] as HTMLElement).style.visibility);
+      expect(waiting()).toEqual(['visible', 'visible']);
+      jest.advanceTimersByTime(duration * 0.4);
+      const [first, second] = progress();
+      expect(waiting()).toEqual(['hidden', 'visible']);
+      expect(first).toBeGreaterThan(0);
+      expect(second).toBe(0);
+      jest.advanceTimersByTime(duration);
+
+      sliderm.slideTo('<');
+      jest.advanceTimersByTime(duration * 0.4);
+      expect(progress()[0]).toBe(0);
+      expect(progress()[1]).toBeGreaterThan(0);
+    });
+
+    test('The last page can have fewer slides.', () => {
+      create({ effect: 'burn', columns: 3, grouping: true, loop: false }, photo);
+      sliderm.slideTo('>');
+      expect(columns().length).toBe(3);
+      expect(columns().map((node) => node.querySelectorAll('img').length)).toEqual([4, 2, 2]);
+      jest.advanceTimersByTime(duration * 2);
+      expect(stage()).toBe(null);
+    });
+
+    test('They share one canvas.', () => {
+      create({ effect: 'depth', columns: 2 }, photo);
+      expect(document.querySelector('canvas')).toBe(null);
+      sliderm.slideTo('>');
+      expect(stage().querySelectorAll('canvas').length).toBe(1);
+      expect(draws.filter((name) => name === 'drawArrays').length).toBe(2);
+    });
+
+    test('The whole row can be one picture.', () => {
+      create({ effect: 'burn', columns: 2, _effect: { target: 'row' } }, photo);
+      sliderm.slideTo('>');
+      expect(columns().length).toBe(1);
+      expect(columns()[0].querySelectorAll('img').length).toBe(4);
+      sliderm.destroy();
+      create({ effect: 'cube', columns: 1.5, grouping: true, breakpoint: false });
+      sliderm.slideTo('>');
+      expect(columns().length).toBe(1);
+    });
   });
 
   test('It can be interrupted, and there is nothing to do for the same page.', () => {
@@ -299,9 +357,8 @@ describe('Testing the effects...', () => {
   test('The order of the pieces is between 0 and 1.', () => {
     document.body.innerHTML = '<div><p></p></div>';
     const item = document.querySelector('p');
-    const { columns, rows, cells } = split(
-      new Stage(document.querySelector('div'), { from: item, to: item }, 1),
-    );
+    const area = { x: 0, y: 0, width: 400, height: 200 };
+    const { columns, rows, cells } = split(new Stage(area, { from: [{ item, area }], to: [] }, 1));
     [spiral, snake, linear, diagonal, outward].forEach((order) => {
       cells.forEach((cell) => {
         const value = order(cell, columns, rows, -1);

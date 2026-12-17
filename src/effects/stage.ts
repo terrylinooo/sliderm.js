@@ -1,6 +1,7 @@
 /**
- * Where the effects happen: a layer above the slides with pictures of the previous and the next
- * slide. The real slides are hidden during that time.
+ * Where the effects happen: a layer above the slides. It has a stage for each column, or one for
+ * the whole row, with copies of the previous and the next slides. The real slides are hidden
+ * during that time.
  */
 export type Side = 'from' | 'to';
 
@@ -42,6 +43,30 @@ const copySlide = (item: HTMLElement) => {
   return node;
 };
 
+/**
+ * Create the layer that contains the stages.
+ */
+export const createLayer = (view: HTMLElement) => {
+  const layer = create({
+    width: `${view.clientWidth}px`,
+    height: `${view.clientHeight}px`,
+    overflow: 'hidden',
+    pointerEvents: 'none',
+  });
+  layer.setAttribute('aria-hidden', 'true');
+  layer.inert = true;
+  return layer;
+};
+
+/**
+ * Get where an element is in the visible area of the slider.
+ */
+export const locate = (item: HTMLElement, view: HTMLElement): Area => {
+  const { left, top } = view.getBoundingClientRect();
+  const { left: x, top: y, width, height } = item.getBoundingClientRect();
+  return { x: x - left - view.clientLeft, y: y - top - view.clientTop, width, height };
+};
+
 export default class Stage {
   node: HTMLElement;
 
@@ -49,64 +74,47 @@ export default class Stage {
 
   height: number;
 
-  /**
-   * 1 if the next slide comes from the right side, -1 if it comes from the left one.
-   */
-  sign: 1 | -1;
-
-  items: Record<Side, HTMLElement>;
-
-  /**
-   * Where the slides are, relative to the stage.
-   */
-  rects: Partial<Record<Side, DOMRect>> = {};
-
-  private pictures: Partial<Record<Side, HTMLElement>> = {};
+  private pictures: Record<Side, HTMLElement>;
 
   /**
    * Constructor.
    *
-   * @param view The visible area of the slider.
-   * @param items The previous and the next slide.
-   * @param sign The direction.
+   * @param area Where the stage is in the visible area of the slider.
+   * @param slides The previous and the next slides in that area.
+   * @param sign 1 if the next slide comes from the right side, -1 if it comes from the left one.
    */
-  constructor(view: HTMLElement, items: Record<Side, HTMLElement>, sign: 1 | -1) {
-    this.width = view.clientWidth;
-    this.height = view.clientHeight;
-    this.items = items;
-    this.sign = sign;
+  constructor(public area: Area, slides: Record<Side, Slide[]>, public sign: 1 | -1) {
+    this.width = area.width;
+    this.height = area.height;
     this.node = create({
+      left: `${area.x}px`,
+      top: `${area.y}px`,
       width: `${this.width}px`,
       height: `${this.height}px`,
       overflow: 'hidden',
-      pointerEvents: 'none',
       perspective: `${Math.round(this.width * 1.5)}px`,
     });
-    this.node.setAttribute('aria-hidden', 'true');
-    this.node.inert = true;
+    this.pictures = { from: this.arrange(slides.from), to: this.arrange(slides.to) };
   }
 
   /**
-   * Take a picture of a slide. It has to be in the visible area.
+   * Put copies of the slides to where they are.
    */
-  capture(side: Side, view: HTMLElement) {
-    const item = this.items[side];
-    const { left, top } = view.getBoundingClientRect();
-    const rect = item.getBoundingClientRect();
-    const [x, y] = [rect.left - left - view.clientLeft, rect.top - top - view.clientTop];
+  private arrange(slides: Slide[]) {
     const picture = create({ width: `${this.width}px`, height: `${this.height}px` });
-    const copy = copySlide(item);
-    Object.assign(copy.style, {
-      position: 'absolute',
-      left: `${x}px`,
-      top: `${y}px`,
-      width: `${rect.width}px`,
-      height: `${rect.height}px`,
-      margin: '0',
+    slides.forEach(({ item, area }) => {
+      const copy = copySlide(item);
+      Object.assign(copy.style, {
+        position: 'absolute',
+        left: `${area.x - this.area.x}px`,
+        top: `${area.y - this.area.y}px`,
+        width: `${area.width}px`,
+        height: `${area.height}px`,
+        margin: '0',
+      });
+      picture.append(copy);
     });
-    picture.append(copy);
-    this.pictures[side] = picture;
-    this.rects[side] = new DOMRect(x, y, rect.width, rect.height);
+    return picture;
   }
 
   /**
@@ -126,7 +134,7 @@ export default class Stage {
       overflow: 'hidden',
       backfaceVisibility: 'hidden',
     });
-    const picture = (this.pictures[side] as HTMLElement).cloneNode(true) as HTMLElement;
+    const picture = this.pictures[side].cloneNode(true) as HTMLElement;
     Object.assign(picture.style, { left: `${-x}px`, top: `${-y}px` });
     node.append(picture);
     parent.append(node);
@@ -154,6 +162,14 @@ export interface Area {
   y: number;
   width: number;
   height: number;
+}
+
+/**
+ * A slide, and where it is in the visible area of the slider.
+ */
+export interface Slide {
+  item: HTMLElement;
+  area: Area;
 }
 
 export interface Cell extends Area {

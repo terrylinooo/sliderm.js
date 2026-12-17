@@ -51,6 +51,15 @@ export interface AutoplayOptions {
     duration: number;
 }
 /**
+ * How the effects work with several columns.
+ */
+export interface EffectOptions {
+    /** Change each slide on its own, or the whole row as one picture. */
+    target: 'slide' | 'row';
+    /** How much later the last slide starts than the first one, between 0 and 0.9. */
+    stagger: number;
+}
+/**
  * The texts for screen readers. {index} and {total} are replaced with numbers.
  */
 export interface Labels {
@@ -134,5 +143,6 @@ export interface SlidermOptions {
     _touch?: Partial<TouchOptions>;
     _autoplay?: Partial<AutoplayOptions>;
     _labels?: Partial<Labels>;
+    _effect?: Partial<EffectOptions>;
     [name: string]: unknown;
 }

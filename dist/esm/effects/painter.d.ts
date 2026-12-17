@@ -1,5 +1,11 @@
+import type { Area } from './stage';
 declare const names: readonly ["imageA", "imageB", "depthA", "depthB"];
-export type Textures = Partial<Record<typeof names[number], HTMLCanvasElement>>;
+export type Pictures = Partial<Record<typeof names[number], HTMLCanvasElement>>;
+type Values = Record<string, number | [number, number]>;
+/**
+ * Draw with the numbers that a shader uses.
+ */
+export type Draw = (values: Values) => void;
 /**
  * Draws pictures with WebGL. A slider has only one, because browsers limit their number.
  */
@@ -7,7 +13,6 @@ export default class Painter {
     canvas: HTMLCanvasElement;
     private gl;
     private programs;
-    private program;
     private textures;
     constructor();
     /**
@@ -15,22 +20,23 @@ export default class Painter {
      */
     private compile;
     /**
-     * Get ready to draw.
+     * Start with an empty canvas.
      *
-     * @param fragment The shader.
-     * @param textures The pictures it uses.
      * @param width In CSS pixels.
      * @param height In CSS pixels.
-     * @return Whether it's possible. Not if a picture is from another site that doesn't allow it.
      */
-    prepare(fragment: string, textures: Textures, width: number, height: number): boolean;
-    private load;
+    clear(width: number, height: number): void;
     /**
-     * Draw with the prepared shader.
+     * Get ready to draw in a part of the canvas.
      *
-     * @param values The numbers it uses.
+     * @param fragment The shader.
+     * @param pictures The pictures it uses.
+     * @param area The part in CSS pixels.
+     * @return A function that draws. Null if it isn't possible, for example if a picture is from
+     * another site that doesn't allow it.
      */
-    draw(values: Record<string, number | [number, number]>): void;
+    prepare(fragment: string, pictures: Pictures, area: Area): Draw | null;
+    private load;
     destroy(): void;
 }
 export {};

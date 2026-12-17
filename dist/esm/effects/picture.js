@@ -1,7 +1,7 @@
 /**
  * The depth maps that are loaded already, or on their way.
  */
-const depths = new Map();
+const maps = new Map();
 /**
  * Get the picture of a slide.
  */
@@ -19,13 +19,13 @@ export const loadDepth = (image) => {
         return null;
     }
     const { href } = new URL(source, document.baseURI);
-    if (!depths.has(href)) {
+    if (!maps.has(href)) {
         const depth = new Image();
         depth.crossOrigin = 'anonymous';
         depth.src = href;
-        depths.set(href, depth);
+        maps.set(href, depth);
     }
-    return depths.get(href);
+    return maps.get(href);
 };
 /**
  * Draw an image to where it is on the page, with its `object-fit`.
@@ -61,34 +61,40 @@ const createCanvas = (area) => {
     return { canvas, context };
 };
 /**
- * Draw the picture of a slide.
+ * Draw the pictures of some slides.
  *
- * @return Null if there is no picture, or it hasn't been loaded.
+ * @return Null if a slide has no picture, or it hasn't been loaded.
  */
-export const drawImage = (item, area) => {
-    const image = findImage(item);
-    if (!image || !isReady(image)) {
+export const drawImage = (items, area) => {
+    const images = items.map(findImage);
+    if (!images.length || images.some((image) => !image || !isReady(image))) {
         return null;
     }
     const { canvas, context } = createCanvas(area);
-    paint(context, image, image, area);
+    images.forEach((image) => paint(context, image, image, area));
     return canvas;
 };
 /**
- * Draw the depth map of a slide. Without one, the picture is a plane that leans back.
+ * Draw the depth maps of some slides. Without one, the picture is a plane that leans back.
  */
-export const drawDepth = (item, area) => {
-    const image = findImage(item);
-    const depth = image && loadDepth(image);
+export const drawDepth = (items, area) => {
     const { canvas, context } = createCanvas(area);
-    if (image && depth && isReady(depth)) {
-        paint(context, depth, image, area);
-        return canvas;
+    const depths = items.map((item) => {
+        const image = findImage(item);
+        const depth = image && loadDepth(image);
+        return { image, depth: depth && isReady(depth) ? depth : null };
+    });
+    if (depths.some(({ depth }) => !depth)) {
+        const plane = context.createLinearGradient(0, 0, 0, area.height);
+        plane.addColorStop(0, '#222');
+        plane.addColorStop(1, '#ddd');
+        context.fillStyle = plane;
+        context.fillRect(0, 0, area.width, area.height);
     }
-    const plane = context.createLinearGradient(0, 0, 0, area.height);
-    plane.addColorStop(0, '#222');
-    plane.addColorStop(1, '#ddd');
-    context.fillStyle = plane;
-    context.fillRect(0, 0, area.width, area.height);
+    depths.forEach(({ image, depth }) => {
+        if (image && depth) {
+            paint(context, depth, image, area);
+        }
+    });
     return canvas;
 };

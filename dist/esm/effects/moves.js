@@ -5,7 +5,7 @@ const move = (looks, isEased = true) => (stage) => {
         node.style.backfaceVisibility = 'visible';
     });
     return (progress) => {
-        looks(isEased ? ease(progress) : progress, stage.sign, stage.width).forEach((look, index) => {
+        looks(isEased ? ease(progress) : progress, stage.sign, stage.width, stage.height).forEach((look, index) => {
             Object.assign(nodes[index].style, {
                 transform: look.transform || 'none',
                 opacity: String(look.opacity ?? 1),
@@ -207,7 +207,11 @@ export const depart = move((t, x, width) => [
     { transform: `scale(${1.15 - t * 0.15})` },
 ]);
 /** Both slides are on a wheel with its axle below them. */
-export const wheel = move((t, x) => [
-    { transform: `rotate(${-90 * x * t}deg)`, origin: '50% 190%' },
-    { transform: `rotate(${90 * x * (1 - t)}deg)`, origin: '50% 190%' },
-]);
+export const wheel = move((t, x, width, height) => {
+    // Far enough away, so that only one slide is visible at the start and at the end.
+    const origin = `50% ${height + width * 0.51}px`;
+    return [
+        { transform: `rotate(${-90 * x * t}deg)`, origin },
+        { transform: `rotate(${90 * x * (1 - t)}deg)`, origin },
+    ];
+});

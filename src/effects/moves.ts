@@ -17,10 +17,11 @@ interface Look {
 /**
  * @param t The progress.
  * @param x The direction: 1 is from the right, -1 is from the left.
- * @param width The width of the slider in pixels.
+ * @param width The width of the stage in pixels.
+ * @param height The height of the stage in pixels.
  * @return How the previous and the next slide look.
  */
-type Move = (t: number, x: 1 | -1, width: number) => [from: Look, to: Look];
+type Move = (t: number, x: 1 | -1, width: number, height: number) => [from: Look, to: Look];
 
 const move =
   (looks: Move, isEased = true): Effect =>
@@ -30,16 +31,18 @@ const move =
       node.style.backfaceVisibility = 'visible';
     });
     return (progress) => {
-      looks(isEased ? ease(progress) : progress, stage.sign, stage.width).forEach((look, index) => {
-        Object.assign(nodes[index].style, {
-          transform: look.transform || 'none',
-          opacity: String(look.opacity ?? 1),
-          filter: look.filter || 'none',
-          transformOrigin: look.origin || '50% 50%',
-          zIndex: look.isAbove ? '1' : '0',
-        });
-        (nodes[index].firstElementChild as HTMLElement).style.transform = look.inner || 'none';
-      });
+      looks(isEased ? ease(progress) : progress, stage.sign, stage.width, stage.height).forEach(
+        (look, index) => {
+          Object.assign(nodes[index].style, {
+            transform: look.transform || 'none',
+            opacity: String(look.opacity ?? 1),
+            filter: look.filter || 'none',
+            transformOrigin: look.origin || '50% 50%',
+            zIndex: look.isAbove ? '1' : '0',
+          });
+          (nodes[index].firstElementChild as HTMLElement).style.transform = look.inner || 'none';
+        },
+      );
     };
   };
 
@@ -269,7 +272,11 @@ export const depart = move((t, x, width) => [
 ]);
 
 /** Both slides are on a wheel with its axle below them. */
-export const wheel = move((t, x) => [
-  { transform: `rotate(${-90 * x * t}deg)`, origin: '50% 190%' },
-  { transform: `rotate(${90 * x * (1 - t)}deg)`, origin: '50% 190%' },
-]);
+export const wheel = move((t, x, width, height) => {
+  // Far enough away, so that only one slide is visible at the start and at the end.
+  const origin = `50% ${height + width * 0.51}px`;
+  return [
+    { transform: `rotate(${-90 * x * t}deg)`, origin },
+    { transform: `rotate(${90 * x * (1 - t)}deg)`, origin },
+  ];
+});

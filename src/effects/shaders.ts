@@ -2,7 +2,7 @@ const header = `
 precision highp float;
 varying vec2 uv;
 uniform sampler2D imageA, imageB, depthA, depthB;
-uniform float t, aspect, side;
+uniform float t, aspect, side, inset;
 uniform vec2 tilt;
 
 float random(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -42,7 +42,7 @@ float arch() { return sin(t * 3.14159); }
 float along() { return side > 0.0 ? 1.0 - uv.x : uv.x; }
 
 // A bit larger, so that the borders stay outside.
-vec2 crop(vec2 p) { return 0.5 + (p - 0.5) * 0.92; }
+vec2 crop(vec2 p) { return 0.5 + (p - 0.5) * (1.0 - inset); }
 `;
 
 /**
@@ -453,7 +453,7 @@ void main() {
  */
 export const orbit = `${header}
 void main() {
-  vec2 p = 0.5 + (uv - 0.5) * (0.92 - arch() * 0.14);
+  vec2 p = 0.5 + (uv - 0.5) * (1.0 - inset - arch() * 0.14);
   vec2 a = look(depthA, p, vec2(-side * 0.55 * t, 0.0) + tilt * (1.0 - t));
   vec2 b = look(depthB, p, vec2(side * 0.55 * (1.0 - t), 0.0));
   gl_FragColor = mix(A(a), B(b), smoothstep(0.3, 0.7, t)) * (1.0 - arch() * 0.15);

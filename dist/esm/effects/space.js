@@ -1,6 +1,10 @@
 import { drawDepth, drawImage, findImage, loadDepth } from './picture';
 import { space } from './shaders';
 /**
+ * How much of a photo is cut off, so that its edges aren't visible from another angle.
+ */
+export const inset = 0.08;
+/**
  * Shows the photo of the current slide with depth. It follows the mouse or the movement of the
  * phone, and moves a little by itself otherwise.
  */
@@ -13,6 +17,7 @@ export default class Space {
          */
         this.tilt = [0, 0];
         this.target = null;
+        this.draw = null;
         this.frame = 0;
         this.started = 0;
         this.isVisible = true;
@@ -27,7 +32,7 @@ export default class Space {
                 this.tilt[0] + (x * -0.1 - this.tilt[0]) * 0.07,
                 this.tilt[1] + (y * -0.1 - this.tilt[1]) * 0.07,
             ];
-            this.painter.draw({ tilt: this.tilt });
+            this.draw?.({ tilt: this.tilt, inset });
         };
         const root = sliderm.getRoot();
         const event = sliderm.adaptEvent(root);
@@ -81,14 +86,17 @@ export default class Space {
         this.stop();
         const item = this.current();
         const image = item && findImage(item);
-        const picture = image && drawImage(item, image.getBoundingClientRect());
+        const picture = image && drawImage([item], image.getBoundingClientRect());
         if (!image || !picture || this.sliderm.getOption('columns') !== 1) {
             return;
         }
         const { canvas } = this.painter;
         const area = image.getBoundingClientRect();
-        const textures = { imageA: picture, depthA: drawDepth(item, area) };
-        if (!this.painter.prepare(space, textures, area.width, area.height)) {
+        const textures = { imageA: picture, depthA: drawDepth([item], area) };
+        const { width, height } = area;
+        this.painter.clear(width, height);
+        this.draw = this.painter.prepare(space, textures, { x: 0, y: 0, width, height });
+        if (!this.draw) {
             return;
         }
         Object.assign(canvas.style, {
@@ -99,7 +107,7 @@ export default class Space {
         image.after(canvas);
         this.started = performance.now();
         this.tilt = [0, 0];
-        this.painter.draw({ tilt: this.tilt });
+        this.draw({ tilt: this.tilt, inset });
         this.frame = requestAnimationFrame(this.next);
     }
     stop() {

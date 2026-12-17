@@ -1,6 +1,7 @@
 /**
- * Where the effects happen: a layer above the slides with pictures of the previous and the next
- * slide. The real slides are hidden during that time.
+ * Where the effects happen: a layer above the slides. It has a stage for each column, or one for
+ * the whole row, with copies of the previous and the next slides. The real slides are hidden
+ * during that time.
  */
 export type Side = 'from' | 'to';
 /**
@@ -19,32 +20,33 @@ export declare const create: (styles?: Partial<CSSStyleDeclaration>) => HTMLDivE
  * Create an element that has the size of its parent and can contain elements in 3D.
  */
 export declare const createGroup: (styles?: Partial<CSSStyleDeclaration>) => HTMLDivElement;
+/**
+ * Create the layer that contains the stages.
+ */
+export declare const createLayer: (view: HTMLElement) => HTMLDivElement;
+/**
+ * Get where an element is in the visible area of the slider.
+ */
+export declare const locate: (item: HTMLElement, view: HTMLElement) => Area;
 export default class Stage {
+    area: Area;
+    sign: 1 | -1;
     node: HTMLElement;
     width: number;
     height: number;
-    /**
-     * 1 if the next slide comes from the right side, -1 if it comes from the left one.
-     */
-    sign: 1 | -1;
-    items: Record<Side, HTMLElement>;
-    /**
-     * Where the slides are, relative to the stage.
-     */
-    rects: Partial<Record<Side, DOMRect>>;
     private pictures;
     /**
      * Constructor.
      *
-     * @param view The visible area of the slider.
-     * @param items The previous and the next slide.
-     * @param sign The direction.
+     * @param area Where the stage is in the visible area of the slider.
+     * @param slides The previous and the next slides in that area.
+     * @param sign 1 if the next slide comes from the right side, -1 if it comes from the left one.
      */
-    constructor(view: HTMLElement, items: Record<Side, HTMLElement>, sign: 1 | -1);
+    constructor(area: Area, slides: Record<Side, Slide[]>, sign: 1 | -1);
     /**
-     * Take a picture of a slide. It has to be in the visible area.
+     * Put copies of the slides to where they are.
      */
-    capture(side: Side, view: HTMLElement): void;
+    private arrange;
     /**
      * Cut a rectangle out of a slide, by default all of it.
      *
@@ -64,6 +66,13 @@ export interface Area {
     y: number;
     width: number;
     height: number;
+}
+/**
+ * A slide, and where it is in the visible area of the slider.
+ */
+export interface Slide {
+    item: HTMLElement;
+    area: Area;
 }
 export interface Cell extends Area {
     column: number;

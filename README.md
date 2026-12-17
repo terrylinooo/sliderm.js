@@ -158,10 +158,29 @@ new Sliderm('#example', {
 | Photos with depth (WebGL) | `depth`, `depth-orbit`, `depth-scan`, `depth-fog`, `depth-theater`, `depth-focus` |
 
 - The effects with WebGL need an image in each slide. The others work with any content.
-- The effects work with one column and without `preview`. Otherwise the slides move as usual.
-- The effects with depth turn a photo into a 3D scene that follows the mouse or the movement of a phone. Add a depth map to the image, white is near and black is far: `<img src="photo.jpg" data-depth="photo-depth.jpg">`. iPhones don't tell the movement without a permission, so the photo moves by itself there.
+- The effects don't work together with `preview`. The slides move as usual then.
+- The effects with depth turn a photo into a 3D scene that follows the mouse or the movement of a phone. Add a depth map to the image, white is near and black is far: `<img src="photo.jpg" data-depth="photo-depth.jpg">`. iPhones don't tell the movement without a permission, so the photo moves by itself there. With several columns, the photos only have depth while they change.
 - Images from another site need the attribute `crossorigin` and the permission of that site. If an effect can't be used, it's replaced by `fade`.
 - Users who prefer reduced motion don't see any effects.
+
+### Several columns
+
+Each slide changes on its own, one after another. With `grouping: true`, they are all replaced by new ones.
+
+```js
+new Sliderm('#example', {
+  columns: 3,
+  grouping: true,
+  effect: 'flip',
+  _effect: { target: 'slide', stagger: 0.4 },
+  extensions: [SlidermEffects],
+});
+```
+
+| Field | Default | Description |
+|---|---|---|
+| `target` | `'slide'` | `'slide'` changes each slide on its own, `'row'` changes the whole row as one picture. |
+| `stagger` | `0.4` | How much later the last slide starts than the first one, as a part of `duration`: `0` (all at once) to `0.9`. |
 
 ## Methods
 

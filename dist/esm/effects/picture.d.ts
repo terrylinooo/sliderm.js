@@ -7,12 +7,12 @@ export declare const findImage: (item: Element) => HTMLImageElement | null;
  */
 export declare const loadDepth: (image: HTMLImageElement) => HTMLImageElement | null;
 /**
- * Draw the picture of a slide.
+ * Draw the pictures of some slides.
  *
- * @return Null if there is no picture, or it hasn't been loaded.
+ * @return Null if a slide has no picture, or it hasn't been loaded.
  */
-export declare const drawImage: (item: Element, area: DOMRect) => HTMLCanvasElement | null;
+export declare const drawImage: (items: Element[], area: DOMRect) => HTMLCanvasElement | null;
 /**
- * Draw the depth map of a slide. Without one, the picture is a plane that leans back.
+ * Draw the depth maps of some slides. Without one, the picture is a plane that leans back.
  */
-export declare const drawDepth: (item: Element, area: DOMRect) => HTMLCanvasElement;
+export declare const drawDepth: (items: Element[], area: DOMRect) => HTMLCanvasElement;
