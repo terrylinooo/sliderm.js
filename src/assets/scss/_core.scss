@@ -1,5 +1,6 @@
 .#{$sliderm-class} {
   position: relative;
+  min-width: 0;
 
   &__slider {
     overflow: hidden;
@@ -7,19 +8,32 @@
 
   &__slides {
     display: flex;
-    transition: all 0s linear 0s;
+    transition: transform 0s linear 0s;
+
+    // It only gets the focus when a slide that had it has been moved away.
+    &:focus {
+      outline: none;
+    }
   }
 
   &__slide {
     box-sizing: border-box;
+    min-width: 0;
+    overflow-wrap: break-word;
 
     img {
       width: 100%;
     }
+
+    iframe,
+    video {
+      max-width: 100%;
+    }
   }
 
   &--initialize {
-    > div {
+    > div,
+    > button {
       opacity: 0;
     }
   }

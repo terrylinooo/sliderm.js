@@ -1,0 +1,15 @@
+export declare const cssWrapper = "sliderm";
+export declare const cssSliderContainer = "sliderm__slides";
+export declare const cssSliderWrapper = "sliderm__slider";
+export declare const cssSliderItem = "sliderm__slide";
+export declare const cssPaginations = "sliderm__paginations";
+export declare const cssPaginationItem = "sliderm__pagination";
+export declare const cssButtonPrev = "sliderm__button--previous";
+export declare const cssButtonNext = "sliderm__button--next";
+export declare const cssCloneItem = "sliderm__slide--clone";
+export declare const cssEmptyItem = "sliderm__slide--empty";
+export declare const cssActiveItem = "sliderm__slide--active";
+export declare const cssPreviousdItem = "sliderm__slide--previous";
+export declare const cssNextItem = "sliderm__slide--next";
+export declare const cssSpinner = "sliderm__spinner";
+export declare const noItem = "script, style, template";

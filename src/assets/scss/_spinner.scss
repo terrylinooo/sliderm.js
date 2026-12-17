@@ -58,14 +58,13 @@
   }
 }
 
-@keyframes sliderm-load {
-  0%,
-  80%,
-  100% {
-    box-shadow: 0 2.5em 0 -1.3em;
-  }
-
-  40% {
-    box-shadow: 0 2.5em 0 0;
+@media (prefers-reduced-motion: reduce) {
+  .#{$sliderm-class}__spinner {
+    &,
+    &::before,
+    &::after {
+      box-shadow: 0 2.5em 0 -0.6em;
+      animation: none;
+    }
   }
 }

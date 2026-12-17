@@ -8,7 +8,7 @@ const sassParser = require('sass');
 
 const distDir = '../dist';
 // The last entry is the one that gets exported.
-const sliderm = ['./src/assets/scss/index.scss', './src/index.js'];
+const sliderm = ['./src/assets/scss/index.scss', './src/index.ts'];
 
 module.exports = (env, argv) => ({
   optimization: {
@@ -28,16 +28,20 @@ module.exports = (env, argv) => ({
     library: { name: 'Sliderm', type: 'umd', export: 'default' },
     globalObject: "typeof self !== 'undefined' ? self : this",
   },
+  resolve: { extensions: ['.ts', '.js'] },
   module: {
     rules: [
       {
-        test: /\.(js|jsx)$/,
+        test: /\.ts$/,
         exclude: /node_modules/,
         use: [
           {
             loader: 'babel-loader',
             options: {
-              presets: ['@babel/preset-env'],
+              presets: [
+                ['@babel/preset-env', { targets: { esmodules: true } }],
+                '@babel/preset-typescript',
+              ],
             },
           },
         ],

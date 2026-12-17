@@ -1,0 +1,305 @@
+/**
+ * The tests that need a real layout, which jsdom doesn't have. They are run by run.js, or by
+ * opening index.html in any browser. The files in the directory `dist` are tested.
+ */
+const wait = (time) => {
+  const start = (resolve) => {
+    setTimeout(resolve, time);
+  };
+  return new Promise(start);
+};
+const results = [];
+
+const check = (name, received, expected) => {
+  const [a, b] = [received, expected].map((value) => JSON.stringify(value));
+  results.push(a === b ? `ok   ${name}` : `FAIL ${name}: ${a} instead of ${b}`);
+};
+
+const link = (i) => `<a id="s${i}" href="#x${i}" style="display:block;height:50px">${i}</a>`;
+
+/**
+ * Create a slider in a page of its own, with the given width.
+ */
+const open = async (width, options, setup = {}) => {
+  const { count = 6, content = link, css = '', attr = '', tag = 'div' } = setup;
+  const frame = document.createElement('iframe');
+  const contents = Array.from({ length: count }, (_, i) => content(i + 1));
+  const slides = contents
+    .map((html, i) => `<div class="sliderm__slide" data-n="${i + 1}">${html}</div>`)
+    .join('');
+  frame.style.cssText = `width: ${width}px; height: 300px; border: 0`;
+  frame.srcdoc = `<!doctype html><html ${attr}>
+    <link rel="stylesheet" href="../../dist/css/sliderm.css"><style>body{margin:0}${css}</style>
+    <${tag}><div class="sliderm"><div class="sliderm__slider">
+    <div class="sliderm__slides">${slides}</div></div></div></${tag}>
+    <script src="../../dist/js/sliderm.js"></script></html>`;
+  document.body.append(frame);
+  await new Promise((resolve) => {
+    frame.onload = resolve;
+  });
+  const page = frame.contentWindow;
+  const slider = new page.Sliderm('.sliderm', { duration: 100, ...options });
+
+  /**
+   * The slides that are completely visible, and whether the first one is at the very start.
+   */
+  const visible = () => {
+    const box = page.document.querySelector('.sliderm__slider');
+    const { left, right } = box.getBoundingClientRect();
+    const style = page.getComputedStyle(slider.slider);
+    const start = left + Number.parseFloat(style.paddingLeft);
+    const end = right - Number.parseFloat(style.paddingRight);
+    const shown = Array.from(page.document.querySelectorAll('.sliderm__slide'))
+      .map((node) => [node.dataset.n, node.getBoundingClientRect()])
+      .filter(([, rect]) => rect.left > start - 1 && rect.right < end + 1);
+    return shown.map(([n]) => n).join('');
+  };
+  return { frame, page, slider, visible, close: () => frame.remove() };
+};
+
+const tests = {
+  'The content and other styles do not change the width of a slide': async () => {
+    const contents = {
+      'fixed width': (i) => `<div style="width:500px">${i}</div>`,
+      nowrap: (i) => `<p style="white-space:nowrap">${i} ${'title '.repeat(30)}</p>`,
+      word: (i) => `<h2>${i}${'long'.repeat(30)}</h2>`,
+      iframe: () => '<iframe width="560" height="50"></iframe>',
+    };
+    const styles = {
+      margin: '.sliderm__slide{margin:0 7px}',
+      'max-width': '.sliderm__slide{max-width:50px}',
+      'min-width': '.sliderm__slide{min-width:450px}',
+      border: '.sliderm__slide{border:5px solid;box-sizing:content-box}',
+      gap: '.sliderm__slides{gap:20px;justify-content:center;border:3px solid}',
+    };
+    const cases = [
+      ...Object.keys(contents).map((name) => [name, { content: contents[name] }]),
+      ...Object.keys(styles).map((name) => [name, { css: styles[name] }]),
+    ];
+    for (let i = 0; i < cases.length; i += 1) {
+      const [name, setup] = cases[i];
+      // eslint-disable-next-line no-await-in-loop
+      const { slider, visible, close } = await open(700, { columns: 2, duration: 0 }, setup);
+      const seen = [visible()];
+      slider.slideTo(4);
+      seen.push(visible());
+      slider.slideTo(6);
+      seen.push(visible());
+      check(name, seen, ['12', '45', '61']);
+      close();
+    }
+  },
+
+  'Resizing in both directions': async () => {
+    const { frame, page, slider, visible } = await open(
+      1200,
+      { columns: 3, grouping: true, duration: 0 },
+      { count: 9 },
+    );
+    slider.slideTo(2);
+    const seen = [visible()];
+    const widths = [700, 400, 700, 1200];
+    for (let i = 0; i < widths.length; i += 1) {
+      frame.style.width = `${widths[i]}px`;
+      await wait(100); // eslint-disable-line no-await-in-loop
+      seen.push(visible());
+    }
+    check('The first slide of the page stays', seen, ['456', '34', '4', '34', '456']);
+    page.document.querySelector('.sliderm').style.width = '333px';
+    check('Only the container changes', visible(), '456');
+  },
+
+  'The focus and link targets': async () => {
+    const { page, slider, visible } = await open(1200, { columns: 3 });
+    const box = page.document.querySelector('.sliderm__slider');
+    const state = () => [visible(), slider.getPosition(), box.scrollLeft];
+
+    slider.slideTo('>');
+    page.document.querySelector('#s4').focus();
+    await wait(400);
+    check('Focus a slide that is arriving', state(), ['234', 2, 0]);
+
+    page.document.querySelector('#s6').focus();
+    await wait(400);
+    check('Focus a hidden slide', state(), ['612', 6, 0]);
+    check('It keeps the focus', page.document.activeElement.id, 's6');
+
+    slider.slideTo(2);
+    await wait(400);
+    check('The focus leaves a hidden slide', page.document.activeElement === slider.slider, true);
+    check('without scrolling', state(), ['234', 2, 0]);
+
+    page.document.querySelector('#s6').scrollIntoView();
+    await wait(400);
+    check('scrollIntoView', [visible().includes('6'), box.scrollLeft], [true, 0]);
+  },
+
+  'A required field in a hidden slide': async () => {
+    const setup = { tag: 'form', count: 3, content: (i) => `<input id="f${i}" required>` };
+    for (let columns = 1; columns <= 2; columns += 1) {
+      const options = { columns, loop: false, duration: 600 };
+      // eslint-disable-next-line no-await-in-loop
+      const { page, slider, visible, close } = await open(800, options, setup);
+      for (let i = 1; i <= columns; i += 1) {
+        page.document.querySelector(`#f${i}`).value = 'x';
+      }
+      page.document.querySelector('form').requestSubmit();
+      await wait(1000); // eslint-disable-line no-await-in-loop
+      check(
+        `${columns} columns`,
+        [page.document.activeElement.id, slider.getPosition(), visible()],
+        [`f${columns + 1}`, 2, ['2', '23'][columns - 1]],
+      );
+      close();
+    }
+  },
+
+  'Smooth scrolling': async () => {
+    const css = '*{scroll-behavior:smooth}';
+    const { page, slider, visible } = await open(1200, { columns: 3, duration: 400 }, { css });
+    const field = page.document.querySelector('#s5');
+    field.focus({ preventScroll: true });
+    field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    await wait(900);
+    check('The focus', [page.document.activeElement.id, visible()], ['s5', '561']);
+    field.blur();
+    for (let i = 0; i < 2; i += 1) {
+      slider.slideTo(1);
+      await wait(600); // eslint-disable-line no-await-in-loop
+      // The frame has no address of its own, but the link works, also for the second time.
+      const anchor = page.document.createElement('a');
+      anchor.href = 'about:srcdoc#s5';
+      page.document.body.append(anchor);
+      anchor.click();
+      await wait(900); // eslint-disable-line no-await-in-loop
+      check('A link to a slide', [page.location.hash, visible()], ['#s5', '561']);
+    }
+  },
+
+  'Changing the preview while sliding': async () => {
+    const options = { columns: 3, duration: 400 };
+    const css = '.sliderm__slides{transition:all 0s}';
+    const { slider, visible } = await open(1200, options, { css });
+    slider.slideTo('<');
+    await wait(100);
+    slider.updateOption('preview', true);
+    await wait(600);
+    check('on', visible(), '612');
+    slider.slideTo('>');
+    await wait(100);
+    slider.updateOption('preview.edge', 90);
+    await wait(600);
+    check('edge', visible(), '123');
+  },
+
+  'An element that is added to the page later': async () => {
+    for (let i = 0; i < 2; i += 1) {
+      const attr = ['', 'dir="rtl"'][i];
+      // eslint-disable-next-line no-await-in-loop
+      const { page, slider, visible, close } = await open(1200, {}, { attr });
+      const root = slider.getRoot();
+      slider.destroy();
+      root.remove();
+      const later = new page.Sliderm(root, { columns: 3, preview: true, duration: 100 });
+      later.slideTo(2);
+      await wait(100); // eslint-disable-line no-await-in-loop
+      page.document.body.append(root);
+      await wait(300); // eslint-disable-line no-await-in-loop
+      const isRtl = root.classList.contains('sliderm--rtl');
+      check(attr || 'ltr', [visible(), isRtl], ['234', i === 1]);
+      close();
+    }
+  },
+
+  'Right-to-left': async () => {
+    const { page, slider, visible } = await open(1200, { columns: 3 }, { attr: 'dir="rtl"' });
+    const box = page.document.querySelector('.sliderm__slider');
+    slider.slideTo('>');
+    await wait(300);
+    check('Next', visible(), '234');
+    page.document.querySelector('#s6').focus();
+    await wait(400);
+    check('Focus a hidden slide', [visible(), box.scrollLeft], ['612', 0]);
+  },
+
+  Touch: async () => {
+    if (typeof Touch === 'undefined') {
+      results.push('skip This browser has no touch events.');
+      return;
+    }
+    const { page, slider } = await open(400, {});
+    const target = page.document.querySelector('#s1');
+    const send = (type, clientX) => {
+      const touch = new page.Touch({ identifier: 1, target, clientX, clientY: 20 });
+      const touches = type === 'touchend' ? [] : [touch];
+      const options = { changedTouches: [touch], touches, bubbles: true, cancelable: true };
+      const event = new page.TouchEvent(type, options);
+      target.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    // Browsers withhold short movements, so there is no touchmove.
+    const tap = (distance) => {
+      slider.slideTo(1);
+      send('touchstart', 200);
+      return [send('touchend', 200 - distance), slider.getPosition()];
+    };
+    check('0px is a tap', tap(0), [false, 1]);
+    check('5px is a tap', tap(5), [false, 1]);
+    check('9px is a tap', tap(9), [false, 1]);
+    check('12px is a swipe', tap(12), [true, 2]);
+    check('-12px is a swipe', tap(-12), [true, 6]);
+    check('50px is a swipe', tap(50), [true, 2]);
+  },
+
+  'Vertical scrolling': async () => {
+    const { page, slider } = await open(400, {});
+    check('touch-action', page.getComputedStyle(slider.slider).touchAction, 'pan-y pinch-zoom');
+  },
+
+  'A quick loop': async () => {
+    const { page, slider, visible } = await open(900, { columns: 2, preview: true, duration: 300 });
+    const box = page.document.querySelector('.sliderm__slider').getBoundingClientRect();
+    let blanks = 0;
+    for (let i = 0; i < 20; i += 1) {
+      slider.slideTo('>');
+      await wait(40); // eslint-disable-line no-await-in-loop
+      const rects = Array.from(slider.slider.children).map((node) => node.getBoundingClientRect());
+      const isFilled = rects[0].left < box.left + 1 && rects.pop().right > box.right - 1;
+      blanks += isFilled ? 0 : 1;
+    }
+    await wait(500);
+    check('Never blank', [blanks, slider.getPosition(), visible()], [0, 3, '34']);
+  },
+
+  Destroying: async () => {
+    const { page, slider } = await open(1200, { columns: 3, autoplay: true, preview: true });
+    const root = page.document.querySelector('.sliderm');
+    slider.slideTo('<');
+    slider.destroy();
+    const { className } = root;
+    const left = root.querySelectorAll('[style]:not(a), [aria-hidden], [tabindex], button').length;
+    check('The original HTML is back', [className, left, root.children.length], ['sliderm', 0, 1]);
+  },
+};
+
+const run = async () => {
+  const names = Object.keys(tests);
+  for (let i = 0; i < names.length; i += 1) {
+    results.push(`# ${names[i]}`);
+    try {
+      await tests[names[i]](); // eslint-disable-line no-await-in-loop
+    } catch (err) {
+      results.push(`FAIL ${err.stack}`);
+    }
+  }
+  const failed = results.filter((line) => line.startsWith('FAIL')).length;
+  const passed = results.filter((line) => line.startsWith('ok')).length;
+  results.push(`DONE: ${passed} passed, ${failed} failed`);
+  const report = results.join('\n');
+  document.querySelector('#result').textContent = report;
+  if (window.location.protocol === 'http:') {
+    fetch('/result', { method: 'POST', body: report }).catch(() => {});
+  }
+};
+
+run().catch(() => {});
