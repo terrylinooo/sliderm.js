@@ -33,6 +33,13 @@ export interface ArrowOptions {
   bold: 1 | 2 | 3;
 }
 
+export interface PaginationOptions {
+  /** The border color of the dots. */
+  color: string;
+  /** The border color of the dot of the current page. */
+  activeColor: string;
+}
+
 export interface PreviewOptions {
   /** The width of the edge of the previous and next items, in pixels. */
   edge: number;
@@ -135,6 +142,7 @@ export interface KnownOptions {
   /** Your own modules and view components. */
   extensions: Extension[];
   _arrow: ArrowOptions;
+  _pagination: PaginationOptions;
   _preview: PreviewOptions;
   _spinner: SpinnerOptions;
   _breakpoint: BreakpointOptions;
@@ -173,6 +181,7 @@ export interface SlidermOptions {
   align?: 'top' | 'center' | 'bottom';
   extensions?: Extension[];
   _arrow?: Partial<ArrowOptions>;
+  _pagination?: Partial<PaginationOptions>;
   _preview?: Partial<PreviewOptions>;
   _spinner?: Partial<SpinnerOptions>;
   _breakpoint?: Partial<BreakpointOptions>;

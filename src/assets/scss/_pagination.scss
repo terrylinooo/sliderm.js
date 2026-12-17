@@ -12,7 +12,7 @@
     height: 10px;
     margin: 0 2px;
     padding: 0;
-    border: 2px solid #aaa;
+    border: 2px solid var(--sliderm-pagination-color, #aaa);
     background: none;
     font: inherit;
     cursor: pointer;
@@ -21,7 +21,7 @@
     @include border-radius(50%);
 
     &[data-active="true"] {
-      border: 2px solid rgb(0 160 160);
+      border-color: var(--sliderm-pagination-active-color, #00a0a0);
     }
   }
 }

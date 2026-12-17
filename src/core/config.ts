@@ -130,6 +130,21 @@ const config: ResolvedOptions = {
   },
 
   /**
+   * The customized options for the pagination.
+   */
+  _pagination: {
+    /**
+     * The border color of the dots.
+     */
+    color: '#aaaaaa',
+
+    /**
+     * The border color of the dot of the current page.
+     */
+    activeColor: '#00a0a0',
+  },
+
+  /**
    * The customized options for Preview.
    */
   _preview: {

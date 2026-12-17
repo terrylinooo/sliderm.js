@@ -66,4 +66,11 @@ describe('Unit testing for component pagination...', () => {
     document.querySelector<HTMLElement>(`.${cssPaginations}`).click();
     expect(sliderm.getPosition()).toBe(1);
   });
+
+  test('The colors can be changed.', () => {
+    sliderm = new Sliderm('.sliderm', { _pagination: { color: 'red' } });
+    const { style } = document.querySelector<HTMLElement>(`.${cssPaginations}`);
+    expect(style.getPropertyValue('--sliderm-pagination-color')).toBe('red');
+    expect(style.getPropertyValue('--sliderm-pagination-active-color')).toBe('#00a0a0');
+  });
 });

@@ -123,6 +123,7 @@ The details of a feature are set by an option of the same name with the prefix `
 | Option | Default |
 |---|---|
 | `_arrow` | `{ color: '#ffffff', bgColor: '#000000', opacity: 0.5, size: 16, shape: 'circle', bold: 2 }` |
+| `_pagination` | `{ color: '#aaaaaa', activeColor: '#00a0a0' }` |
 | `_preview` | `{ edge: 40 }` |
 | `_spinner` | `{ color: '#1cbbb4' }` |
 | `_breakpoint` | `{ columns: { 4: false, 3: 960, 2: 768, 1: 420 } }` |
@@ -133,6 +134,7 @@ The details of a feature are set by an option of the same name with the prefix `
 | `_labels` | `{ carousel: 'Carousel', slide: 'Slide {index} of {total}', previous: 'Previous slide', next: 'Next slide', pagination: 'Pagination', page: 'Go to page {index}' }` |
 
 - `_arrow`: `size` is between 13 and 28, `shape` is `'circle'`, `'square'` or `'none'`, and `bold` is 1, 2 or 3.
+- `_pagination`: the border colors of the dots, and of the dot of the current page. Any CSS color works.
 - `_breakpoint`: the keys are the numbers of columns, and the values are the screen widths in pixels below which they apply. They only reduce the number of `columns`. If you set the `columns` field, it replaces all of the default breakpoints.
 - `_touch`: `threshold` is the minimum distance of a swipe in pixels, and `duration` is its maximum duration in milliseconds. A shorter movement is a tap, so it opens a link. Browsers treat 10 to 15 pixels as a tap themselves, so a much lower threshold makes links harder to tap.
 - `_labels`: the texts for screen readers. Translate them if your site is not in English.

@@ -409,6 +409,22 @@ const tests = {
     await cases.reduce((previous, item) => previous.then(() => run(item)), Promise.resolve());
   },
 
+  'Colors of the pagination': async () => {
+    const run = async (options, expected) => {
+      const { page, close } = await open(900, { columns: 1, ...options });
+      const dots = Array.from(page.document.querySelectorAll('.sliderm__pagination'));
+      const colors = dots.slice(0, 2).map((dot) => page.getComputedStyle(dot).borderTopColor);
+      check(`Pagination ${JSON.stringify(options)}`, colors, expected);
+      close();
+    };
+    await run({}, ['rgb(0, 160, 160)', 'rgb(170, 170, 170)']);
+    await run({ _pagination: { color: 'red' } }, ['rgb(0, 160, 160)', 'rgb(255, 0, 0)']);
+    await run({ _pagination: { color: '#fff', activeColor: '#ffc857' } }, [
+      'rgb(255, 200, 87)',
+      'rgb(255, 255, 255)',
+    ]);
+  },
+
   Destroying: async () => {
     const { page, slider } = await open(1200, { columns: 3, autoplay: true, preview: true });
     const root = page.document.querySelector('.sliderm');
